@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Chi tiết Mẫu thiết bị - " + Model.ModelName;
-    var assets = Model.EquipmentAssets != null ? Model.EquipmentAssets.OrderBy(a => a.AssetCode).ToList() : new List<MedicalEquipmentManagement.Models.EquipmentAsset>();
+    var assets = Model.EquipmentAssets != null ? Model.EquipmentAssets.Where(a => !a.IsDeleted).OrderBy(a => a.AssetCode).ToList() : new List<MedicalEquipmentManagement.Models.EquipmentAsset>();
 }
 
 <div class="page-header">

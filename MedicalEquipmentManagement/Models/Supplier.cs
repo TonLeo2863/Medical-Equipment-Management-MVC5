@@ -43,6 +43,9 @@ namespace MedicalEquipmentManagement.Models
         [Display(Name = "Đang hoạt động")]
         public bool IsActive { get; set; }
 
+        [NotMapped]
+        public string Address { get; set; }
+
         public virtual ICollection<EquipmentModel> ManufacturedModels { get; set; }
     }
 }

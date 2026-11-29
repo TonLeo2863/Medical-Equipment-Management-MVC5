@@ -15,6 +15,7 @@ namespace MedicalEquipmentManagement.Models
         public EquipmentAsset()
         {
             MaintenanceRecords = new HashSet<MaintenanceRecord>();
+            CalibrationLogs = new HashSet<CalibrationLog>();
             Status = AssetStatus.Active;
             IsDeleted = false;
         }
@@ -64,5 +65,7 @@ namespace MedicalEquipmentManagement.Models
         public virtual Department Department { get; set; }
 
         public virtual ICollection<MaintenanceRecord> MaintenanceRecords { get; set; }
+
+        public virtual ICollection<CalibrationLog> CalibrationLogs { get; set; }
     }
 }

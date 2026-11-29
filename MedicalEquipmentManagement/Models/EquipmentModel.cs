@@ -42,6 +42,15 @@ namespace MedicalEquipmentManagement.Models
         [Display(Name = "Đang lưu hành")]
         public bool IsActive { get; set; }
 
+        private string _manufacturer;
+
+        [NotMapped]
+        public string Manufacturer
+        {
+            get { return ManufacturerSupplier != null ? ManufacturerSupplier.Name : _manufacturer; }
+            set { _manufacturer = value; }
+        }
+
         [ForeignKey("CategoryId")]
         public virtual EquipmentCategory Category { get; set; }
 

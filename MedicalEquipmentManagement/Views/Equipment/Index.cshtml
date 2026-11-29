@@ -73,16 +73,16 @@
     <table class="data-table">
         <thead>
             <tr>
-                <th>@SortLink(Model, "code", "Mã tài sản", Url)</th>
-                <th>Số Serial (S/N)</th>
+                <th class="col-nowrap">@SortLink(Model, "code", "Mã tài sản", Url)</th>
+                <th class="col-nowrap">Số Serial (S/N)</th>
                 <th>@SortLink(Model, "name", "Tên mẫu thiết bị (Model)", Url)</th>
                 <th>Danh mục</th>
                 <th>Khoa / Phòng</th>
-                <th>@SortLink(Model, "price", "Giá mua", Url)</th>
-                <th>@SortLink(Model, "date", "Ngày mua", Url)</th>
-                <th>Trạng thái</th>
-                <th>Lịch sử bảo trì</th>
-                <th style="text-align: right;">Thao tác</th>
+                <th class="col-nowrap">@SortLink(Model, "price", "Giá mua", Url)</th>
+                <th class="col-nowrap">@SortLink(Model, "date", "Ngày mua", Url)</th>
+                <th class="col-nowrap">Trạng thái</th>
+                <th class="col-nowrap">Lịch sử bảo trì</th>
+                <th class="col-actions">Thao tác</th>
             </tr>
         </thead>
         <tbody>
@@ -100,15 +100,15 @@
                 {
                     int maintCount = item.MaintenanceRecords != null ? item.MaintenanceRecords.Count : 0;
                     <tr>
-                        <td><strong>@item.AssetCode</strong></td>
-                        <td><code>@item.SerialNumber</code></td>
+                        <td class="col-nowrap"><strong>@item.AssetCode</strong></td>
+                        <td class="col-nowrap"><code>@item.SerialNumber</code></td>
                         <td>@(item.EquipmentModel != null ? item.EquipmentModel.ModelName : "—")</td>
                         <td>@(item.EquipmentModel != null && item.EquipmentModel.Category != null ? item.EquipmentModel.Category.Name : "—")</td>
                         <td>@(item.Department != null ? item.Department.Name : "Kho dự trữ")</td>
-                        <td>@(item.PurchasePrice.HasValue ? item.PurchasePrice.Value.ToString("N0") + " đ" : "—")</td>
-                        <td>@(item.PurchaseDate.HasValue ? item.PurchaseDate.Value.ToString("dd/MM/yyyy") : "—")</td>
-                        <td><span class="tag">@item.Status</span></td>
-                        <td>
+                        <td class="col-nowrap">@(item.PurchasePrice.HasValue ? item.PurchasePrice.Value.ToString("N0") + " đ" : "—")</td>
+                        <td class="col-nowrap">@(item.PurchaseDate.HasValue ? item.PurchaseDate.Value.ToString("dd/MM/yyyy") : "—")</td>
+                        <td class="col-nowrap"><span class="tag">@item.Status</span></td>
+                        <td class="col-nowrap">
                             @if (maintCount > 0)
                             {
                                 <span>@maintCount lần bảo trì</span>
@@ -118,10 +118,12 @@
                                 <span style="color: var(--color-text-tertiary);">Chưa có</span>
                             }
                         </td>
-                        <td style="text-align: right; white-space: nowrap;">
-                            <a href="@Url.Action("Details", new { id = item.AssetId })" class="btn btn-ghost" style="padding: 4px 8px;">Chi tiết / QR</a>
-                            <a href="@Url.Action("Edit", new { id = item.AssetId })" class="btn btn-ghost" style="padding: 4px 8px;">Sửa</a>
-                            <a href="@Url.Action("Delete", new { id = item.AssetId })" class="btn btn-ghost" style="padding: 4px 8px; color: var(--color-danger);">Xóa</a>
+                        <td class="col-actions">
+                            <div class="table-actions">
+                                <a href="@Url.Action("Details", new { id = item.AssetId })" class="btn btn-ghost">Chi tiết / QR</a>
+                                <a href="@Url.Action("Edit", new { id = item.AssetId })" class="btn btn-ghost">Sửa</a>
+                                <a href="@Url.Action("Delete", new { id = item.AssetId })" class="btn btn-ghost" style="color: var(--color-danger);">Xóa</a>
+                            </div>
                         </td>
                     </tr>
                 }

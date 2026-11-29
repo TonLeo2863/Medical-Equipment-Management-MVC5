@@ -39,11 +39,11 @@
     <table class="data-table">
         <thead>
             <tr>
-                <th>Mã danh mục</th>
+                <th class="col-nowrap">Mã danh mục</th>
                 <th>Tên danh mục thiết bị</th>
-                <th>Số mẫu thiết bị</th>
-                <th>Trạng thái</th>
-                <th style="text-align: right;">Thao tác</th>
+                <th class="col-nowrap">Số mẫu thiết bị</th>
+                <th class="col-nowrap">Trạng thái</th>
+                <th class="col-actions">Thao tác</th>
             </tr>
         </thead>
         <tbody>
@@ -59,14 +59,16 @@
                 {
                     int modelCount = item.EquipmentModels != null ? item.EquipmentModels.Count : 0;
                     <tr>
-                        <td><strong>@item.CategoryCode</strong></td>
+                        <td class="col-nowrap"><strong>@item.CategoryCode</strong></td>
                         <td>@item.Name</td>
-                        <td>@modelCount mẫu</td>
-                        <td>@(item.IsActive ? "Đang sử dụng" : "Tạm ngưng")</td>
-                        <td style="text-align: right; white-space: nowrap;">
-                            <a href="@Url.Action("Details", new { id = item.CategoryId })" class="btn btn-ghost" style="padding: 4px 8px;">Chi tiết</a>
-                            <a href="@Url.Action("Edit", new { id = item.CategoryId })" class="btn btn-ghost" style="padding: 4px 8px;">Sửa</a>
-                            <a href="@Url.Action("Delete", new { id = item.CategoryId })" class="btn btn-ghost" style="padding: 4px 8px; color: var(--color-danger);">Xóa</a>
+                        <td class="col-nowrap">@modelCount mẫu</td>
+                        <td class="col-nowrap"><span class="tag">@(item.IsActive ? "Đang sử dụng" : "Tạm ngưng")</span></td>
+                        <td class="col-actions">
+                            <div class="table-actions">
+                                <a href="@Url.Action("Details", new { id = item.CategoryId })" class="btn btn-ghost">Chi tiết</a>
+                                <a href="@Url.Action("Edit", new { id = item.CategoryId })" class="btn btn-ghost">Sửa</a>
+                                <a href="@Url.Action("Delete", new { id = item.CategoryId })" class="btn btn-ghost" style="color: var(--color-danger);">Xóa</a>
+                            </div>
                         </td>
                     </tr>
                 }

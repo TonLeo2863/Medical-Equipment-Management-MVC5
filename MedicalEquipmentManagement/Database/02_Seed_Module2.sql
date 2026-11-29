@@ -8,6 +8,28 @@
 USE MedicalEquipmentDB;
 GO
 
+-- 0. Đảm bảo bảng MaintenanceRecords & InventoryTransactions đồng bộ đầy đủ cột giữa các Module (1, 2, 3, 4)
+IF COL_LENGTH('dbo.MaintenanceRecords', 'NextMaintenanceDate') IS NULL
+    ALTER TABLE MaintenanceRecords ADD NextMaintenanceDate DATE NULL;
+GO
+IF COL_LENGTH('dbo.MaintenanceRecords', 'Description') IS NULL
+    ALTER TABLE MaintenanceRecords ADD Description NVARCHAR(500) NULL;
+GO
+IF COL_LENGTH('dbo.MaintenanceRecords', 'TicketId') IS NULL
+    ALTER TABLE MaintenanceRecords ADD TicketId INT NULL;
+GO
+IF OBJECT_ID('dbo.InventoryTransactions','U') IS NULL
+CREATE TABLE InventoryTransactions(
+    TransactionId INT IDENTITY PRIMARY KEY,
+    EquipmentId INT NOT NULL,
+    DepartmentId INT NULL,
+    TransactionType NVARCHAR(50) NOT NULL,
+    Quantity INT NOT NULL DEFAULT 1,
+    TransactionDate DATETIME NOT NULL DEFAULT GETDATE(),
+    Note NVARCHAR(500) NULL
+);
+GO
+
 -- 1. Bổ sung thêm Phòng ban (Departments)
 IF NOT EXISTS (SELECT 1 FROM Departments WHERE DepartmentCode = 'KHSCC')
     INSERT INTO Departments (DepartmentCode, Name, Location, IsActive)

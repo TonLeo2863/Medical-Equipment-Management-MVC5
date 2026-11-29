@@ -2,7 +2,7 @@
 
 @{
     ViewBag.Title = "Xóa Mẫu thiết bị";
-    var assetCount = Model.EquipmentAssets != null ? Model.EquipmentAssets.Count : 0;
+    var assetCount = Model.EquipmentAssets != null ? Model.EquipmentAssets.Count(a => !a.IsDeleted) : 0;
 }
 
 <div class="page-header">

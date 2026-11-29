@@ -41,11 +41,11 @@
         <thead>
             <tr>
                 <th>Tên đơn vị</th>
-                <th>Phân loại</th>
-                <th>Số điện thoại</th>
+                <th class="col-nowrap">Phân loại</th>
+                <th class="col-nowrap">Số điện thoại</th>
                 <th>Email</th>
-                <th>Trạng thái</th>
-                <th style="text-align: right;">Thao tác</th>
+                <th class="col-nowrap">Trạng thái</th>
+                <th class="col-actions">Thao tác</th>
             </tr>
         </thead>
         <tbody>
@@ -63,14 +63,16 @@
                 {
                     <tr>
                         <td><strong>@item.Name</strong></td>
-                        <td><span class="tag">@SupplierTypeConst.GetDisplayName(item.SupplierType)</span></td>
-                        <td>@(string.IsNullOrEmpty(item.Phone) ? "—" : item.Phone)</td>
+                        <td class="col-nowrap"><span class="tag">@SupplierTypeConst.GetDisplayName(item.SupplierType)</span></td>
+                        <td class="col-nowrap">@(string.IsNullOrEmpty(item.Phone) ? "—" : item.Phone)</td>
                         <td>@(string.IsNullOrEmpty(item.Email) ? "—" : item.Email)</td>
-                        <td>@(item.IsActive ? "Đang hợp tác" : "Tạm ngưng")</td>
-                        <td style="text-align: right; white-space: nowrap;">
-                            <a href="@Url.Action("Details", new { id = item.SupplierId })" class="btn btn-ghost" style="padding: 4px 8px;">Chi tiết</a>
-                            <a href="@Url.Action("Edit", new { id = item.SupplierId })" class="btn btn-ghost" style="padding: 4px 8px;">Sửa</a>
-                            <a href="@Url.Action("Delete", new { id = item.SupplierId })" class="btn btn-ghost" style="padding: 4px 8px; color: var(--color-danger);">Xóa</a>
+                        <td class="col-nowrap"><span class="tag">@(item.IsActive ? "Đang hợp tác" : "Tạm ngưng")</span></td>
+                        <td class="col-actions">
+                            <div class="table-actions">
+                                <a href="@Url.Action("Details", new { id = item.SupplierId })" class="btn btn-ghost">Chi tiết</a>
+                                <a href="@Url.Action("Edit", new { id = item.SupplierId })" class="btn btn-ghost">Sửa</a>
+                                <a href="@Url.Action("Delete", new { id = item.SupplierId })" class="btn btn-ghost" style="color: var(--color-danger);">Xóa</a>
+                            </div>
                         </td>
                     </tr>
                 }

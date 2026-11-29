@@ -583,10 +583,11 @@ a.section-note:hover {
     align-self: flex-start;
     font-size: 12px;
     font-weight: 500;
-    padding: 4px 12px;
+    padding: 4px 10px;
     border-radius: var(--radius-full);
     background: rgba(0, 0, 0, 0.05);
     color: var(--color-text-secondary);
+    white-space: nowrap;
 }
 
 /* ---------- 10. Thanh cong cu / tim kiem (trang Thiet bi) ---------- */
@@ -633,7 +634,7 @@ a.section-note:hover {
     background: var(--color-surface);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
-    overflow: hidden;
+    overflow-x: auto;
 }
 
 .data-table {
@@ -643,19 +644,22 @@ a.section-note:hover {
 
     .data-table thead th {
         text-align: left;
-        padding: 16px 24px;
+        padding: 12px 12px;
         font-size: 13px;
         font-weight: 600;
         color: var(--color-text-secondary);
         background: var(--color-surface-alt);
         border-bottom: 1px solid var(--color-border-soft);
+        white-space: nowrap;
+        vertical-align: middle;
     }
 
     .data-table tbody td {
-        padding: 16px 24px;
-        font-size: 14px;
+        padding: 12px 12px;
+        font-size: 13.5px;
         color: var(--color-text-primary);
         border-bottom: 1px solid var(--color-border-soft);
+        vertical-align: middle;
     }
 
     .data-table tbody tr:last-child td {
@@ -670,9 +674,28 @@ a.section-note:hover {
             background: var(--color-accent-soft);
         }
 
-    .data-table thead th:last-child,
-    .data-table tbody td:last-child {
-        text-align: right;
+    .data-table .col-nowrap {
+        white-space: nowrap;
+    }
+
+    .data-table th.col-actions,
+    .data-table td.col-actions {
+        text-align: center;
+        white-space: nowrap;
+        width: 1%;
+    }
+
+.table-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+    .table-actions .btn {
+        padding: 5px 10px;
+        font-size: 12.5px;
     }
 
 @media (max-width: 700px) {
