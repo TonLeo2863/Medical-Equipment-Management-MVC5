@@ -1,6 +1,13 @@
 ﻿@model MedicalEquipmentManagement.ViewModels.DashboardViewModel
 @{ ViewBag.Title = Model == null ? "Quản lý thiết bị y tế" : "Tổng quan thiết bị"; }
 
+@helper Metric(string label, int count, string tone, string icon)
+{
+    <article class="med-admin-kpi @tone">
+        <div><span>@label</span><strong>@count</strong></div>
+        <span class="med-admin-kpi-icon" aria-hidden="true"><svg><use href="#metric-@icon" /></svg></span>
+    </article>
+}
 @if (Model == null)
 {
     <section class="page-header">
@@ -23,16 +30,25 @@ else
         <button class="btn btn-primary" type="submit">Áp dụng</button>
     }
     @* Thẻ và biểu đồ dùng chung ViewModel đã lọc theo vai trò, khoa và thời gian ở server. *@
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+        <symbol id="metric-device" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 12h10m-5-5v10"/></g></symbol>
+        <symbol id="metric-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+        <symbol id="metric-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 2v2"/></g></symbol>
+        <symbol id="metric-date" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M7 3v5m10-5v5M3 10h18"/></g></symbol>
+    </defs></svg>
     <div class="dashboard-grid med-admin-kpi-grid">
-        <article class="med-admin-kpi"><span>Tổng thiết bị</span><strong>@Model.TotalAssets</strong></article>
+        @Metric("Tổng thiết bị", Model.TotalAssets, "is-navy", "device")
         @foreach (var state in Model.States)
         {
-            <article class="med-admin-kpi @(state.Label == MedicalEquipmentManagement.Models.AssetStatus.Active ? "is-success" : state.Label == MedicalEquipmentManagement.Models.AssetStatus.Broken ? "is-error" : "is-navy")"><span>@state.Label</span><strong>@state.Count</strong></article>
+            var tone = state.Label == MedicalEquipmentManagement.Models.AssetStatus.Active ? "is-success"
+                : state.Label == MedicalEquipmentManagement.Models.AssetStatus.Broken ? "is-error"
+                : state.Label == MedicalEquipmentManagement.Models.AssetStatus.Maintenance ? "is-warning" : "is-navy";
+            @Metric(state.Label, state.Count, tone, tone == "is-success" ? "check" : "alert")
         }
-        <article class="med-admin-kpi"><span>Phiếu đang mở trong phạm vi</span><strong>@Model.OpenOrders</strong></article>
-        <article class="med-admin-kpi"><span>Khoa/phòng</span><strong>@Model.DepartmentCount</strong></article>
-        <article class="med-admin-kpi"><span>Đến hạn bảo trì</span><strong>@Model.MaintenanceDue</strong></article>
-        <article class="med-admin-kpi"><span>Đến hạn hiệu chuẩn</span><strong>@Model.CalibrationDue</strong></article>
+        @Metric("Phiếu đang mở trong phạm vi", Model.OpenOrders, "is-error", "alert")
+        @Metric("Khoa/phòng", Model.DepartmentCount, "is-navy", "device")
+        @Metric("Đến hạn bảo trì", Model.MaintenanceDue, "is-warning", "date")
+        @Metric("Đến hạn hiệu chuẩn", Model.CalibrationDue, "is-warning", "date")
     </div>
     <div class="dashboard-charts">
         <section class="med-admin-card"><h2 class="med-admin-card-title">Tình trạng thiết bị</h2><div class="chart-panel"><canvas id="asset-states" role="img" aria-label="Tỷ lệ tài sản theo trạng thái"></canvas></div></section>
@@ -51,7 +67,7 @@ else
         else
         {
             <div class="table-responsive">
-                <table class="table"><thead><tr><th>Thiết bị</th><th>Loại</th><th>Hạn</th><th>Trạng thái</th></tr></thead>
+                <table class="table med-table"><thead><tr><th>Thiết bị</th><th>Loại</th><th>Hạn</th><th>Trạng thái</th></tr></thead>
                 <tbody>
                 @foreach (var alert in Model.Alerts)
                 {

@@ -6,7 +6,8 @@
 }
 <header class="navbar">
     <nav class="navbar-inner container" aria-label="Điều hướng chính">
-        <a class="brand" href="@Url.Action("Index", "Home")"><span class="brand-mark" aria-hidden="true">+</span>MedEquip</a>
+        <a class="brand" href="@Url.Action("Index", "Home")"><span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/></svg></span>Medical Equipment
+            @if (role != null) { <small class="navigation-role">@role</small> }</a>
         <button type="button" id="navToggle" aria-controls="appNavigation" aria-expanded="false">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu
         </button>
