@@ -140,6 +140,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ViewModels\StoreCatalog.cs" />
+    <Compile Include="Controllers\StoreController.cs" />
     <Compile Include="Api\EquipmentApiController.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -169,6 +171,39 @@
     <Compile Include="ViewModels\KeywordSearchViewModel.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="ViewModels\DashboardViewModel.cs" />
+    <EmbeddedResource Include="App_Data\StoreCatalog.json">
+      <LogicalName>MedicalEquipmentManagement.StoreCatalog.json</LogicalName>
+    </EmbeddedResource>
+    <Content Include="Scripts\GeminiUI\store.js" />
+    <Content Include="Content\GeminiUI\store.css" />
+    <Content Include="Content\GeminiUI\products\SCAT-REHAB.svg" />
+    <Content Include="Content\GeminiUI\products\SCAT-LAB.svg" />
+    <Content Include="Content\GeminiUI\products\SCAT-HOSPITAL.svg" />
+    <Content Include="Content\GeminiUI\products\SCAT-HOME.svg" />
+    <Content Include="Content\GeminiUI\products\PRD-10.svg" />
+    <Content Include="Content\GeminiUI\products\PRD-09.svg" />
+    <Content Include="Content\GeminiUI\products\PRD-08.svg" />
+    <Content Include="Content\GeminiUI\products\PRD-07.svg" />
+    <Content Include="Content\GeminiUI\products\PRD-06.svg" />
+    <Content Include="Content\GeminiUI\products\PRD-05.svg" />
+    <Content Include="Content\GeminiUI\products\PRD-04.svg" />
+    <Content Include="Content\GeminiUI\products\PRD-03.svg" />
+    <Content Include="Content\GeminiUI\products\PRD-02.svg" />
+    <Content Include="Content\GeminiUI\products\PRD-01.svg" />
+    <Content Include="Views\Shared\_StoreNavbar.cshtml" />
+    <Content Include="Views\Shared\_StoreLayout.cshtml" />
+    <Content Include="Views\Shared\_StoreFooter.cshtml" />
+    <Content Include="Views\Store\_ViewStart.cshtml" />
+    <Content Include="Views\Store\_ProductCard.cshtml" />
+    <Content Include="Views\Store\Sales.cshtml" />
+    <Content Include="Views\Store\Quote.cshtml" />
+    <Content Include="Views\Store\Products.cshtml" />
+    <Content Include="Views\Store\Product.cshtml" />
+    <Content Include="Views\Store\Info.cshtml" />
+    <Content Include="Views\Store\Index.cshtml" />
+    <Content Include="Views\Store\Checkout.cshtml" />
+    <Content Include="Views\Store\Cart.cshtml" />
+    <Content Include="Views\Store\Account.cshtml" />
     <Content Include="Views\WorkOrder\_Progress.cshtml" />
     <Content Include="Views\Shared\_CatalogTabs.cshtml" />
     <Content Include="Views\Shared\_AuthLayout.cshtml" />

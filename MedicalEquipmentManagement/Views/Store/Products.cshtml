@@ -1,0 +1,45 @@
+@using MedicalEquipmentManagement.ViewModels
+@model StoreListing
+@{
+    ViewBag.Title = "Danh mục trang thiết bị y tế";
+    var query = Request.QueryString;
+}
+<section class="med-container store-page">
+    <h1>@ViewBag.Title</h1>
+    <p>Tìm thấy @Model.Count sản phẩm</p>
+    <div class="med-store-catalog-layout">
+        @using (Html.BeginForm("Products", "Store", FormMethod.Get, new { @class = "med-store-filter-panel" }))
+        {
+            <h2>Bộ lọc tìm kiếm</h2>
+            <label class="med-label" for="q">Tên hoặc mã sản phẩm</label>
+            @Html.TextBox("q", query["q"], new { @class = "med-input", type = "search" })
+            <label class="med-label" for="category">Danh mục thiết bị</label>
+            @Html.DropDownList("category", new SelectList((StoreCategory[])ViewBag.StoreCategories, "Id", "Name", query["category"]), "Tất cả danh mục", new { @class = "med-select" })
+            <label class="med-label" for="brand">Thương hiệu</label>
+            @Html.DropDownList("brand", new SelectList((string[])ViewBag.Brands, query["brand"]), "Tất cả thương hiệu", new { @class = "med-select" })
+            <label class="med-label" for="price">Khoảng giá</label>
+            @Html.DropDownList("price", new SelectList(new Dictionary<string,string> { {"low","Dưới 2 triệu"}, {"mid","Từ 2 đến 10 triệu"}, {"high","Trên 10 triệu"}, {"quote","Cần báo giá"} }, "Key", "Value", query["price"]), "Tất cả mức giá", new { @class = "med-select" })
+            <label class="med-label" for="stock">Tình trạng</label>
+            @Html.DropDownList("stock", new SelectList(new Dictionary<string,string> { {"yes","Còn hàng"}, {"no","Đặt trước"} }, "Key", "Value", query["stock"]), "Tất cả tình trạng", new { @class = "med-select" })
+            <label class="med-label" for="sort">Sắp xếp</label>
+            @Html.DropDownList("sort", new SelectList(new Dictionary<string,string> { {"price","Giá tăng dần"}, {"price-desc","Giá giảm dần"}, {"name","Tên A–Z"}, {"name-desc","Tên Z–A"} }, "Key", "Value", query["sort"]), "Nổi bật", new { @class = "med-select" })
+            <div class="store-actions"><button class="med-btn med-btn-primary">Áp dụng</button> @Html.ActionLink("Đặt lại","Products")</div>
+        }
+        <div>
+            @if (Model.Count == 0) { <p class="store-panel">Không tìm thấy thiết bị phù hợp. Hãy thử đổi từ khóa hoặc bộ lọc.</p> }
+            <div class="med-store-product-grid">
+                @foreach (var item in Model.Items) { @Html.Partial("_ProductCard",item) }
+            </div>
+            @if (Model.Pages > 1)
+            {
+                <nav class="store-actions" aria-label="Phân trang sản phẩm">
+                @for (int number = 1; number <= Model.Pages; number++)
+                {
+                    <a class="med-btn @(number == Model.Page ? "med-btn-primary" : "med-btn-outline")" aria-current="@(number == Model.Page ? "page" : null)"
+                       href="@Url.Action("Products", new { q=query["q"], category=query["category"], brand=query["brand"], price=query["price"], stock=query["stock"], sort=query["sort"], page=number })">@number</a>
+                }
+                </nav>
+            }
+        </div>
+    </div>
+</section>

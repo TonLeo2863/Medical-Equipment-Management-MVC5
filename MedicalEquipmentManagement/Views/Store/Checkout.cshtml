@@ -1,0 +1,21 @@
+@using MedicalEquipmentManagement.ViewModels
+@model List<StoreCartLine>
+@{ ViewBag.Title = "Đặt hàng thử"; }
+<section class="med-container store-page">
+    <h1>@ViewBag.Title</h1><div class="store-panel">
+    @if (Model.Any())
+    {
+        <h2>Chi tiết giao hàng minh họa</h2>
+        <p>Người nhận mẫu · Quầy tiếp nhận thiết bị</p>
+        foreach (var line in Model) { <p>@line.Product.Name × @line.Quantity · @StoreProduct.Money(line.Total)</p> }
+        <strong>Tổng đơn mẫu · @StoreProduct.Money(Model.Sum(x => x.Total))</strong>
+        using (Html.BeginForm("ConfirmPreview","Store",FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <p>Xác nhận để kết thúc lượt trải nghiệm. Giỏ thử sẽ được làm trống.</p>
+            <button class="med-btn med-btn-primary">Xác nhận đặt hàng demo</button>
+        }
+    }
+    else { <p>Chưa có sản phẩm để đặt thử.</p> @Html.ActionLink("Chọn sản phẩm","Products") }
+    </div>
+</section>

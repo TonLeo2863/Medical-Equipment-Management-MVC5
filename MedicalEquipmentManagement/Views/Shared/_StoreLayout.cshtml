@@ -1,0 +1,24 @@
+@* Khu vực công khai tải các thành phần cửa hàng riêng để tránh xung đột với bảng và form nội bộ. *@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title · Medical Equipment</title>
+    <link rel="stylesheet" href="@Url.Content("~/Content/GeminiUI/tokens.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/GeminiUI/store.css")" />
+</head>
+<body class="med-app-body">
+    <a class="store-skip" href="#storeMain">Đến nội dung chính</a>
+    @Html.Partial("_StoreNavbar")
+    <main id="storeMain" tabindex="-1">
+        @if (TempData["StoreNotice"] != null)
+        {
+            <p class="med-container store-notice" role="status">@TempData["StoreNotice"]</p>
+        }
+        @RenderBody()
+    </main>
+    @Html.Partial("_StoreFooter")
+    <script src="@Url.Content("~/Scripts/GeminiUI/store.js")"></script>
+</body>
+</html>

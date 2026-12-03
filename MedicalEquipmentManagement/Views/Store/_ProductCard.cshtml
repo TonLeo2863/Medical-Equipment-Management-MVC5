@@ -1,0 +1,28 @@
+@model MedicalEquipmentManagement.ViewModels.StoreProduct
+<article class="med-store-card">
+    <a class="med-store-card-media" href="@Url.Action("Product", new { id = Model.Id })">
+        <img loading="lazy" src="@Url.Content("~/Content/GeminiUI/products/" + Model.Id + ".svg")" alt="@Model.Name" />
+        <span class="med-store-card-tag med-badge @(Model.InStock ? "med-badge-success" : "med-badge-warning")">@(Model.InStock ? "Còn hàng" : "Đặt trước")</span>
+    </a>
+    <div class="med-store-card-body">
+        <div class="med-store-card-meta">@Model.Brand · @Model.Sku</div>
+        <h3 class="med-store-card-title">@Html.ActionLink(Model.Name, "Product", new { id = Model.Id })</h3>
+        <div class="med-store-card-price">@Model.PriceLabel</div>
+        <div class="med-store-card-actions">
+            @Html.ActionLink("Chi tiết", "Product", new { id = Model.Id }, new { @class = "med-btn med-btn-sm med-btn-outline" })
+            @if (Model.IsQuoteOnly || !Model.InStock)
+            {
+                @Html.ActionLink("Báo giá", "Quote", new { id = Model.Id }, new { @class = "med-btn med-btn-sm med-btn-secondary" })
+            }
+            else
+            {
+                using (Html.BeginForm("UpdateCart", "Store", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" /><input type="hidden" name="quantity" value="1" />
+                    <button class="med-btn med-btn-sm med-btn-primary" name="command" value="add">+ Giỏ hàng</button>
+                }
+            }
+        </div>
+    </div>
+</article>

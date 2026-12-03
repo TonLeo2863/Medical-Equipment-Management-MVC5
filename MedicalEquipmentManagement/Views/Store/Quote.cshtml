@@ -1,0 +1,15 @@
+@using MedicalEquipmentManagement.ViewModels
+@model StoreProduct[]
+@{ ViewBag.Title = "Yêu cầu báo giá"; }
+<section class="med-container store-page"><h1>@ViewBag.Title</h1>
+    @using (Html.BeginForm("PreviewQuote", "Store", FormMethod.Post, new { @class="store-panel store-narrow" }))
+    {
+        @Html.AntiForgeryToken()
+        <p>Chọn thiết bị và số lượng để xem thử yêu cầu. Đơn vị liên hệ được điền sẵn bằng dữ liệu mẫu.</p>
+        <label for="id" class="med-label">Thiết bị</label>
+        @Html.DropDownList("id",new SelectList(Model,"Id","Name", (string)ViewBag.SelectedProduct),new { @class="med-select" })
+        <label for="quantity" class="med-label">Số lượng dự kiến</label><input id="quantity" class="med-input" name="quantity" value="1" min="1" max="99" required type="number" />
+        <p>Đơn vị yêu cầu · Phòng khám minh họa</p>
+        <button class="med-btn med-btn-primary">Xem thử yêu cầu báo giá</button>
+    }
+</section>

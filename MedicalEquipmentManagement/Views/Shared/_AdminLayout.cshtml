@@ -19,7 +19,7 @@
         @RenderBody()
     </main>
     <footer class="site-footer">
-        <div class="container footer-col"><strong>Quản lý thiết bị y tế</strong><p>Đồ án môn Lập trình Web</p></div>
+        <div class="container footer-col"><strong>Quản lý thiết bị y tế</strong><p>@Html.ActionLink("Cửa hàng thiết bị y tế", "Index", "Store")</p></div>
     </footer>
     <script src="@Url.Content("~/Scripts/site.js")"></script>
     @RenderSection("scripts", required: false)

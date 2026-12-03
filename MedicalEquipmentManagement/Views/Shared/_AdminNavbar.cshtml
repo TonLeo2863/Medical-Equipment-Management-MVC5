@@ -52,6 +52,7 @@
                         @if (role == "ADMIN")
                         {
                             @Html.ActionLink("Quản lý tài khoản", "Index", "UserAdmin")
+                            @Html.ActionLink("Xem trước bán hàng", "Sales", "Store")
                         }
                         @Html.ActionLink("Đổi mật khẩu", "ChangePassword", "Account")
                         @using (Html.BeginForm("Logout", "Account", FormMethod.Post))

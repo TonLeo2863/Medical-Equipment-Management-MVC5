@@ -1,0 +1,39 @@
+@{
+    var action = (string)ViewContext.RouteData.Values["action"];
+    string title;
+    switch (action.ToLowerInvariant())
+    {
+        case "login": title = "Đăng nhập khách hàng"; break;
+        case "register": title = "Đăng ký khách hàng"; break;
+        case "orders": title = "Đơn hàng của tôi"; break;
+        default: title = "Hồ sơ cá nhân"; break;
+    }
+    ViewBag.Title = title;
+}
+<section class="med-container store-page">
+    <h1>@title</h1>
+    <nav class="store-actions" aria-label="Tài khoản minh họa">
+        @Html.ActionLink("Hồ sơ","Profile") @Html.ActionLink("Đơn hàng của tôi","Orders")
+        @Html.ActionLink("Đăng nhập khách hàng","Login") @Html.ActionLink("Đăng ký khách hàng","Register")
+    </nav>
+    <div class="store-panel store-narrow">
+    @if (title == "Đơn hàng của tôi")
+    {
+        <h2>Đơn hàng minh họa</h2><div class="store-order">
+            <strong>DEMO-001</strong> <span class="med-badge med-badge-info">Đang chuẩn bị</span>
+            <p>1 giường bệnh nhân inox · 7.450.000 ₫</p>
+        </div>
+    }
+    else
+    {
+        <h2>Khách hàng minh họa</h2>
+        <dl class="store-specs"><dt>Tên hiển thị</dt><dd>Khách trải nghiệm</dd>
+            <dt>Email mẫu</dt><dd>khach@@example.invalid</dd><dt>Đơn vị</dt><dd>Phòng khám mẫu</dd></dl>
+        if (title != "Hồ sơ cá nhân")
+        {
+            <p>Màn hình xem trước dùng hồ sơ có sẵn. Bạn có thể trải nghiệm mà không nhập email hoặc mật khẩu.</p>
+            @Html.ActionLink("Xem hồ sơ mẫu","Profile",null,new { @class="med-btn med-btn-primary" })
+        }
+    }
+    </div>
+</section>

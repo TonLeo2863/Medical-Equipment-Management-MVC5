@@ -1,0 +1,91 @@
+@model MedicalEquipmentManagement.ViewModels.StoreCatalog
+@{ ViewBag.Title = "Trang chủ cửa hàng"; }
+@* Banner giữ bố cục hai cột từ Gemini, số lượng lấy từ danh mục mẫu. *@
+    <section class="med-store-hero">
+      <div class="med-container med-store-hero-grid">
+        <div>
+          <span class="med-store-hero-kicker">TRANG THIẾT BỊ Y TẾ</span>
+          <h1 class="med-store-hero-title">Giải pháp Trang thiết bị Y tế Toàn diện cho Bệnh viện &amp; Gia đình</h1>
+          <p class="med-store-hero-desc">
+            Cung cấp thiết bị hồi sức cấp cứu, giường bệnh nhân inox, máy xét nghiệm, thiết bị phục hồi chức năng và máy chăm sóc sức khỏe tại nhà kèm dịch vụ lắp đặt, hiệu chuẩn kỹ thuật tận nơi.
+          </p>
+          <div class="med-store-hero-cta">
+            <a href="@Url.Action("Products")" class="med-btn med-btn-lg med-btn-primary">Xem danh mục sản phẩm</a>
+            <a href="@Url.Action("Quote")" class="med-btn med-btn-lg med-btn-outline" style="background:transparent;color:#FFFFFF;border-color:#7DD3FC;">Yêu cầu báo giá dự án</a>
+          </div>
+        </div>
+        <div class="med-store-hero-card">
+          <strong style="font-size:15px;color:#FFFFFF;display:block;margin-bottom:4px;">Danh mục thiết bị và dịch vụ</strong>
+          <span style="font-size:13px;color:#CBD5E1;">Phục vụ bệnh viện tuyến tỉnh, phòng khám đa khoa và chăm sóc y tế tại nhà.</span>
+          <div class="med-store-hero-stats">
+            <div class="med-store-stat-box"><span class="med-store-stat-num">@Model.Products.Length</span><span class="med-store-stat-label">Sản phẩm mẫu</span></div>
+            <div class="med-store-stat-box"><span class="med-store-stat-num">@Model.Categories.Length</span><span class="med-store-stat-label">Nhóm thiết bị</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Danh mục sản phẩm -->
+    <section class="med-store-section">
+      <div class="med-container">
+        <div class="med-store-section-head">
+          <h2 class="med-store-section-title">Danh mục Trang thiết bị Y tế</h2>
+          <a href="@Url.Action("Products")" class="med-btn med-btn-sm med-btn-outline">Xem tất cả →</a>
+        </div>
+        <div class="med-store-cat-grid" id="medHomeCategoryGrid">
+            @foreach (var group in Model.Categories)
+            {
+                <a class="med-store-cat-card" href="@Url.Action("Products", new { category=group.Id })">
+                    <span class="med-store-cat-icon"><img alt="" src="@Url.Content("~/Content/GeminiUI/products/"+group.Id+".svg")" /></span>
+                    <div><strong>@group.Name</strong><br /><small>@group.Desc</small></div>
+                </a>
+            }
+        </div>
+      </div>
+    </section>
+
+    <section class="med-store-section med-store-section-alt">
+        <div class="med-container">
+            <div class="med-store-section-head"><h2 class="med-store-section-title">Thiết bị y tế nổi bật</h2></div>
+            <div class="med-store-product-grid">
+                @foreach (var item in Model.Products.Where(p => p.Featured)) { @Html.Partial("_ProductCard", item) }
+            </div>
+        </div>
+    </section>
+    @foreach (var group in Model.Categories)
+    {
+        <section class="med-store-section">
+            <div class="med-container">
+                <div class="med-store-section-head">
+                    <h2 class="med-store-section-title">@group.Name</h2>
+                    <a class="med-btn med-btn-sm med-btn-outline" href="@Url.Action("Products", new { category=group.Id })">Xem nhóm →</a>
+                </div>
+                <div class="med-store-product-grid">
+                    @foreach (var item in Model.Products.Where(p => p.CategoryId == group.Id)) { @Html.Partial("_ProductCard",item) }
+                </div>
+            </div>
+        </section>
+    }
+    <!-- Dịch vụ kỹ thuật & Bảo hành bảo trì -->
+    <section class="med-store-section">
+      <div class="med-container">
+        <div class="med-store-section-head">
+          <h2 class="med-store-section-title">Dịch vụ Kỹ thuật, Bảo hành &amp; Bảo trì Y sinh</h2>
+          <a href="@Url.Action("Service")" class="med-btn med-btn-sm med-btn-outline-primary">Chi tiết dịch vụ</a>
+        </div>
+        <div class="med-store-service-grid">
+          <div class="med-store-service-box">
+            <h3 style="margin:0 0 8px;font-size:16.5px;color:var(--med-secondary);">Lắp đặt &amp; Bàn giao Chuyển giao Công nghệ</h3>
+            <p style="margin:0;color:var(--med-text-secondary);font-size:14px;">Đội ngũ kỹ sư y sinh trực tiếp lắp đặt, kiểm tra an toàn điện y tế và hướng dẫn vận hành cho bác sĩ, điều dưỡng và kỹ thuật viên.</p>
+          </div>
+          <div class="med-store-service-box">
+            <h3 style="margin:0 0 8px;font-size:16.5px;color:var(--med-secondary);">Bảo hành Chính hãng Theo Số Serial</h3>
+            <p style="margin:0;color:var(--med-text-secondary);font-size:14px;">Tra cứu bảo hành minh bạch từ 12 đến 60 tháng tùy dòng máy. Thay thế linh kiện chính hãng, hỗ trợ thiết bị dự phòng đối với máy hồi sức quan trọng.</p>
+          </div>
+          <div class="med-store-service-box">
+            <h3 style="margin:0 0 8px;font-size:16.5px;color:var(--med-secondary);">Bảo trì Định kỳ &amp; Hiệu chuẩn Kiểm định</h3>
+            <p style="margin:0;color:var(--med-text-secondary);font-size:14px;">Lập lịch bảo dưỡng phòng ngừa 3–6 tháng/lần và phối hợp trung tâm kiểm định cấp giấy chứng nhận hiệu chuẩn đạt chuẩn Bộ Y tế.</p>
+          </div>
+        </div>
+      </div>
+    </section>

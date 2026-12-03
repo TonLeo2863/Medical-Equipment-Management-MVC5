@@ -1,0 +1,11 @@
+@using MedicalEquipmentManagement.ViewModels
+@model StoreProduct[]
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.Title = "Xem trước bán hàng"; }
+<h1>@ViewBag.Title</h1>
+<p>Danh mục bán, đơn hàng và báo giá dưới đây là dữ liệu minh họa.</p>
+<section class="med-admin-card"><h2>Đơn hàng mẫu</h2><p>DEMO-001 · 1 giường bệnh nhân inox · Đang chuẩn bị</p>
+<h2>Báo giá mẫu</h2><p>DEMO-BG-01 · Monitor theo dõi bệnh nhân · Đang xem xét cấu hình</p></section>
+<h2>Sản phẩm bán hàng</h2>
+<div class="table-responsive"><table class="table"><thead><tr><th>Mã</th><th>Tên sản phẩm</th><th>Giá minh họa</th></tr></thead>
+<tbody>@foreach (var item in Model) { <tr><td>@item.Sku</td><td>@Html.ActionLink(item.Name,"Product",new {id=item.Id})</td><td>@item.PriceLabel</td></tr> }</tbody>
+</table></div>

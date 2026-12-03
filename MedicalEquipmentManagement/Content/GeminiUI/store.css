@@ -1,0 +1,661 @@
+/* Giao diện cửa hàng chỉ được tải bởi StoreLayout. Các minh họa dùng tệp SVG cục bộ. */
+.med-store-header {
+  background-color: var(--med-surface);
+  border-bottom: 1px solid var(--med-border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.med-store-topbar {
+  background-color: var(--med-secondary);
+  color: #F1F5F9;
+  font-size: 13px;
+  padding: 6px 0;
+}
+
+.med-store-topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.med-store-mainbar {
+  padding: 14px 0;
+}
+
+.med-store-mainbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.med-store-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--med-secondary);
+}
+
+.med-store-brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background-color: var(--med-primary);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.med-store-brand-title {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--med-secondary);
+  display: block;
+}
+
+.med-store-brand-sub {
+  font-size: 12px;
+  color: var(--med-text-muted);
+  display: block;
+}
+
+.med-store-search {
+  flex: 1 1 340px;
+  max-width: 520px;
+  display: flex;
+  gap: 0;
+}
+
+.med-store-search input {
+  flex: 1;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--med-primary);
+  border-right: none;
+  border-radius: var(--med-radius-sm) 0 0 var(--med-radius-sm);
+  font-size: 14.5px;
+  color: var(--med-text);
+  background: var(--med-surface);
+}
+
+.med-store-search button {
+  min-height: 42px;
+  padding: 0 18px;
+  background-color: var(--med-primary);
+  color: #FFFFFF;
+  border: 1.5px solid var(--med-primary);
+  border-radius: 0 var(--med-radius-sm) var(--med-radius-sm) 0;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.med-store-search button:hover {
+  background-color: var(--med-primary-hover);
+}
+
+.med-store-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.med-store-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--med-radius-sm);
+  border: 1px solid var(--med-border);
+  background-color: var(--med-surface);
+  color: var(--med-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+  min-height: 42px;
+}
+
+.med-store-action-btn:hover {
+  background-color: var(--med-primary-soft);
+  border-color: var(--med-primary);
+  color: var(--med-primary-hover);
+}
+
+.med-store-cart-count {
+  background-color: var(--med-error);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.med-store-nav {
+  background-color: var(--med-primary);
+  color: #FFFFFF;
+}
+
+.med-store-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.med-store-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.med-store-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 15px;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.med-store-nav-link:hover,
+.med-store-nav-link.is-active {
+  background-color: var(--med-primary-hover);
+}
+
+.med-store-mobile-toggle {
+  display: none;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+@media (max-width: 960px) {
+  .med-store-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0;
+  }
+  .med-store-nav-list {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding-bottom: 8px;
+  }
+  .med-store-nav-list.is-open {
+    display: flex;
+  }
+  .med-store-nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+.med-store-hero {
+  background-color: var(--med-secondary);
+  color: #FFFFFF;
+  padding: 36px 0;
+  border-bottom: 4px solid var(--med-primary);
+}
+
+.med-store-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .med-store-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.med-store-hero-kicker {
+  display: inline-block;
+  background-color: rgba(8, 124, 137, 0.35);
+  border: 1px solid #22B8C8;
+  color: #A5F3FC;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.med-store-hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 3.2vw, 34px);
+  line-height: 1.25;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.med-store-hero-desc {
+  margin: 0 0 22px;
+  color: #CBD5E1;
+  font-size: 15.5px;
+  max-width: 620px;
+}
+
+.med-store-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.med-store-hero-card {
+  background-color: #164468;
+  border: 1px solid #2A608B;
+  border-radius: var(--med-radius-lg);
+  padding: 20px;
+}
+
+.med-store-hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.med-store-stat-box {
+  background-color: rgba(15, 54, 84, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--med-radius-md);
+  padding: 12px;
+}
+
+.med-store-stat-num {
+  font-size: 20px;
+  font-weight: 800;
+  color: #5EEAD4;
+  display: block;
+}
+
+.med-store-stat-label {
+  font-size: 12.5px;
+  color: #E2E8F0;
+}
+
+
+.med-store-section {
+  padding: 34px 0;
+}
+
+.med-store-section-alt {
+  background-color: var(--med-surface);
+  border-top: 1px solid var(--med-border);
+  border-bottom: 1px solid var(--med-border);
+}
+
+.med-store-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--med-border);
+}
+
+.med-store-section-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--med-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.med-store-section-title::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 22px;
+  background-color: var(--med-primary);
+  border-radius: 3px;
+}
+
+
+.med-store-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.med-store-cat-card {
+  background-color: var(--med-surface);
+  border: 1px solid var(--med-border);
+  border-radius: var(--med-radius-md);
+  padding: 18px;
+  text-decoration: none;
+  color: var(--med-text);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.med-store-cat-card:hover {
+  border-color: var(--med-primary);
+  box-shadow: var(--med-shadow-md);
+}
+
+.med-store-cat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: var(--med-primary-soft);
+  color: var(--med-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+
+.med-store-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.med-store-card {
+  background-color: var(--med-surface);
+  border: 1px solid var(--med-border);
+  border-radius: var(--med-radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.med-store-card:hover {
+  border-color: var(--med-primary);
+  box-shadow: var(--med-shadow-md);
+}
+
+.med-store-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: #F8FAFC;
+  border-bottom: 1px solid var(--med-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.med-store-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.med-store-card-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.med-store-card-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.med-store-card-meta {
+  font-size: 12.5px;
+  color: var(--med-text-muted);
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.med-store-card-title {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--med-secondary);
+}
+
+.med-store-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.med-store-card-title a:hover {
+  color: var(--med-primary);
+}
+
+.med-store-card-price {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--med-primary);
+}
+
+.med-store-card-price.is-quote {
+  color: var(--med-secondary);
+  font-size: 15px;
+}
+
+.med-store-card-actions {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+
+.med-store-service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.med-store-service-box {
+  background-color: var(--med-surface);
+  border: 1px solid var(--med-border);
+  border-top: 3px solid var(--med-primary);
+  border-radius: var(--med-radius-md);
+  padding: 20px;
+}
+
+
+.med-store-catalog-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .med-store-catalog-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.med-store-filter-panel {
+  background-color: var(--med-surface);
+  border: 1px solid var(--med-border);
+  border-radius: var(--med-radius-md);
+  padding: 18px;
+}
+
+
+.med-store-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 28px;
+  background-color: var(--med-surface);
+  border: 1px solid var(--med-border);
+  border-radius: var(--med-radius-lg);
+  padding: 24px;
+}
+
+@media (max-width: 860px) {
+  .med-store-detail-grid {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+}
+
+.med-store-gallery-main {
+  aspect-ratio: 4 / 3;
+  background-color: #F8FAFC;
+  border: 1px solid var(--med-border);
+  border-radius: var(--med-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+.med-store-gallery-thumbs {
+  display: flex;
+  gap: 10px;
+}
+
+.med-store-thumb-btn {
+  width: 72px;
+  height: 54px;
+  border: 2px solid var(--med-border);
+  border-radius: 6px;
+  background-color: #F8FAFC;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.med-store-thumb-btn.is-active {
+  border-color: var(--med-primary);
+}
+
+
+.med-store-footer {
+  background-color: var(--med-secondary);
+  color: #CBD5E1;
+  padding: 36px 0 20px;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+.med-store-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.med-store-footer h4 {
+  color: #FFFFFF;
+  margin: 0 0 12px;
+  font-size: 15.5px;
+}
+
+.med-store-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.med-store-footer li {
+  margin-bottom: 8px;
+}
+
+.med-store-footer a {
+  color: #CBD5E1;
+  text-decoration: none;
+}
+
+.med-store-footer a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.med-store-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: #94A3B8;
+}
+.store-page { padding-block: 24px 36px; min-height: 55vh; }
+.store-page h1, .store-page h2 { color: var(--med-secondary); }
+.store-page h1 { font-size: clamp(1.45rem, 2.5vw, 2rem); line-height: 1.25; }
+.store-page h2 { font-size: 1.15rem; }
+.med-store-cart-count { position: static; }
+.med-store-catalog-layout > *, .med-store-detail-grid > * { min-width: 0; }
+.med-store-gallery-main img { max-width: 100%; max-height: 100%; }
+.med-store-card-actions form button { width: 100%; }
+.store-actions, .store-cart-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.store-actions { margin: 14px 0; }
+.store-cart-row { padding-block: 12px; border-bottom: 1px solid var(--med-border); }
+.store-cart-row > div { flex: 1 1 220px; }
+.store-panel { border: 1px solid var(--med-border); border-radius: var(--med-radius-md); background: white; padding: clamp(16px, 3vw, 26px); }
+.store-narrow { max-width: 44rem; }
+.store-panel .med-label, .med-store-filter-panel .med-label { margin-top: 12px; }
+.store-specs { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(0, 2fr); gap: 8px; }
+.store-specs dt { font-weight: 650; }
+.store-specs dd { margin: 0; overflow-wrap: anywhere; }
+.med-input.store-quantity { width: 5rem; }
+.med-store-topbar a { color: white; }
+.store-notice { padding-block: 12px; background: var(--med-success-soft); color: #145c39; }
+.store-skip { position: absolute; left: 8px; top: -100px; z-index: 5; background: white; padding: 8px; }
+.store-skip:focus { top: 8px; }
+.med-store-hero-cta { flex-wrap: wrap; }
+@media (max-width: 960px) {
+  /* Nếu script chưa tải, các liên kết vẫn truy cập được trong luồng trang. */
+  .med-store-nav:not(.has-toggle) .med-store-nav-list { display: flex; }
+  .med-store-nav:not(.has-toggle) button { display: none; }
+}
+@media (max-width: 600px) {
+  .med-store-mainbar-inner { flex-wrap: wrap; }
+  .med-store-search { min-width: 0; flex: 1 0 100%; order: 3; }
+  .med-store-search input { min-width: 0; }
+  .med-store-topbar-inner { flex-wrap: wrap; }
+  .med-store-actions { flex-wrap: wrap; }
+  .med-store-product-grid { grid-template-columns: minmax(0, 1fr); }
+  .med-store-cat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

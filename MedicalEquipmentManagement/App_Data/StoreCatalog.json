@@ -1,0 +1,362 @@
+{
+  "Categories": [
+    {
+      "id": "SCAT-HOSPITAL",
+      "name": "Thiết bị bệnh viện",
+      "shortName": "Bệnh viện",
+      "desc": "Giường bệnh inox, monitor theo dõi, xe đẩy cấp cứu chuyên dụng"
+    },
+    {
+      "id": "SCAT-HOME",
+      "name": "Thiết bị chăm sóc sức khỏe tại nhà",
+      "shortName": "Chăm sóc tại nhà",
+      "desc": "Máy đo huyết áp, máy tạo oxy, máy xông khí dung gia đình"
+    },
+    {
+      "id": "SCAT-LAB",
+      "name": "Thiết bị xét nghiệm",
+      "shortName": "Xét nghiệm",
+      "desc": "Máy phân tích huyết học, máy ly tâm phòng xét nghiệm"
+    },
+    {
+      "id": "SCAT-REHAB",
+      "name": "Thiết bị phục hồi chức năng",
+      "shortName": "Phục hồi chức năng",
+      "desc": "Giường kéo giãn cột sống, xe lăn hợp kim, đèn hồng ngoại"
+    }
+  ],
+  "Products": [
+    {
+      "id": "PRD-01",
+      "sku": "ME-GB-101",
+      "name": "Giường bệnh nhân Inox 304 1 tay quay nâng đầu",
+      "categoryId": "SCAT-HOSPITAL",
+      "brand": "MedEquip Pro",
+      "origin": "Việt Nam",
+      "price": 7450000,
+      "isQuoteOnly": false,
+      "inStock": true,
+      "featured": true,
+      "warrantyMonths": 24,
+      "shortDesc": "Khung inox 304 dày 1.2mm chống gỉ sét, kèm đệm xơ dừa bọc simili chống thấm và cọc truyền dịch.",
+      "specs": [
+        [
+          "Kích thước tổng thể",
+          "2050 x 900 x 550 mm"
+        ],
+        [
+          "Chất liệu khung",
+          "Inox SUS 304 bóng mờ, chịu tải 250 kg"
+        ],
+        [
+          "Góc nâng đầu",
+          "0° – 80° bằng tay quay trục vít me êm ái"
+        ],
+        [
+          "Bánh xe",
+          "4 bánh xe đường kính 125mm có khóa hãm độc lập"
+        ],
+        [
+          "Phụ kiện đi kèm",
+          "Đệm y tế dày 7cm, cây truyền dịch inox, lan can gập"
+        ]
+      ]
+    },
+    {
+      "id": "PRD-02",
+      "sku": "ME-MON-205",
+      "name": "Monitor theo dõi bệnh nhân 5 thông số E8 Pro",
+      "categoryId": "SCAT-HOSPITAL",
+      "brand": "Mindray",
+      "origin": "Trung Quốc",
+      "price": 0,
+      "isQuoteOnly": true,
+      "inStock": true,
+      "featured": true,
+      "warrantyMonths": 18,
+      "shortDesc": "Màn hình màu 12.1 inch độ phân giải cao, theo dõi ECG, SpO2, NIBP, RESP, TEMP cho phòng mổ và ICU.",
+      "specs": [
+        [
+          "Màn hình hiển thị",
+          "TFT LCD 12.1 inch chống chói, hiển thị 8 dạng sóng"
+        ],
+        [
+          "Thông số tiêu chuẩn",
+          "ECG (5 điện cực), SpO2, NIBP, Nhịp thở, Nhiệt độ"
+        ],
+        [
+          "Pin dự phòng",
+          "Lithium-ion hoạt động liên tục tối thiểu 4 giờ"
+        ],
+        [
+          "Kết nối trung tâm",
+          "Hỗ trợ mạng LAN / HL7 kết nối trạm theo dõi trung tâm"
+        ],
+        [
+          "Tiêu chuẩn chất lượng",
+          "ISO 13485, CE-MDR"
+        ]
+      ]
+    },
+    {
+      "id": "PRD-03",
+      "sku": "ME-SYR-208",
+      "name": "Bơm tiêm điện tự động hai kênh chính xác cao",
+      "categoryId": "SCAT-HOSPITAL",
+      "brand": "Terumo",
+      "origin": "Nhật Bản",
+      "price": 0,
+      "isQuoteOnly": true,
+      "inStock": true,
+      "featured": false,
+      "warrantyMonths": 24,
+      "shortDesc": "Tự động nhận diện cỡ bơm tiêm 5ml – 50ml, hệ thống cảnh báo tắc nghẽn 3 mức độ an toàn.",
+      "specs": [
+        [
+          "Tốc độ truyền",
+          "0.1 – 1.200 ml/giờ (bước chỉnh 0.1 ml/h)"
+        ],
+        [
+          "Độ chính xác cơ học",
+          "± 1%"
+        ],
+        [
+          "Cảnh báo an toàn",
+          "Tắc nghẽn (Occlusion), gần hết thuốc, pin yếu, tuột pittông"
+        ],
+        [
+          "Nguồn điện",
+          "AC 100-240V và pin sạc tích hợp 6 giờ"
+        ]
+      ]
+    },
+    {
+      "id": "PRD-04",
+      "sku": "ME-HM-301",
+      "name": "Máy đo huyết áp bắp tay tự động HEM-7156",
+      "categoryId": "SCAT-HOME",
+      "brand": "Omron",
+      "origin": "Nhật Bản",
+      "price": 1490000,
+      "isQuoteOnly": false,
+      "inStock": true,
+      "featured": true,
+      "warrantyMonths": 60,
+      "shortDesc": "Công nghệ Intellisense đo êm ái, vòng bít xoay 360° hạn chế sai số tư thế, cảnh báo rối loạn nhịp tim.",
+      "specs": [
+        [
+          "Phương pháp đo",
+          "Đo dao động kế tự động"
+        ],
+        [
+          "Dải đo huyết áp",
+          "0 – 299 mmHg (± 3 mmHg)"
+        ],
+        [
+          "Dải đo nhịp tim",
+          "40 – 180 nhịp/phút (± 5%)"
+        ],
+        [
+          "Bộ nhớ lưu trữ",
+          "60 kết quả đo kèm ngày giờ"
+        ],
+        [
+          "Nguồn điện",
+          "4 pin AA hoặc bộ đổi nguồn AC chính hãng"
+        ]
+      ]
+    },
+    {
+      "id": "PRD-05",
+      "sku": "ME-HM-304",
+      "name": "Máy tạo oxy y tế tinh khiết 5 lít/phút 8F-5AW",
+      "categoryId": "SCAT-HOME",
+      "brand": "Yuwell",
+      "origin": "Trung Quốc",
+      "price": 8950000,
+      "isQuoteOnly": false,
+      "inStock": true,
+      "featured": true,
+      "warrantyMonths": 24,
+      "shortDesc": "Nồng độ oxy tinh khiết ổn định 93% ± 3%, tích hợp chức năng xông khí dung và cảnh báo nồng độ thấp.",
+      "specs": [
+        [
+          "Lưu lượng oxy",
+          "0.5 – 5 lít/phút"
+        ],
+        [
+          "Nồng độ oxy",
+          "93% ± 3% ở mọi mức lưu lượng"
+        ],
+        [
+          "Độ ồn vận hành",
+          "≤ 48 dBA, phù hợp sử dụng ban đêm tại nhà"
+        ],
+        [
+          "Tính năng phụ trợ",
+          "Tích hợp đầu ra xông khí dung, màn hình LCD hẹn giờ"
+        ]
+      ]
+    },
+    {
+      "id": "PRD-06",
+      "sku": "ME-HM-309",
+      "name": "Máy xông khí dung nén khí không ồn NE-C101",
+      "categoryId": "SCAT-HOME",
+      "brand": "Omron",
+      "origin": "Việt Nam",
+      "price": 1120000,
+      "isQuoteOnly": false,
+      "inStock": true,
+      "featured": false,
+      "warrantyMonths": 36,
+      "shortDesc": "Kích thước hạt sương mịn 3.9 µm giúp thuốc thẩm thấu sâu vào phế nang, kèm mặt nạ người lớn và trẻ em.",
+      "specs": [
+        [
+          "Tốc độ phun khí",
+          "Khoảng 0.3 ml/phút"
+        ],
+        [
+          "Kích thước hạt (MMAD)",
+          "3.9 µm"
+        ],
+        [
+          "Dung tích cốc thuốc",
+          "Tối đa 12 ml"
+        ],
+        [
+          "Phụ kiện",
+          "Ống dẫn khí, ống ngậm, mặt nạ người lớn, mặt nạ trẻ em"
+        ]
+      ]
+    },
+    {
+      "id": "PRD-07",
+      "sku": "ME-LB-401",
+      "name": "Máy phân tích huyết học tự động 21 thông số BC-30s",
+      "categoryId": "SCAT-LAB",
+      "brand": "Mindray",
+      "origin": "Trung Quốc",
+      "price": 0,
+      "isQuoteOnly": true,
+      "inStock": true,
+      "featured": false,
+      "warrantyMonths": 18,
+      "shortDesc": "Công suất 70 mẫu/giờ, thể tích hút mẫu toàn phần chỉ 9 µL, màn hình cảm ứng 10.4 inch trực quan.",
+      "specs": [
+        [
+          "Công suất xét nghiệm",
+          "70 mẫu/giờ"
+        ],
+        [
+          "Thông số phân tích",
+          "21 thông số + 3 biểu đồ WBC, RBC, PLT"
+        ],
+        [
+          "Thể tích mẫu",
+          "9 µL (máu toàn phần) / 20 µL (pha loãng trước)"
+        ],
+        [
+          "Bộ nhớ dữ liệu",
+          "Lưu trữ tới 500.000 kết quả kèm biểu đồ"
+        ]
+      ]
+    },
+    {
+      "id": "PRD-08",
+      "sku": "ME-LB-405",
+      "name": "Máy ly tâm phòng xét nghiệm 12 ống tốc độ cao",
+      "categoryId": "SCAT-LAB",
+      "brand": "MedEquip Pro",
+      "origin": "Hàn Quốc",
+      "price": 12600000,
+      "isQuoteOnly": false,
+      "inStock": false,
+      "featured": false,
+      "warrantyMonths": 18,
+      "shortDesc": "Động cơ không chổi than êm ái, khóa nắp an toàn tự động, điều chỉnh tốc độ từ 500 – 5.000 vòng/phút.",
+      "specs": [
+        [
+          "Sức chứa Rotor",
+          "12 ống x 15 ml (góc nghiêng 45°)"
+        ],
+        [
+          "Tốc độ tối đa",
+          "5.000 rpm (RCF tối đa 3.074 x g)"
+        ],
+        [
+          "Hẹn giờ điện tử",
+          "1 – 99 phút hoặc chạy liên tục"
+        ],
+        [
+          "An toàn",
+          "Tự ngắt khi mất cân bằng hoặc mở nắp"
+        ]
+      ]
+    },
+    {
+      "id": "PRD-09",
+      "sku": "ME-RH-501",
+      "name": "Giường kéo giãn cột sống cổ và lưng điều khiển điện",
+      "categoryId": "SCAT-REHAB",
+      "brand": "Philips",
+      "origin": "Hà Lan",
+      "price": 0,
+      "isQuoteOnly": true,
+      "inStock": true,
+      "featured": false,
+      "warrantyMonths": 24,
+      "shortDesc": "Chế độ kéo liên tục và ngắt quãng lập trình sẵn, tích hợp công tắc dừng khẩn cấp cầm tay cho bệnh nhân.",
+      "specs": [
+        [
+          "Lực kéo vùng lưng",
+          "10 – 90 kg (bước chỉnh 1 kg)"
+        ],
+        [
+          "Lực kéo vùng cổ",
+          "2 – 20 kg"
+        ],
+        [
+          "Chế độ vận hành",
+          "Kéo liên tục, kéo ngắt quãng, kéo tăng tiến đa bậc"
+        ],
+        [
+          "An toàn",
+          "Nút nhấn ngắt khẩn cấp cầm tay cho người bệnh"
+        ]
+      ]
+    },
+    {
+      "id": "PRD-10",
+      "sku": "ME-RH-504",
+      "name": "Xe lăn hợp kim nhôm gấp gọn siêu nhẹ X7",
+      "categoryId": "SCAT-REHAB",
+      "brand": "Yuwell",
+      "origin": "Trung Quốc",
+      "price": 3250000,
+      "isQuoteOnly": false,
+      "inStock": true,
+      "featured": false,
+      "warrantyMonths": 12,
+      "shortDesc": "Trọng lượng chỉ 11.5 kg dễ dàng xếp gọn lên cốp ô tô, hệ thống phanh tay cho người đẩy và người ngồi.",
+      "specs": [
+        [
+          "Khung xe",
+          "Hợp kim nhôm sơn tĩnh điện chống oxy hóa"
+        ],
+        [
+          "Trọng lượng xe",
+          "11.5 kg — Tải trọng tối đa 100 kg"
+        ],
+        [
+          "Chiều rộng ghế ngồi",
+          "46 cm, đệm lưới thoáng khí"
+        ],
+        [
+          "Bánh xe",
+          "Bánh đặc PU chống thủng, đường kính bánh sau 22 inch"
+        ]
+      ]
+    }
+  ]
+}

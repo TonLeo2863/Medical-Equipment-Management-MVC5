@@ -1,0 +1,24 @@
+@{
+    var action = ((string)ViewContext.RouteData.Values["action"]).ToLowerInvariant();
+    ViewBag.Title = action == "about" ? "Giới thiệu" : action == "contact" ? "Liên hệ" : "Dịch vụ bảo hành và bảo trì";
+}
+<section class="med-container store-page"><h1>@ViewBag.Title</h1>
+    <div class="store-panel">
+    @if (action == "about")
+    {
+        <h2>Medical Equipment</h2><p>Cửa hàng trải nghiệm giới thiệu các nhóm thiết bị dành cho bệnh viện, xét nghiệm, phục hồi chức năng và chăm sóc tại nhà.</p>
+        @Html.ActionLink("Khám phá danh mục", "Products")
+    }
+    else if (action == "contact")
+    {
+        <h2>Liên hệ tư vấn</h2><p>Đầu mối minh họa · Phòng tư vấn thiết bị y tế</p>
+        <p>Email mẫu · tuvan@@example.invalid</p>@Html.ActionLink("Xem thử yêu cầu báo giá", "Quote")
+    }
+    else
+    {
+        <h2>Bảo hành theo thiết bị</h2><p>Thời hạn bảo hành mẫu được ghi trên trang chi tiết từng sản phẩm.</p>
+        <h2>Bảo trì thiết bị</h2><p>Dịch vụ minh họa gồm kiểm tra tình trạng, lập lịch bảo dưỡng và hướng dẫn sử dụng sau bàn giao.</p>
+        @Html.ActionLink("Xem thiết bị", "Products")
+    }
+    </div>
+</section>

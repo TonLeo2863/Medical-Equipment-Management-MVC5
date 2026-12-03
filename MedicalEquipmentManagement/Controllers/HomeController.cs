@@ -23,7 +23,7 @@ namespace MedicalEquipmentManagement.Controllers
                 {
                     if (SessionAccount.HasBinding(HttpContext))
                         Session.Clear();
-                    return View();
+                    return RedirectToAction("Index", "Store");
                 }
                 var userId = (int)Session["UserId"];
                 bool showCosts = role == "ADMIN" || role == "MANAGER";
