@@ -1,6 +1,6 @@
 /* Bảng màu, phông hệ thống và thành phần chung lấy từ bộ giao diện Gemini. */
 :root {
-  
+
   --med-primary: #087C89;
   --med-primary-hover: #06636E;
   --med-primary-soft: #E6F4F6;
@@ -8,7 +8,7 @@
   --med-secondary-hover: #0A253B;
   --med-secondary-soft: #E8EEF4;
 
-  
+
   --med-bg: #F4F7FA;
   --med-surface: #FFFFFF;
   --med-surface-alt: #F9FBFD;
@@ -18,7 +18,7 @@
   --med-text-secondary: #4B5563;
   --med-text-muted: #6B7280;
 
-  
+
   --med-success: #168A50;
   --med-success-soft: #E7F5EE;
   --med-warning: #D97706;
@@ -28,11 +28,11 @@
   --med-info: #0284C7;
   --med-info-soft: #E0F2FE;
 
-  
+
   --med-font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
   --med-font-mono: Consolas, 'Courier New', monospace;
 
-  
+
   --med-radius-sm: 6px;
   --med-radius-md: 8px;
   --med-radius-lg: 12px;
@@ -40,7 +40,7 @@
   --med-shadow-md: 0 4px 12px rgba(15, 54, 84, 0.08);
   --med-shadow-lg: 0 10px 25px rgba(15, 54, 84, 0.14);
 
-  
+
   --med-focus-ring: 0 0 0 3px rgba(8, 124, 137, 0.28);
 }
 

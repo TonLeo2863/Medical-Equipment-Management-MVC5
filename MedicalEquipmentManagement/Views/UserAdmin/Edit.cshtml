@@ -1,6 +1,6 @@
 ﻿@model MedicalEquipmentManagement.ViewModels.UserAdminInput
 @{ ViewBag.Title = Model.UserId == 0 ? "Thêm tài khoản" : "Sửa tài khoản"; }
-<section class="form-card">
+<section class="form-card med-admin-card">
 <h1>@ViewBag.Title</h1>
 @using (Html.BeginForm("Edit", "UserAdmin", new { id = Model.UserId == 0 ? (int?)null : Model.UserId }, FormMethod.Post, new { novalidate = "novalidate" }))
 {

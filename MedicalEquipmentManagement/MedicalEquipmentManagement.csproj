@@ -169,6 +169,8 @@
     <Compile Include="ViewModels\KeywordSearchViewModel.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="ViewModels\DashboardViewModel.cs" />
+    <Content Include="Views\Shared\_AuthLayout.cshtml" />
+    <Content Include="Content\GeminiUI\auth.css" />
     <Content Include="Content\GeminiUI\admin.css" />
     <Content Include="Content\GeminiUI\tokens.css" />
     <Content Include="Views\Shared\_Notices.cshtml" />

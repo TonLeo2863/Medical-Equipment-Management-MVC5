@@ -1,0 +1,106 @@
+/* Thẻ xác thực nội bộ sử dụng bố cục Gemini và thông báo của ModelState. */
+.med-auth-wrapper {
+  min-height: calc(100vh - 42px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  background-color: var(--med-bg);
+}
+
+.med-auth-card {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--med-surface);
+  border: 1px solid var(--med-border);
+  border-top: 4px solid var(--med-primary);
+  border-radius: var(--med-radius-lg);
+  box-shadow: var(--med-shadow-md);
+  padding: 28px;
+}
+
+.med-auth-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.med-auth-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: var(--med-primary);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.med-auth-title {
+  margin: 0 0 4px;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--med-secondary);
+}
+
+.med-auth-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--med-text-secondary);
+}
+
+.med-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.med-password-wrap .med-input {
+  padding-right: 44px;
+}
+
+.med-password-toggle {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  color: var(--med-text-secondary);
+  cursor: pointer;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.med-pw-rules {
+  background-color: var(--med-surface-alt);
+  border: 1px solid var(--med-border);
+  border-radius: var(--med-radius-sm);
+  padding: 10px 12px;
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+
+.med-pw-rule {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--med-text-muted);
+  margin-bottom: 3px;
+}
+
+.med-pw-rule:last-child {
+  margin-bottom: 0;
+}
+
+.med-pw-rule.is-valid {
+  color: var(--med-success);
+  font-weight: 600;
+}
+.med-auth-wrapper { min-height: 100vh; flex-direction: column; }
+.med-auth-wrapper > .notice { width: min(100%,460px); }
+.med-auth-card .field { margin-bottom: 16px; }
+.med-auth-card .btn-primary { background: var(--med-primary); color: white; border-radius: 6px; }
+.med-auth-card .btn-primary:hover { background: var(--med-primary-hover); }
+.med-auth-card a { color: var(--med-primary-hover); }
+.med-auth-card .login-note { margin: 16px 0 0; font-size: 14px; }

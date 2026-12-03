@@ -1,0 +1,19 @@
+@* Khu vực đăng nhập chỉ tải CSS cho biểu mẫu. site.js dùng lại xử lý hiện mật khẩu và gửi form. *@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title · MedEquip</title>
+    <link rel="stylesheet" href="@Url.Content("~/Content/Site.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/GeminiUI/tokens.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/GeminiUI/auth.css")" />
+</head>
+<body class="med-app-body">
+    <main class="med-auth-wrapper" id="mainContent">
+        @Html.Partial("_Notices")
+        @RenderBody()
+    </main>
+    <script src="@Url.Content("~/Scripts/site.js")"></script>
+</body>
+</html>

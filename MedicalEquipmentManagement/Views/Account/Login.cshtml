@@ -1,21 +1,13 @@
 ﻿@model MedicalEquipmentManagement.ViewModels.LoginInput
-@{ ViewBag.Title = "Đăng nhập"; }
-<section class="login-wrap">
-    <div class="login-visual">
-        @* Minh họa SVG cục bộ của giao diện gốc, trang đăng nhập vẫn dùng được ngoại tuyến. *@
-        <svg class="login-visual-art" viewBox="0 0 260 150" fill="none" stroke="currentColor"
-             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="14" y="14" width="176" height="110" rx="10" />
-            <path d="M28 74h34l9-16 11 34 12-46 10 28 7-12h41M102 124v14M70 138h64" />
-            <path d="M208 30v22a20 20 0 0 1-40 0V30M168 30h-6M208 30h6M188 72v14a16 16 0 0 0 32 0v-6" />
-            <circle cx="220" cy="74" r="7" />
-        </svg>
-        <h2>Cổng quản trị thiết bị y tế</h2>
-        <p>Theo dõi tài sản, điều chuyển, sửa chữa và lịch kỹ thuật.</p>
-    </div>
-    <div class="login-form">
-        <h1>Đăng nhập</h1>
-        <p class="login-intro">Dùng tài khoản được cấp bởi quản trị hệ thống.</p>
+@{ Layout = "~/Views/Shared/_AuthLayout.cshtml"; ViewBag.Title = "Đăng nhập"; }
+<section class="med-auth-card">
+    <header class="med-auth-header">
+        <div class="med-auth-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/></svg>
+        </div>
+        <h1 class="med-auth-title">Đăng nhập hệ thống</h1>
+        <p class="med-auth-sub">MedEquip · Quản trị thiết bị y tế</p>
+    </header>
         @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { novalidate = "novalidate" }))
         {
             @Html.AntiForgeryToken()
@@ -36,5 +28,5 @@
             <button class="btn btn-primary btn-block" type="submit">Đăng nhập</button>
         }
         <p class="login-note">Quên mật khẩu? Liên hệ quản trị viên hệ thống của đơn vị.</p>
-    </div>
+    <p>@Html.ActionLink("Về trang chủ", "Index", "Home")</p>
 </section>
