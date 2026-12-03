@@ -16,9 +16,11 @@ namespace MedicalEquipmentManagement.Controllers
     {
         private readonly MedicalEquipmentContext db = new MedicalEquipmentContext();
 
+        /// <summary>Liệt kê tài sản còn hiệu lực. Bộ đếm toàn kho dùng cùng phạm vi xóa mềm với Dashboard.</summary>
         public ActionResult Index(int? departmentId, string status, string keyword)
         {
-            var query = db.EquipmentAssets
+            var currentAssets = db.EquipmentAssets.Where(a => !a.IsDeleted);
+            var query = currentAssets
                 .Include(a => a.EquipmentModel)
                 .Include(a => a.Department)
                 .AsQueryable();
@@ -43,11 +45,11 @@ namespace MedicalEquipmentManagement.Controllers
 
             var assets = query.OrderBy(a => a.AssetId).ToList();
 
-            // Thống kê bằng LINQ
-            ViewBag.TotalAssets = db.EquipmentAssets.Count();
-            ViewBag.ActiveAssets = db.EquipmentAssets.Count(a => a.Status == "Đang hoạt động");
-            ViewBag.MaintenanceAssets = db.EquipmentAssets.Count(a => a.Status == "Đang bảo trì");
-            ViewBag.UnassignedAssets = db.EquipmentAssets.Count(a => a.DepartmentId == null);
+            // Bộ lọc tìm kiếm chỉ thu hẹp danh sách. Các thẻ luôn phản ánh toàn kho.
+            ViewBag.TotalAssets = currentAssets.Count();
+            ViewBag.ActiveAssets = currentAssets.Count(a => a.Status == "Đang hoạt động");
+            ViewBag.MaintenanceAssets = currentAssets.Count(a => a.Status == "Đang bảo trì");
+            ViewBag.UnassignedAssets = currentAssets.Count(a => a.DepartmentId == null);
 
             ViewBag.DepartmentList = new SelectList(db.Departments.Where(d => d.IsActive).OrderBy(d => d.Name), "DepartmentId", "Name", departmentId);
             ViewBag.CurrentDeptId = departmentId;

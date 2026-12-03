@@ -237,6 +237,19 @@ function Invoke-CatalogChecks($admin) {
     Assert-Equal 'MVC xóa mềm EquipmentAsset' (Post-Form $admin "/Equipment/Delete/$mvcId" @{}).Status 302
     Assert-Equal 'MVC giữ bản ghi với cờ IsDeleted' (Sql 'SELECT IsDeleted FROM dbo.EquipmentAssets WHERE AssetId=@id' @{id=$mvcId}) $true
     Assert-Equal 'MVC ẩn thiết bị đã xóa mềm' (Invoke-Request $admin GET "/Equipment/Details/$mvcId").Status 404
+    # Dùng chính thiết bị vừa xóa mềm để đối chiếu danh sách và bốn thẻ toàn kho.
+    $inventory = Invoke-Request $admin GET "/Inventory?keyword=$deviceCode"
+    Assert-Equal 'Kho trả trang tra cứu sau xóa mềm' $inventory.Status 200
+    Assert-Equal 'Kho ẩn dòng thiết bị đã xóa mềm' $inventory.Body.Contains("DeviceHistory/$mvcId") $false
+    Assert-Equal 'Kho hiển thị trạng thái tìm kiếm rỗng' $inventory.Body.Contains('Không tìm thấy thiết bị nào') $true
+    $counts = [regex]::Matches($inventory.Body, 'class="stat-value">([0-9]+)<')
+    Assert-Equal 'Kho có bốn thẻ thống kê' $counts.Count 4
+    $filters = @('1=1', "Status=N'Đang hoạt động'", "Status=N'Đang bảo trì'", 'DepartmentId IS NULL')
+    for ($index = 0; $index -lt $filters.Count; $index++) {
+        $expected = Sql ("SELECT COUNT(*) FROM dbo.EquipmentAssets WHERE IsDeleted=0 AND " + $filters[$index])
+        Assert-Equal "Thẻ kho $index khớp tài sản còn hiệu lực trong SQL" ([int]$counts[$index].Groups[1].Value) $expected
+    }
+
 
 }
 
