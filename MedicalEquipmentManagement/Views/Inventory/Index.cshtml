@@ -56,8 +56,10 @@
         <div>
             <select name="status" class="search-input" style="padding: 10px 14px; border-radius: var(--radius-full); cursor: pointer;">
                 <option value="">-- Tất cả trạng thái --</option>
-                <option value="Đang hoạt động" @(ViewBag.CurrentStatus == "Đang hoạt động" ? "selected" : "")>Đang hoạt động</option>
-                <option value="Đang bảo trì" @(ViewBag.CurrentStatus == "Đang bảo trì" ? "selected" : "")>Đang bảo trì</option>
+                @foreach (var state in MedicalEquipmentManagement.Models.AssetStatus.All)
+                {
+                    <option value="@state" selected="@(ViewBag.CurrentStatus == state ? "selected" : null)">@state</option>
+                }
                 <option value="Chưa phân bổ" @(ViewBag.CurrentStatus == "Chưa phân bổ" ? "selected" : "")>Chưa phân bổ</option>
             </select>
         </div>
@@ -113,7 +115,7 @@
                         <td>
                             @if (item.Department != null)
                             {
-                                <a href="@Url.Action("Details", "Department", new { id = item.DepartmentId })" style="font-weight: 500;">
+                                <a href="@Url.Action("Index", new { departmentId = item.DepartmentId })" style="font-weight: 500;">
                                     @item.Department.Name
                                 </a>
                                 <div style="font-size: 11px; color: var(--color-text-tertiary);">@item.Department.Location</div>

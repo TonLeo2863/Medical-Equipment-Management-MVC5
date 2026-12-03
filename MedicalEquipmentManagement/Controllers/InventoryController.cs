@@ -30,7 +30,12 @@ namespace MedicalEquipmentManagement.Controllers
                 query = query.Where(a => a.DepartmentId == departmentId.Value);
             }
 
-            if (!string.IsNullOrWhiteSpace(status))
+            // Bộ lọc kho trung tâm dựa vào vị trí, độc lập với trạng thái vận hành.
+            if (status == "Chưa phân bổ")
+            {
+                query = query.Where(a => !a.DepartmentId.HasValue);
+            }
+            else if (!string.IsNullOrWhiteSpace(status))
             {
                 query = query.Where(a => a.Status == status);
             }
