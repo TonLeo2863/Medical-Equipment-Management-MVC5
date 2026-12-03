@@ -11,8 +11,8 @@
 }
 else
 {
-    <h1>@ViewBag.Title</h1>
-    using (Html.BeginForm("Index", "Home", FormMethod.Get, new { @class = "dashboard-filters" }))
+    <h1 class="med-admin-page-title">@ViewBag.Title</h1>
+    using (Html.BeginForm("Index", "Home", FormMethod.Get, new { @class = "dashboard-filters med-admin-toolbar med-admin-card" }))
     {
         <div class="field">@Html.LabelFor(m => m.DepartmentId, "Khoa/phòng") @Html.DropDownListFor(m => m.DepartmentId, Model.DepartmentOptions, "Tất cả")</div>
         <div class="field">@Html.LabelFor(m => m.Days, "Thời hạn cảnh báo") @Html.DropDownListFor(m => m.Days, new SelectList(new[] { 15, 30 }))</div>
@@ -22,27 +22,28 @@ else
         }
         <button class="btn btn-primary" type="submit">Áp dụng</button>
     }
-    <div class="dashboard-grid">
-        <article><span>Tổng thiết bị</span><strong>@Model.TotalAssets</strong></article>
+    @* Thẻ và biểu đồ dùng chung ViewModel đã lọc theo vai trò, khoa và thời gian ở server. *@
+    <div class="dashboard-grid med-admin-kpi-grid">
+        <article class="med-admin-kpi"><span>Tổng thiết bị</span><strong>@Model.TotalAssets</strong></article>
         @foreach (var state in Model.States)
         {
-            <article><span>@state.Label</span><strong>@state.Count</strong></article>
+            <article class="med-admin-kpi @(state.Label == MedicalEquipmentManagement.Models.AssetStatus.Active ? "is-success" : state.Label == MedicalEquipmentManagement.Models.AssetStatus.Broken ? "is-error" : "is-navy")"><span>@state.Label</span><strong>@state.Count</strong></article>
         }
-        <article><span>Phiếu đang mở trong phạm vi</span><strong>@Model.OpenOrders</strong></article>
-        <article><span>Khoa/phòng</span><strong>@Model.DepartmentCount</strong></article>
-        <article><span>Đến hạn bảo trì</span><strong>@Model.MaintenanceDue</strong></article>
-        <article><span>Đến hạn hiệu chuẩn</span><strong>@Model.CalibrationDue</strong></article>
+        <article class="med-admin-kpi"><span>Phiếu đang mở trong phạm vi</span><strong>@Model.OpenOrders</strong></article>
+        <article class="med-admin-kpi"><span>Khoa/phòng</span><strong>@Model.DepartmentCount</strong></article>
+        <article class="med-admin-kpi"><span>Đến hạn bảo trì</span><strong>@Model.MaintenanceDue</strong></article>
+        <article class="med-admin-kpi"><span>Đến hạn hiệu chuẩn</span><strong>@Model.CalibrationDue</strong></article>
     </div>
     <div class="dashboard-charts">
-        <section><h2>Tình trạng thiết bị</h2><div class="chart-panel"><canvas id="asset-states" role="img" aria-label="Tỷ lệ tài sản theo trạng thái"></canvas></div></section>
-        <section><h2>Thiết bị theo khoa/phòng</h2><div class="chart-panel"><canvas id="asset-departments" role="img" aria-label="Số tài sản theo khoa/phòng"></canvas></div></section>
+        <section class="med-admin-card"><h2 class="med-admin-card-title">Tình trạng thiết bị</h2><div class="chart-panel"><canvas id="asset-states" role="img" aria-label="Tỷ lệ tài sản theo trạng thái"></canvas></div></section>
+        <section class="med-admin-card"><h2 class="med-admin-card-title">Thiết bị theo khoa/phòng</h2><div class="chart-panel"><canvas id="asset-departments" role="img" aria-label="Số tài sản theo khoa/phòng"></canvas></div></section>
         @if (Model.ShowCosts)
         {
-            <section><h2>Chi phí bảo trì năm @Model.Year</h2><p>Tổng cộng @Model.AnnualCost.ToString("N0") VND</p><div class="chart-panel"><canvas id="maintenance-costs" role="img" aria-label="Chi phí bảo trì theo tháng"></canvas></div></section>
+            <section class="med-admin-card"><h2 class="med-admin-card-title">Chi phí bảo trì năm @Model.Year</h2><p>Tổng cộng @Model.AnnualCost.ToString("N0") VND</p><div class="chart-panel"><canvas id="maintenance-costs" role="img" aria-label="Chi phí bảo trì theo tháng"></canvas></div></section>
         }
     </div>
-    <section>
-        <h2>Cảnh báo ưu tiên</h2>
+    <section class="med-admin-card">
+        <h2 class="med-admin-card-title">Cảnh báo ưu tiên</h2>
         @if (!Model.Alerts.Any())
         {
             <p>Không có thiết bị đến hạn trong phạm vi đã chọn.</p>

@@ -1,5 +1,21 @@
 # Tiến độ phát hành
 
+## Tích hợp Gemini · 03/12/2026
+
+Nhánh làm việc `feature/gemini-ui-integration`. Mốc dự phòng Classic là `de4fdb2`.
+
+| Giai đoạn | Commit | Kết quả đã chạy |
+|---|---|---|
+| Rà soát nguồn | `48064dc` | 22 HTML, 7 JavaScript qua kiểm tra cú pháp, 5 CSS. Bảng ánh xạ tại Docs/UI. |
+| Layout / CI | `ed022a9` | Navbar ngang và partial thông báo, workflow build trên nhánh tích hợp. |
+| Tài khoản | `e4cf04e` | 6 PASS trên Edge, gồm RC-005–007. |
+| Danh mục | `4b4927f` | 36 PASS trên IIS và fixture BetaTest. |
+| Kho | `57f593e` | 44 PASS, gồm tài sản xóa mềm và bốn bộ đếm đối chiếu SQL. |
+| Kỹ thuật | `7f54bfe` | 257 PASS, 0 FAIL trong bộ hồi quy đầy đủ với Edge/SQL/IIS và ZXing. |
+
+Đường dẫn thay đổi theo mốc lấy bằng `git show --stat <SHA>`. Đang đối chiếu Dashboard, sau đó tích hợp cửa hàng, ảnh minh chứng và hồi quy cuối.
+
+
 ## Checkpoint hiện tại · Navbar cổ điển · 28/11/2026
 
 - Nhánh làm việc `fix/rc-classic-ui`, tạo từ HEAD sạch `dde840fb6e45e6af799a27b4a316375a6f99d1cc` đã đối chiếu trên GitHub. Mốc giao diện tham khảo `793e38690c5467df5cb67b2e3ec13443103a1952`. Commit giao diện mới `23ef0d9`, commit bổ sung nhánh cho CI `3fa9ece`. Lấy SHA bàn giao gồm cả báo cáo bằng `git rev-parse HEAD`.

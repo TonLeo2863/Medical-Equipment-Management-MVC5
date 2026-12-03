@@ -441,3 +441,14 @@ main h1, main h2, .page-header h2 { color: var(--med-secondary); font-size: 1.45
   /* Giữ tương phản khi menu ngang chuyển thành danh sách nổi trên điện thoại. */
   .has-toggle .nav-links { background: var(--med-secondary); }
 }
+
+/* Lưới dùng min(100%, ...) để thẻ và biểu đồ luôn vừa khung hẹp. */
+.dashboard-grid .med-admin-kpi { border-left: 4px solid var(--med-primary); border-radius: 8px; align-items: flex-start; flex-direction: column; gap: 3px; }
+.dashboard-grid .med-admin-kpi.is-success { border-left-color: var(--med-success); }
+.dashboard-grid .med-admin-kpi.is-error { border-left-color: var(--med-error); }
+.dashboard-grid .med-admin-kpi.is-navy { border-left-color: var(--med-secondary); }
+.dashboard-grid .med-admin-kpi strong { color: var(--med-secondary); font-size: 1.6rem; }
+.dashboard-grid .med-admin-kpi span { color: var(--med-text-secondary); font-size: .86rem; font-weight: 600; }
+.dashboard-charts .med-admin-card { margin: 0; }
+.dashboard-charts .med-admin-card-title { font-size: 1rem; margin-bottom: 1rem; }
+.med-admin-toolbar { margin-top: 1rem; }

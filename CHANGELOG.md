@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 03/12/2026 · Tích hợp Gemini
+
+- Gắn bảng màu và bố cục ngang vào Razor, chuyển màn đăng nhập sang thẻ Gemini, bổ sung tab CRUD và tiến độ phiếu từ dữ liệu thật.
+- Đồng bộ thống kê kho và danh sách tra cứu với cờ xóa mềm. Bổ sung hồi quy bằng tài sản fixture trên BetaTest.
+
 ## Navbar cổ điển · fix/rc-classic-ui
 
 - Khôi phục Navbar ngang, nền sáng, màu xanh dương, khung nội dung 1120 px và minh họa đăng nhập theo giao diện `793e386`. Nhóm Danh mục và Kho có nút mở riêng. Thanh điều hướng thu gọn thành nút Menu trên màn hình hẹp.

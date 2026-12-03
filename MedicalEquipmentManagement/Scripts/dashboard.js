@@ -21,7 +21,7 @@
     const departments = JSON.parse(source.dataset.departments);
     const costs = JSON.parse(source.dataset.costs);
     draw("asset-states", "doughnut", states.map(row => row.Label), states.map(row => row.Count),
-        ["#06766c", "#b86a15", "#b43649", "#687487", "#3c69aa"]);
-    draw("asset-departments", "bar", departments.map(row => row.Label), departments.map(row => row.Count), "#06766c");
-    draw("maintenance-costs", "bar", costs.map((_, index) => "Tháng " + (index + 1)), costs, "#316594");
+        ["#087C89", "#D97706", "#BC3545", "#687487", "#3c69aa"]);
+    draw("asset-departments", "bar", departments.map(row => row.Label), departments.map(row => row.Count), "#087C89");
+    draw("maintenance-costs", "bar", costs.map((_, index) => "Tháng " + (index + 1)), costs, "#0F3654");
 })();
