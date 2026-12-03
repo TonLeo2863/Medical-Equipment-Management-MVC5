@@ -169,6 +169,9 @@
     <Compile Include="ViewModels\KeywordSearchViewModel.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="ViewModels\DashboardViewModel.cs" />
+    <Content Include="Content\GeminiUI\admin.css" />
+    <Content Include="Content\GeminiUI\tokens.css" />
+    <Content Include="Views\Shared\_Notices.cshtml" />
     <Content Include="Scripts\dashboard.js" />
     <Content Include="Scripts\vendor\chart.umd.min.js" />
     <Content Include="Scripts\vendor\chart.js.LICENSE.md" />
@@ -248,7 +251,7 @@
     <Content Include="Views\Web.config" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\Error.cshtml" />
-    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Shared\_AdminLayout.cshtml" />
     <Content Include="Views\Home\About.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Account\Login.cshtml" />
@@ -298,7 +301,7 @@
     <Content Include="Views\Equipment\_History.cshtml" />
     <Content Include="Views\Equipment\Delete.cshtml" />
     <Content Include="Views\Equipment\Import.cshtml" />
-    <Content Include="Views\Shared\_Navbar.cshtml" />
+    <Content Include="Views\Shared\_AdminNavbar.cshtml" />
     <Content Include="Views\Error\NotFound.cshtml" />
     <Content Include="Views\Error\ServerError.cshtml" />
     <Content Include="Views\Error\AccessDenied.cshtml" />

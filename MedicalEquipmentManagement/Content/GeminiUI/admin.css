@@ -1,0 +1,443 @@
+/* Khung ngang, bảng, thẻ thống kê và trạng thái kỹ thuật của khu vực nội bộ. */
+.med-admin-navbar {
+  background-color: var(--med-secondary);
+  color: #FFFFFF;
+  border-bottom: 3px solid var(--med-primary);
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+}
+
+.med-admin-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58px;
+  gap: 12px;
+}
+
+.med-admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.med-admin-brand-badge {
+  background-color: var(--med-primary);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.med-admin-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.med-admin-menu-item {
+  position: relative;
+}
+
+.med-admin-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #E2E8F0;
+  font-family: var(--med-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.med-admin-nav-btn:hover,
+.med-admin-nav-btn.is-active {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.med-admin-nav-btn.is-active {
+  box-shadow: inset 0 -2px 0 #38BDF8;
+}
+
+
+.med-admin-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 235px;
+  background-color: var(--med-surface);
+  border: 1px solid var(--med-border);
+  border-radius: var(--med-radius-md);
+  box-shadow: var(--med-shadow-lg);
+  padding: 6px;
+  display: none;
+  z-index: 1100;
+}
+
+.med-admin-dropdown.is-open {
+  display: block;
+}
+
+.med-admin-dropdown.med-dropdown-align-right {
+  left: auto;
+  right: 0;
+}
+
+.med-admin-dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  color: var(--med-text);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.med-admin-dropdown-link:hover,
+.med-admin-dropdown-link.is-active {
+  background-color: var(--med-primary-soft);
+  color: var(--med-primary-hover);
+  font-weight: 600;
+}
+
+.med-admin-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.med-admin-hamburger {
+  display: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  border-radius: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+@media (max-width: 1023px) {
+  .med-admin-hamburger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .med-admin-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--med-secondary);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 2px solid var(--med-primary);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 16px 16px;
+    gap: 4px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+  .med-admin-menu.is-open {
+    display: flex;
+  }
+  .med-admin-nav-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .med-admin-dropdown {
+    position: static;
+    box-shadow: none;
+    background-color: rgba(15, 54, 84, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 4px 0 4px 12px;
+  }
+  .med-admin-dropdown-link {
+    color: #E2E8F0;
+  }
+  .med-admin-dropdown-link:hover,
+  .med-admin-dropdown-link.is-active {
+    background-color: rgba(8, 124, 137, 0.45);
+    color: #FFFFFF;
+  }
+}
+
+
+.med-admin-main {
+  padding: 24px 0 44px;
+}
+
+.med-admin-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.med-admin-page-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--med-secondary);
+}
+
+.med-admin-page-sub {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  color: var(--med-text-secondary);
+}
+
+.med-admin-card {
+  background-color: var(--med-surface);
+  border: 1px solid var(--med-border);
+  border-radius: var(--med-radius-md);
+  box-shadow: var(--med-shadow-sm);
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.med-admin-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--med-border);
+}
+
+.med-admin-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--med-secondary);
+}
+
+
+.med-admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.med-admin-kpi {
+  background-color: var(--med-surface);
+  border: 1px solid var(--med-border);
+  border-left: 4px solid var(--med-primary);
+  border-radius: var(--med-radius-md);
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.med-admin-kpi.is-success { border-left-color: var(--med-success); }
+.med-admin-kpi.is-warning { border-left-color: var(--med-warning); }
+.med-admin-kpi.is-error { border-left-color: var(--med-error); }
+.med-admin-kpi.is-navy { border-left-color: var(--med-secondary); }
+
+.med-admin-kpi-label {
+  font-size: 13px;
+  color: var(--med-text-secondary);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.med-admin-kpi-val {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--med-secondary);
+  line-height: 1.15;
+}
+
+.med-admin-kpi-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background-color: var(--med-bg);
+  color: var(--med-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+
+.med-admin-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+
+.med-admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.med-admin-toolbar .med-input,
+.med-admin-toolbar .med-select {
+  width: auto;
+  min-width: 180px;
+  flex: 1 1 180px;
+}
+
+
+.med-admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 2px solid var(--med-border);
+  margin-bottom: 18px;
+}
+
+.med-admin-tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 10px 16px;
+  font-family: var(--med-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--med-text-secondary);
+  cursor: pointer;
+}
+
+.med-admin-tab:hover {
+  color: var(--med-primary);
+}
+
+.med-admin-tab.is-active {
+  color: var(--med-primary);
+  border-bottom-color: var(--med-primary);
+}
+
+
+.med-workflow-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 12px;
+  background-color: var(--med-surface-alt);
+  border: 1px solid var(--med-border);
+  border-radius: var(--med-radius-md);
+}
+
+.med-workflow-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--med-text-muted);
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.med-workflow-step.is-done {
+  background-color: var(--med-success-soft);
+  color: #116B3E;
+}
+
+.med-workflow-step.is-current {
+  background-color: var(--med-primary);
+  color: #FFFFFF;
+}
+
+
+.med-dropzone {
+  border: 2px dashed var(--med-primary);
+  background-color: var(--med-primary-soft);
+  border-radius: var(--med-radius-lg);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.med-dropzone:hover {
+  background-color: #D7EEF1;
+}
+
+
+.med-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+/* Ánh xạ các biến đang dùng trong Razor sang bảng màu Gemini. */
+:root {
+  --color-bg: var(--med-bg);
+  --color-surface-alt: var(--med-surface-alt);
+  --color-text-primary: var(--med-text);
+  --color-text-secondary: var(--med-text-secondary);
+  --color-text-tertiary: var(--med-text-muted);
+  --color-accent: var(--med-primary);
+  --color-accent-hover: var(--med-primary-hover);
+  --color-accent-active: var(--med-primary-hover);
+  --color-accent-soft: var(--med-primary-soft);
+  --color-success: var(--med-success);
+  --color-danger: #b32638;
+  --color-warning: #986000;
+  --color-border: var(--med-border-strong);
+  --color-border-soft: var(--med-border);
+  --radius-full: var(--med-radius-sm);
+  --shadow-sm: var(--med-shadow-sm);
+}
+.container { max-width: 1320px; }
+main.container { padding-block: 24px 44px; }
+.navbar { background: var(--med-secondary); border-bottom: 3px solid var(--med-primary); }
+.brand, .nav-links > a, .nav-links summary { color: white; }
+.brand-mark { background: var(--med-primary); }
+.nav-links > a:hover, .nav-links summary:hover, .nav-links details[open] > summary,
+.nav-links > a[aria-current="page"] { background: var(--med-primary-hover); color: white; }
+.nav-links summary::after { filter: brightness(0) invert(1); }
+.nav-panel { z-index: 2; }
+main h1, main h2, .page-header h2 { color: var(--med-secondary); font-size: 1.45rem; font-weight: 750; }
+.table-card, .table-responsive, .toolbar-card, .form-card {
+  border: 1px solid var(--med-border); border-radius: var(--med-radius-md);
+  background: white; box-shadow: var(--med-shadow-sm);
+}
+.data-table th, .table th { background: var(--med-secondary-soft); color: var(--med-secondary); }
+.btn { border-radius: var(--med-radius-sm); }
+.site-footer { border-top: 3px solid var(--med-primary); background: var(--med-secondary); }
+.site-footer strong, .site-footer p, .site-footer a { color: white; }
+@media (max-width: 60rem) {
+  /* Giữ tương phản khi menu ngang chuyển thành danh sách nổi trên điện thoại. */
+  .has-toggle .nav-links { background: var(--med-secondary); }
+}

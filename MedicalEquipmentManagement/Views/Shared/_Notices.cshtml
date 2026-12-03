@@ -1,0 +1,9 @@
+@* Đọc mỗi khóa TempData một lần ở layout để thông báo tồn tại đúng qua một lần redirect. *@
+@foreach (var notice in new[] { new { Key = "Error", Label = "Lỗi", Kind = "error" }, new { Key = "Warning", Label = "Cảnh báo", Kind = "warning" }, new { Key = "Success", Label = "Thành công", Kind = "success" } })
+{
+    var message = TempData[notice.Key] as string;
+    if (!string.IsNullOrEmpty(message))
+    {
+        <div class="notice notice-@notice.Kind" role="@(notice.Key == "Success" ? "status" : "alert")"><strong>@notice.Label</strong><span>@message</span></div>
+    }
+}
