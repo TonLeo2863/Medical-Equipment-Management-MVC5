@@ -1,5 +1,18 @@
 ﻿# Hướng dẫn nghiệm thu thủ công
 
+## Nghiệm thu bản Gemini
+
+Ghi SHA nhánh tích hợp cùng kết quả từng dòng. Các ảnh tham chiếu nằm trong [thư mục Gemini](Screenshots/GeminiIntegration/). Báo cáo người dùng Classic được lưu như biên bản lịch sử riêng.
+
+| Ca | Vai trò và thao tác | Kỳ vọng |
+|---|---|---|
+| G-01 | Khách mở /, tìm ME-GB-101, lọc theo nhóm bệnh viện, đổi trang, mở chi tiết | Kết quả, hình và thông số đúng sản phẩm. Nhóm không có kết quả có thông báo rõ. |
+| G-02 | Thêm hai đơn vị PRD-01, cập nhật số lượng, thử xóa, mở checkout sau khi thêm lại | Đơn giá mẫu 7.450.000 ₫. Giỏ độc lập giữa hai phiên. Xác nhận đặt thử làm trống giỏ. |
+| G-03 | Mở báo giá, đăng ký, đăng nhập khách, hồ sơ, lịch sử đơn và liên hệ | Hiển thị nhãn minh họa. Đơn hàng và tài khoản khách không yêu cầu mật khẩu, số điện thoại hay email thật. |
+| G-04 | Đăng nhập quản trị từ cửa hàng, mở liên kết về cửa hàng và trở lại Dashboard | Menu theo bốn vai trò thật. Chi phí Dashboard chỉ xuất hiện cho ADMIN/MANAGER. Quản lý bán hàng mẫu chỉ dành cho ADMIN. |
+| G-05 | Kiểm tra kho với một tài sản fixture đã xóa mềm và bộ lọc Chưa phân bổ | Không có dòng tài sản đã xóa, bốn thẻ khớp truy vấn IsDeleted=0. Danh sách chưa phân bổ chỉ có tài sản DepartmentId null. |
+| G-06 | Dùng bàn phím ở desktop và chạm trên điện thoại cá nhân, thử 360–1920 px | Tab, Enter, Escape, menu ngang, vùng cuộn bảng, banner, thẻ, thông báo và validation dễ dùng. Ghi màn hình và kích thước nếu thấy tràn. |
+
 ## Chuẩn bị
 
 1. Ghi nhánh, SHA, trình duyệt, viewport, ngày giờ và vai trò. Khởi động IIS Express trên bản Debug hoặc Release đã build theo README.

@@ -12,11 +12,17 @@ Nhánh làm việc `feature/gemini-ui-integration`. Mốc dự phòng Classic l�
 | Danh mục | `4b4927f` | 36 PASS trên IIS và fixture BetaTest. |
 | Kho | `57f593e` | 44 PASS, gồm tài sản xóa mềm và bốn bộ đếm đối chiếu SQL. |
 | Kỹ thuật | `7f54bfe` | 257 PASS, 0 FAIL trong bộ hồi quy đầy đủ với Edge/SQL/IIS và ZXing. |
+| Dashboard | `1c407d6` | Các thẻ và biểu đồ lấy dữ liệu theo khoa, năm và quyền của phiên. |
+| Cửa hàng | `717ecea` | Danh mục mẫu, tìm SKU, giỏ theo phiên, đặt thử và báo giá. |
+| Kho trung tâm | `c1bc665` | Mục Chưa phân bổ lọc theo DepartmentId rỗng. |
+| Bảng và Dashboard | `88e37ac`, `ec6a74e` | Bảng tài khoản dùng đủ chiều rộng. Bảng thiết bị giữ mã, giá và ngày trên một dòng trong vùng cuộn. |
+| QA Gemini | `e6c6f33` | Bộ kiểm tra cửa hàng, ảnh Edge, đối chiếu 16 bảng trước và sau khi dọn fixture. |
 
-Đường dẫn thay đổi theo mốc lấy bằng `git show --stat <SHA>`. Đang đối chiếu Dashboard, sau đó tích hợp cửa hàng, ảnh minh chứng và hồi quy cuối.
+Lượt bàn giao ngày 03/12 đạt **308 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN** trong script. Restore đủ 24 gói, Debug, Release và Razor đều kết thúc với mã 0. Đối chiếu 21 ảnh Edge tại bảy chiều rộng. SQL trả về 0 tài khoản và 0 tài sản mang tiền tố fixture sau khi chạy. Nghiệm thu trên điện thoại, máy quét thật, đánh giá giao diện của chủ dự án và thử hạ quyền ADMIN cuối cùng vẫn là NOT RUN. [Log](QA/Logs/gemini-handoff.log) · [Kết quả và ảnh](QA/GEMINI_REGRESSION_REPORT.md) · [Checklist](QA/MANUAL_ACCEPTANCE_GUIDE.md)
 
+Lấy SHA bàn giao bằng `git ls-remote --heads origin refs/heads/feature/gemini-ui-integration`. Chọn lượt push trùng SHA trong [GitHub Actions của nhánh](https://github.com/TonLeo2863/Medical-Equipment-Management-MVC5/actions/workflows/build.yml?query=branch%3Afeature%2Fgemini-ui-integration).
 
-## Checkpoint hiện tại · Navbar cổ điển · 28/11/2026
+## Checkpoint lịch sử · Navbar cổ điển · 28/11/2026
 
 - Nhánh làm việc `fix/rc-classic-ui`, tạo từ HEAD sạch `dde840fb6e45e6af799a27b4a316375a6f99d1cc` đã đối chiếu trên GitHub. Mốc giao diện tham khảo `793e38690c5467df5cb67b2e3ec13443103a1952`. Commit giao diện mới `23ef0d9`, commit bổ sung nhánh cho CI `3fa9ece`. Lấy SHA bàn giao gồm cả báo cáo bằng `git rev-parse HEAD`.
 - So sánh hai mốc cho thấy khung trang, Navbar, màu và minh họa Login là phần trình bày. Form mật khẩu, model binding, CSRF, điều kiện theo role, TempData và JavaScript xử lý gửi form thuộc bản sửa nghiệm thu. Trang chủ, View Dashboard và script Chart.js đã giống nhau ở hai mốc.

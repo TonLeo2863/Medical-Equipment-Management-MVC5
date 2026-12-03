@@ -430,3 +430,6 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Bộ giao diện nguồn giữ cục bộ để đối chiếu với bản Razor.
+/MedicalEquipment-UI/

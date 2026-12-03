@@ -28,6 +28,14 @@ flowchart LR
 
 Các đường dẫn mã nguồn trong bảng được tính từ thư mục `MedicalEquipmentManagement/`.
 
+## Đường đi của giao diện Gemini
+
+- `Home.Index` xác minh phiên hiện tại. Khách được chuyển tới `Store.Index`. Người dùng nội bộ nhận `DashboardViewModel` do EF tổng hợp, bộ lọc và phạm vi phiếu được áp dụng ở server.
+- `Views/_ViewStart.cshtml` chọn `_AdminLayout`. Partial `_AdminNavbar` đọc vai trò đã gắn với phiên. `_Notices` hiển thị TempData qua redirect. Login dùng `_AuthLayout`. Mã hiện/ẩn mật khẩu, quản lý focus và trạng thái gửi form nằm trong `Scripts/site.js`.
+- `Views/Store/_ViewStart.cshtml` chọn `_StoreLayout`, có navbar và footer riêng. `StoreCatalog.Load` đọc resource JSON được biên dịch từ `App_Data/StoreCatalog.json`. Các ảnh sản phẩm trong `Content/GeminiUI/products` do đồ họa Gemini cung cấp. Giỏ lưu mã và số lượng ở khóa `StorePreview.Cart` của Session. Truy vấn LINQ trên danh mục mẫu xử lý tìm, lọc, sắp xếp và phân trang.
+- `Store.Sales` cần ADMIN, dùng layout quản trị và dữ liệu bán hàng mẫu. Các action Login/Register của Store chỉ trả trang xem trước. Đăng nhập thật do Account xử lý.
+- `Inventory.Index` dùng chung truy vấn tài sản chưa xóa cho bảng và các thẻ toàn kho. Điều chuyển và lịch sử dùng truy vấn riêng. `WorkOrder/_Progress` hiển thị trạng thái theo phiếu và người được phân công.
+
 ## Controller
 
 | Controller | Điểm vào và trách nhiệm |
@@ -90,4 +98,4 @@ Các đường dẫn mã nguồn trong bảng được tính từ thư mục `Me
 
 `AccountInputs.cs` mô tả dữ liệu của Login, tạo tài khoản, đặt lại và đổi mật khẩu. `AllowHtml` chỉ áp dụng cho trường mật khẩu, vì request validation mặc định của MVC vốn chặn chuỗi giống thẻ HTML trước action. Razor dùng `PasswordFor` hoặc `Password`, chỉ hiển thị thông báo validation và giữ các giá trị này ngoài HTML trả về. `PasswordHasher` và `SessionAccount` giữ cơ chế hash và kiểm tra phiên đã xác minh.
 
-`_Layout.cshtml` đọc TempData một lần, dùng nhãn chữ và vai trò ARIA cho thông báo. `_Navbar.cshtml` liệt kê liên kết theo vai trò và giữ form đăng xuất có token. `site.js` đồng bộ nút Menu, đóng dropdown, trả tiêu điểm khi nhấn Escape, xử lý xác nhận thao tác và nút hiện/ẩn mật khẩu. `Site.css` chuyển Navbar ngang thành Menu thu gọn ở 60rem, giới hạn vùng cuộn của bảng và dùng chung SVG cho menu và select. [Kiến trúc](ARCHITECTURE.md)
+`_AdminLayout.cshtml` gọi partial `_Notices.cshtml` để hiển thị TempData với nhãn chữ và vai trò ARIA. `_AdminNavbar.cshtml` liệt kê liên kết theo vai trò và giữ form đăng xuất có token. `site.js` đồng bộ nút Menu, đóng dropdown, trả tiêu điểm khi nhấn Escape, xử lý xác nhận thao tác và nút hiện/ẩn mật khẩu. `Site.css` chuyển Navbar ngang thành Menu thu gọn ở 60rem, giới hạn vùng cuộn của bảng và dùng chung SVG cho menu và select. [Kiến trúc](ARCHITECTURE.md)

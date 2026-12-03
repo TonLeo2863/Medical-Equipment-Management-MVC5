@@ -7,8 +7,16 @@
 1. Dùng Visual Studio với gói phát triển ASP.NET và .NET Framework 4.8 Developer Pack. Cài IIS Express và SQL Server Express.
 2. Mở `MedicalEquipmentManagement.sln` và Restore NuGet theo `packages.config`. Có thể chạy `MSBuild MedicalEquipmentManagement.sln /t:Restore /p:RestorePackagesConfig=true`.
 3. Dùng database QA đã chuẩn bị `MedicalEquipmentDB_BetaTest` trên `localhost\SQLEXPRESS`. Kiểm tra `MedicalEquipmentConnection` trong `MedicalEquipmentManagement/Web.config`; cấu hình nhánh dùng Windows Authentication.
-4. Sao lưu, xác minh backup và chạy [script nâng cấp workflow](MedicalEquipmentManagement/Database/03_FinalCandidate_Workflow.sql) theo [hướng dẫn schema](Docs/DATABASE/SCHEMA_CHANGES.md). Các script seed Beta có dòng chọn database gốc. Khi dựng lại môi trường, đọc và khóa đích SQL trước khi chạy.
-5. Build solution và khởi động IIS Express. Dùng tài khoản QA do quản trị viên cấp. Mật khẩu thật và thông tin phiên được giữ ngoài repository.
+4. Với bản Gemini kế thừa Classic, BetaTest đã có schema cần thiết. Giữ nguyên connection string và dữ liệu hiện hữu. Toàn bộ đợt này chạy trên schema đó.
+5. Chọn MedicalEquipmentManagement làm Startup Project, build rồi chạy IIS Express bằng Ctrl+F5. Mở URL do Visual Studio hiển thị. Khách vào cửa hàng ở `/` hoặc `/Store`. Từ liên kết **Đăng nhập quản trị**, dùng tài khoản nội bộ được cấp để mở Dashboard. Mật khẩu do quản trị viên cung cấp riêng.
+
+## Bản Gemini
+
+Nhánh bàn giao là `feature/gemini-ui-integration`. Lần đầu có thể dùng `git fetch origin feature/gemini-ui-integration` và `git switch -c feature/gemini-ui-integration FETCH_HEAD` từ worktree sạch. Trang tài khoản khách và luồng đặt hàng/báo giá sử dụng dữ liệu minh họa. SQL cấp dữ liệu quản trị, còn danh mục cửa hàng được đóng gói cùng ứng dụng.
+
+Lượt hồi quy bàn giao ngày 03/12/2026 đạt 308 PASS trên IIS Express, Edge WebView2 và BetaTest. Để nghiệm thu nhanh, mở cửa hàng và thử giỏ theo G-01/G-02, đăng nhập nội bộ và kiểm tra Dashboard, bảng thiết bị, kho theo G-04/G-05. G-06 dành cho thao tác bàn phím và cảm ứng trên thiết bị cá nhân. [Checklist](Docs/QA/MANUAL_ACCEPTANCE_GUIDE.md)
+
+[Báo cáo tích hợp](Docs/UI/GEMINI_INTEGRATION_REPORT.md) · [Hồi quy và ảnh trình duyệt](Docs/QA/GEMINI_REGRESSION_REPORT.md) · [Log bàn giao](Docs/QA/Logs/gemini-handoff.log)
 
 ## Tài liệu
 

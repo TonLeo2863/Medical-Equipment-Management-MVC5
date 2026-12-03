@@ -4,6 +4,10 @@
 
 - Gắn bảng màu và bố cục ngang vào Razor, chuyển màn đăng nhập sang thẻ Gemini, bổ sung tab CRUD và tiến độ phiếu từ dữ liệu thật.
 - Đồng bộ thống kê kho và danh sách tra cứu với cờ xóa mềm. Bổ sung hồi quy bằng tài sản fixture trên BetaTest.
+- Sửa bộ lọc Chưa phân bổ theo khoa của tài sản. Bảng thiết bị giữ mã và giá mua dễ đọc khi cuộn ngang.
+- Dashboard lấy dữ liệu theo quyền, khoa, năm và hạn cảnh báo. Khách vào cửa hàng với danh mục mẫu và giỏ theo phiên, có xác nhận đặt thử và báo giá.
+- Mở rộng kiểm tra Edge WebView2 cho cửa hàng, điều hướng bàn phím và tài nguyên cục bộ. Bộ QA đối chiếu số dòng và checksum của 16 bảng BetaTest sau khi dọn fixture.
+- Lượt bàn giao đạt 308 PASS, 0 FAIL. Đã lưu log và 21 ảnh từ IIS để nghiệm thu. [Kết quả và các mục NOT RUN thủ công](Docs/QA/GEMINI_REGRESSION_REPORT.md)
 
 ## Navbar cổ điển · fix/rc-classic-ui
 
