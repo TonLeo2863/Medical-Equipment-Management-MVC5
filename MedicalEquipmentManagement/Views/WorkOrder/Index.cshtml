@@ -18,6 +18,10 @@
     <table class="table">
         <thead><tr><th>Mã phiếu</th><th>Thiết bị</th><th>Ngày báo</th><th>Kỹ sư</th><th>Trạng thái</th></tr></thead>
         <tbody>
+        @if (!Model.Any())
+        {
+            <tr><td colspan="5">Không có bản ghi trong phạm vi đã chọn.</td></tr>
+        }
         @foreach (var order in Model)
         {
             <tr><td>@Html.ActionLink(order.TicketCode, "Details", new { id = order.WorkOrderId })</td>

@@ -1,5 +1,6 @@
 ﻿@model MedicalEquipmentManagement.Models.CalibrationLog
 @{ ViewBag.Title = "Ghi nhận hiệu chuẩn"; }
+<section class="med-admin-card form-card">
 <h1>@ViewBag.Title</h1>
 @using (Html.BeginForm())
 {
@@ -14,3 +15,4 @@
     <button class="btn btn-primary" type="submit">Lưu hiệu chuẩn</button>
     @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-ghost" })
 }
+</section>

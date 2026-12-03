@@ -1,7 +1,9 @@
 ﻿@using MedicalEquipmentManagement.Models
 @model WorkOrder
 @{ ViewBag.Title = "Xử lý " + Model.TicketCode; }
+<section class="med-admin-card form-card">
 <h1>@ViewBag.Title</h1>
+@Html.Partial("_Progress", Model)
 <p>@Model.EquipmentAsset.AssetCode · @Model.Status</p>
 @if ((bool)ViewBag.CanAssign)
 {
@@ -39,3 +41,4 @@
     }
 }
 <p>@Html.ActionLink("Chi tiết phiếu", "Details", new { id = Model.WorkOrderId })</p>
+</section>

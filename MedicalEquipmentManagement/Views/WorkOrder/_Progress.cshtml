@@ -1,0 +1,22 @@
+@using MedicalEquipmentManagement.Models
+@model WorkOrder
+@* Mỗi bước hiển thị được suy ra từ phiếu thật, kể cả phiếu cũ và phiếu đã hủy. *@
+@{
+    var steps = new[] { "Đã báo hỏng", "Đã phân công", "Đang sửa", "Hoàn thành" };
+    int stage = Model.Status == WorkOrderStatus.Completed ? 3 :
+        Model.Status == WorkOrderStatus.InProgress ? 2 : Model.AssignedToUserId.HasValue ? 1 : 0;
+}
+<div class="med-workflow-steps" aria-label="Tiến độ phiếu sửa chữa">
+    @if (Model.Status == WorkOrderStatus.Cancelled)
+    {
+        <strong class="med-workflow-step is-current">Đã hủy</strong>
+    }
+    else
+    {
+        for (int index = 0; index < steps.Length; index++)
+        {
+            <span class="med-workflow-step @(index == stage ? "is-current" : index < stage ? "is-done" : "")"
+                  aria-current="@(index == stage ? "step" : null)">@steps[index]</span>
+        }
+    }
+</div>

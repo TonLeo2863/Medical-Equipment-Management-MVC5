@@ -14,6 +14,10 @@
     <table class="table">
         <thead><tr><th>Thiết bị</th><th>Ngày hiệu chuẩn</th><th>Hạn tiếp theo</th><th>Người thực hiện</th><th>Chứng nhận</th><th>Kết quả</th></tr></thead>
         <tbody>
+        @if (!Model.Any())
+        {
+            <tr><td colspan="6">Không có bản ghi trong phạm vi đã chọn.</td></tr>
+        }
         @foreach (var item in Model)
         {
             <tr>

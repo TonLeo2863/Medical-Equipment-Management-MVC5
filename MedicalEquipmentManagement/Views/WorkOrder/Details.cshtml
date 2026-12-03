@@ -2,6 +2,7 @@
 @model WorkOrder
 @{ ViewBag.Title = Model.TicketCode; }
 <h1>@Model.TicketCode</h1>
+@Html.Partial("_Progress", Model)
 <dl>
     <dt>Thiết bị</dt><dd>@Model.EquipmentAsset.AssetCode · @Model.EquipmentAsset.EquipmentModel.ModelName</dd>
     <dt>Người báo</dt><dd>@(Model.ReporterVerified ? Model.Reporter.FullName : "Chưa xác minh (dữ liệu Beta)")</dd>

@@ -1,5 +1,6 @@
 ﻿@model MedicalEquipmentManagement.Models.WorkOrder
 @{ ViewBag.Title = "Báo hỏng thiết bị"; }
+<section class="med-admin-card form-card">
 <h1>@ViewBag.Title</h1>
 @using (Html.BeginForm())
 {
@@ -18,3 +19,4 @@
     <button class="btn btn-primary" type="submit">Gửi báo hỏng</button>
     @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-ghost" })
 }
+</section>

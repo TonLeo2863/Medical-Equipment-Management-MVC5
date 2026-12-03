@@ -29,12 +29,12 @@
         <div class="stat-hint">Toàn bộ máy trong cơ sở y tế</div>
     </div>
     <div class="stat stat-ok">
-        <div class="stat-label">ĐANG HOẠT ĐỘNG TẠI KHOA</div>
+        <div class="stat-label">ĐANG HOẠT ĐỘNG</div>
         <div class="stat-value">@ViewBag.ActiveAssets</div>
         <div class="stat-hint">Sẵn sàng phục vụ bệnh nhân</div>
     </div>
     <div class="stat stat-warn">
-        <div class="stat-label">ĐANG BẢO TRÌ / SỬA CHỮA</div>
+        <div class="stat-label">ĐANG BẢO TRÌ</div>
         <div class="stat-value">@ViewBag.MaintenanceAssets</div>
         <div class="stat-hint">Tạm ngưng phục vụ</div>
     </div>
@@ -146,7 +146,10 @@
                         <td style="text-align: right; white-space: nowrap;">
                             <a href="@Url.Action("DeviceHistory", "Maintenance", new { id = item.AssetId })" class="btn btn-ghost" style="padding: 6px 12px; font-size: 12px; color: var(--color-text-primary); font-weight: 500;">Lịch sử</a>
                             <a href="@Url.Action("Transfer", new { assetId = item.AssetId })" class="btn btn-ghost" style="padding: 6px 12px; font-size: 12px;">Điều chuyển</a>
-                            <a href="@Url.Action("Create", "Maintenance", new { assetId = item.AssetId })" class="btn btn-ghost" style="padding: 6px 12px; font-size: 12px; color: var(--color-accent);">Bảo trì</a>
+                            @if ((string)Session["RoleCode"] == "ADMIN")
+                            {
+                                <a href="@Url.Action("Create", "Maintenance", new { assetId = item.AssetId })" class="btn btn-ghost" style="padding: 6px 12px; font-size: 12px; color: var(--color-accent);">Bảo trì</a>
+                            }
                         </td>
                     </tr>
                 }
