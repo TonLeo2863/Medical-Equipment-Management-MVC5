@@ -1,0 +1,21 @@
+@* Ánh xạ bốn tab của mẫu CRUD vào controller thật. Tab phòng ban chỉ dành cho quản trị viên. *@
+@{
+    var current = (string)ViewContext.RouteData.Values["controller"];
+    var groups = new[] {
+        new { Controller = "Category", Label = "Danh mục thiết bị" },
+        new { Controller = "Supplier", Label = "Nhà cung cấp" },
+        new { Controller = "EquipmentModel", Label = "Mẫu thiết bị" },
+        new { Controller = "Department", Label = "Phòng ban" }
+    };
+}
+<nav class="med-admin-tabs" aria-label="Danh mục quản lý">
+@foreach (var group in groups)
+{
+    if (group.Controller != "Department" || (string)Session["RoleCode"] == "ADMIN")
+    {
+        <a class="med-admin-tab @(current == group.Controller ? "is-active" : "")"
+           aria-current="@(current == group.Controller ? "page" : null)"
+           href="@Url.Action("Index", group.Controller)">@group.Label</a>
+    }
+}
+</nav>

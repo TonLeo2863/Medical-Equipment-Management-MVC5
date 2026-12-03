@@ -15,6 +15,7 @@
     </div>
 </div>
 
+@Html.Partial("_CatalogTabs")
 <div class="toolbar-card">
     <form method="get" action="@Url.Action("Index")" class="search-form">
         <input type="text" name="keyword" value="@Model.Keyword" placeholder="Tìm theo tên, số điện thoại hoặc email..." class="search-input" style="min-width: 280px;" />

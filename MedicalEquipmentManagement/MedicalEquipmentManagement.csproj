@@ -169,6 +169,7 @@
     <Compile Include="ViewModels\KeywordSearchViewModel.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="ViewModels\DashboardViewModel.cs" />
+    <Content Include="Views\Shared\_CatalogTabs.cshtml" />
     <Content Include="Views\Shared\_AuthLayout.cshtml" />
     <Content Include="Content\GeminiUI\auth.css" />
     <Content Include="Content\GeminiUI\admin.css" />

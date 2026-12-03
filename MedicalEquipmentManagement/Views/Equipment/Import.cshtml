@@ -19,11 +19,11 @@
 
 @Html.ValidationSummary(false, "", new { @class = "error" })
 
-<div style="background: #ffffff; border: 1px solid var(--color-border); border-radius: 4px; padding: 20px; margin-bottom: 20px;">
+<div class="med-admin-card">
     @using (Html.BeginForm("Import", "Equipment", FormMethod.Post, new { enctype = "multipart/form-data" }))
     {
         @Html.AntiForgeryToken()
-        <div class="field">
+        <div class="field med-dropzone">
             <label for="excelFile">Chọn file Excel (.xlsx):</label>
             <input type="file" id="excelFile" name="excelFile" accept=".xlsx" class="search-input" required />
         </div>
