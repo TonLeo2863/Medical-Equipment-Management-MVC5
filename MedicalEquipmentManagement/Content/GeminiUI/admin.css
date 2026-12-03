@@ -271,3 +271,11 @@ main h1, main h2, .page-header h2 { color: var(--med-secondary); font-size: 1.45
 @media (min-width: 961px) and (max-width: 1150px) {
   .nav-links > a, .nav-links summary { padding-inline: .4rem; }
 }
+
+/* Mã máy, giá và ngày phải đọc được trên một dòng. Chỉ khung bảng cuộn khi thiếu chỗ. */
+.table-card .asset-list-table { min-width: 69rem; }
+.asset-list-table thead th, .asset-list-table tbody td { padding: 10px 12px; }
+.asset-list-table thead th, .asset-list-table td:first-child,
+.asset-list-table td:nth-child(2), .asset-list-table td:nth-child(6),
+.asset-list-table td:nth-child(7), .asset-list-table .med-badge { white-space: nowrap; }
+.asset-list-table .med-btn { padding-inline: 8px; }
