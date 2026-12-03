@@ -54,10 +54,23 @@ internal static class VerifyResponsive
 
     private static async Task Verify(CoreWebView2 browser, string baseUrl, string log)
     {
+        // Chỉ cho phép tải tài nguyên HTTP từ IIS của lượt chạy; kiểm tra cả khi trình duyệt có mạng.
+        var origin = new Uri(baseUrl);
+        var externalRequests = new HashSet<string>();
+        browser.AddWebResourceRequestedFilter("*", CoreWebView2WebResourceContext.All);
+        browser.WebResourceRequested += (sender, request) =>
+        {
+            var uri = new Uri(request.Request.Uri);
+            if ((uri.Scheme == "http" || uri.Scheme == "https") && !origin.IsBaseOf(new Uri(uri.GetLeftPart(UriPartial.Authority) + "/")))
+            {
+                externalRequests.Add(uri.Host);
+                request.Response = browser.Environment.CreateWebResourceResponse(null, 403, "Offline", "");
+            }
+        };
         await Resize(browser, 390);
         await Navigate(browser, baseUrl + "/Account/Login");
         await AssertViewport(browser, "Đăng nhập", 390);
-        await Capture(browser, "classic-390-dang-nhap.png");
+        await Capture(browser, "gemini-390-dang-nhap.png");
         var user = Json.Serialize(Environment.GetEnvironmentVariable("MEDICAL_QA_BROWSER_USER"));
         var password = Json.Serialize(Environment.GetEnvironmentVariable("MEDICAL_QA_BROWSER_PASSWORD"));
         var loginNavigation = ObserveNavigation(browser);
@@ -97,6 +110,17 @@ internal static class VerifyResponsive
             {
                 await Navigate(browser, baseUrl + path, path == "/Error/AccessDenied");
                 await AssertViewport(browser, path, width);
+                if (width == 1366)
+                {
+                    var captures = new Dictionary<string, string> {
+                        { "/UserAdmin", "tai-khoan" }, { "/Equipment", "tai-san" }, { "/Equipment/Create", "them-tai-san" },
+                        { "/Equipment/Edit/" + fixtureAsset, "sua-tai-san" }, { "/Inventory", "kho" },
+                        { "/Inventory/Transfer", "dieu-chuyen" }, { "/WorkOrder", "phieu-sua-chua" },
+                        { "/Maintenance", "bao-tri" }, { "/Calibration", "hieu-chuan" }
+                    };
+                    string name;
+                    if (captures.TryGetValue(path, out name)) await Capture(browser, name + ".png");
+                }
             }
             Write(log, "PASS Bố cục của " + routeSet.Length + " đường dẫn ở " + width + "px");
             await Navigate(browser, baseUrl + "/UserAdmin/Edit");
@@ -107,10 +131,10 @@ internal static class VerifyResponsive
         await Resize(browser, 360);
         await Navigate(browser, baseUrl + "/UserAdmin/Edit");
         Require(await Check(browser, "parseFloat(getComputedStyle(document.querySelector('[name=Username]')).fontSize) >= 16 && getComputedStyle(document.querySelector('select')).backgroundImage.includes('svg')"), "Ô nhập hoặc mũi tên SVG chưa đồng nhất.");
-        await Capture(browser, "classic-360-tao-tai-khoan.png");
+        await Capture(browser, "gemini-360-tao-tai-khoan.png");
         await Resize(browser, 1366);
         await Navigate(browser, baseUrl + "/");
-        await Capture(browser, "classic-1366-dashboard.png");
+        await Capture(browser, "gemini-1366-dashboard.png");
         Write(log, "PASS RC-008–010 SVG, ô nhập 16px, Navbar ngang và Menu thu gọn.");
         var prefix = Environment.GetEnvironmentVariable("MEDICAL_QA_BROWSER_USER");
         prefix = prefix.Substring(0, prefix.Length - 6);
@@ -120,6 +144,11 @@ internal static class VerifyResponsive
             await Login(browser, baseUrl, prefix + "_" + roleCode, fixturePassword, true);
             Require(await Check(browser, "document.querySelector('#appNavigation a[href*=UserAdmin]') === null"), "Vai trò này không được thấy menu quản trị.");
             Require(await Check(browser, "(document.querySelector('#appNavigation a[href*=Calibration]') !== null) === " + (roleCode == "STAFF" ? "false" : "true")), "Menu kỹ thuật sai quyền.");
+            if (roleCode == "STAFF")
+            {
+                Require(await Check(browser, "!!Chart.getChart('asset-states') && !document.getElementById('maintenance-costs')"), "Dashboard STAFF hiển thị sai phạm vi.");
+                await Capture(browser, "dashboard-staff.png");
+            }
             Write(log, "PASS Menu trình duyệt theo vai trò " + roleCode);
         }
 
@@ -130,12 +159,70 @@ internal static class VerifyResponsive
             await Resize(browser, width);
             await Navigate(browser, baseUrl + "/");
             await AssertViewport(browser, "Trang chủ công khai", width);
-            Require(await Check(browser, "document.querySelectorAll('#appNavigation a').length === 3 && !document.querySelector('#appNavigation details')"), "Menu công khai cần hiển thị Trang chủ, Giới thiệu và Đăng nhập.");
+            Require(await Check(browser, "!!document.querySelector('#storeMenu') && !!document.querySelector('a[href*=Account]') && !document.querySelector('#appNavigation')"), "Cổng khách cần có menu cửa hàng và liên kết đăng nhập quản trị.");
             await Navigate(browser, baseUrl + "/Account/Login");
             await AssertViewport(browser, "Đăng nhập", width);
-            if (width == 1280) await Capture(browser, "classic-1280-dang-nhap.png");
+            if (width == 1280) await Capture(browser, "gemini-1280-dang-nhap.png");
         }
+        await VerifyStore(browser, baseUrl, log);
+        Require(externalRequests.Count == 0, "Giao diện yêu cầu tài nguyên ngoài IIS.");
+        Write(log, "PASS Hai khu vực hoạt động với toàn bộ tài nguyên HTTP bên ngoài bị chặn.");
         Write(log, "PASS Trang chủ công khai và đăng nhập tại bảy viewport.");
+    }
+
+    /// <summary>Thử giỏ hàng, xem trước báo giá và truy cập các màn hình khách tại đủ bảy kích thước.</summary>
+    private static async Task VerifyStore(CoreWebView2 browser, string baseUrl, string log)
+    {
+        string[] routes = { "Index", "Products", "Product/PRD-01", "Cart", "Checkout", "Quote", "Login", "Register",
+            "Profile", "Orders", "About", "Contact", "Service" };
+        foreach (int width in ViewportWidths)
+        {
+            await Resize(browser, width);
+            foreach (string route in routes)
+            {
+                await Navigate(browser, baseUrl + "/Store/" + route);
+                await AssertViewport(browser, route, width);
+                Require(await Check(browser, "!!document.getElementById('storeMenu') && !document.querySelector('input[type=password],input[type=email],input[type=tel]')"), "Khu khách có trường nhạy cảm hoặc sai layout.");
+                if (width == 1366 && (route == "Index" || route == "Products" || route == "Product/PRD-01"))
+                    await Capture(browser, "store-" + route.Replace("/", "-") + ".png");
+            }
+            if (width == 360)
+            {
+                await Navigate(browser, baseUrl + "/Store");
+                await browser.ExecuteScriptAsync("document.getElementById('storeToggle').focus(); document.getElementById('storeToggle').click()");
+                Require(await Check(browser, "document.getElementById('storeToggle').getAttribute('aria-expanded') === 'true' && document.getElementById('storeMenu').offsetHeight > 0"), "Menu cửa hàng chưa mở.");
+                await Capture(browser, "store-menu-mobile.png");
+                await Press(browser, "Escape", 27);
+                Require(await Check(browser, "document.getElementById('storeToggle').getAttribute('aria-expanded') === 'false'"), "Escape chưa đóng menu cửa hàng.");
+            }
+            Write(log, "PASS 13 trang cửa hàng ở " + width + "px");
+        }
+        await Resize(browser, 1366);
+        await Navigate(browser, baseUrl + "/Store/Products?q=ME-GB-101");
+        Require(await Check(browser, "document.querySelectorAll('.med-store-card').length === 1"), "Tìm SKU cần trả đúng một sản phẩm.");
+        await Navigate(browser, baseUrl + "/Store/Product/PRD-01");
+        await ClickSubmit(browser, "[value=add]");
+        Require(await Check(browser, "document.querySelector('.store-cart-row') && document.querySelector('[name=quantity]').value === '1'"), "Thêm sản phẩm vào giỏ thất bại.");
+        await browser.ExecuteScriptAsync("document.querySelector('[name=quantity]').value='2'");
+        await ClickSubmit(browser, "[value=set]");
+        Require(await Check(browser, "document.querySelector('[name=quantity]').value === '2' && document.body.innerText.includes('14.900.000')"), "Giỏ không tính đúng tổng.");
+        await Capture(browser, "store-cart.png");
+        await Navigate(browser, baseUrl + "/Store/Checkout");
+        await ClickSubmit(browser, "main form button");
+        Require(await Check(browser, "document.querySelector('[role=status]').innerText.includes('hoàn tất đặt hàng thử')"), "Thiếu xác nhận đặt thử.");
+        await Navigate(browser, baseUrl + "/Store/Cart");
+        Require(await Check(browser, "document.body.innerText.includes('Giỏ hàng đang trống')"), "Giỏ chưa trống sau khi xác nhận.");
+        await Navigate(browser, baseUrl + "/Store/Quote?id=PRD-02");
+        await ClickSubmit(browser, "main form button");
+        Require(await Check(browser, "document.querySelector('[role=status]').innerText.includes('báo giá')"), "Thiếu phản hồi báo giá.");
+        Write(log, "PASS Tìm SKU, thêm giỏ, đổi số lượng, tính tạm tính, đặt hàng và báo giá demo.");
+    }
+
+    private static async Task ClickSubmit(CoreWebView2 browser, string selector)
+    {
+        var finished = ObserveNavigation(browser);
+        await browser.ExecuteScriptAsync("document.querySelector(" + Json.Serialize(selector) + ").click()");
+        await finished;
     }
 
     /// <summary>Kiểm tra Navbar bằng bàn phím ở chiều rộng hiện tại, gồm cả vị trí thật của bảng chọn và liên kết bên trong.</summary>
@@ -176,8 +263,8 @@ internal static class VerifyResponsive
                     && bounds.width > 0 && bounds.left >= 0 && bounds.right <= innerWidth
                     && bounds.top >= 0 && bounds.bottom <= innerHeight && link.contains(hit);
             })()"), "Bảng chọn bị che hoặc vượt màn hình: " + label + " ở " + width);
-            if (width == 360 && label == "Danh mục") await Capture(browser, "classic-360-menu.png");
-            if (width == 1280 && label == "Kỹ thuật") await Capture(browser, "classic-1280-ky-thuat.png");
+            if (width == 360 && label == "Danh mục") await Capture(browser, "gemini-360-menu.png");
+            if (width == 1280 && label == "Kỹ thuật") await Capture(browser, "gemini-1280-ky-thuat.png");
             await browser.ExecuteScriptAsync(group + ".querySelector('.nav-panel a').focus()");
             await Press(browser, "Escape", 27);
             Require(await Check(browser, "!(" + group + ").open && document.activeElement === (" + group + ").querySelector('summary')"), "Escape cần đóng nhóm và trả tiêu điểm về nhãn.");
@@ -218,8 +305,21 @@ internal static class VerifyResponsive
         if (string.IsNullOrEmpty(directory))
             return;
         Directory.CreateDirectory(directory);
+        // Vẽ trạng thái cuối của biểu đồ trước khi chụp để số liệu không bị cắt giữa hiệu ứng.
+        await browser.ExecuteScriptAsync("if(window.Chart) document.querySelectorAll('canvas').forEach(c=>{const chart=Chart.getChart(c); if(chart) {chart.stop();chart.update('none');}});");
+        // Che định danh tài khoản, liên hệ và người thực hiện trong bảng trước khi ghi ảnh.
+        await browser.ExecuteScriptAsync(@"document.querySelectorAll('table').forEach(table => {
+            const headers=Array.from(table.querySelectorAll('thead th'));
+            for (const row of table.querySelectorAll('tbody tr')) headers.forEach((h,i)=>{
+                if(row.cells[i] && /tài khoản|đăng nhập|họ tên|email|người|kỹ sư|liên hệ|điện thoại|kỹ thuật viên/i.test(h.textContent)){
+                    row.cells[i].classList.add('qa-private');
+                }
+            });
+        }); { const sheet=document.createElement('style');sheet.id='qaMask';
+        sheet.textContent='.qa-private,.qa-private *{color:transparent!important;text-shadow:none!important}';document.head.appendChild(sheet); }");
         var result = Json.Deserialize<Dictionary<string, string>>(await browser.CallDevToolsProtocolMethodAsync("Page.captureScreenshot", "{\"format\":\"png\"}"));
         File.WriteAllBytes(Path.Combine(directory, name), Convert.FromBase64String(result["data"]));
+        await browser.ExecuteScriptAsync("document.getElementById('qaMask').remove(); document.querySelectorAll('.qa-private').forEach(e=>e.classList.remove('qa-private'));");
     }
 
 

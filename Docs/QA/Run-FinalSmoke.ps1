@@ -88,6 +88,40 @@ function Post-Excel($client, $filename, [byte[]]$bytes) {
     } finally { $form.Dispose() }
 }
 
+# Đối chiếu số dòng và checksum của 16 bảng theo cùng thứ tự ở mỗi lần đọc.
+function Read-DatabaseBaseline {
+    $tables = @('AssetTransfers','CalibrationLogs','Contracts','Departments','EquipmentAssets','EquipmentCategories',
+        'EquipmentModels','InventoryTransactions','Maintenance_SpareParts','MaintenanceRecords','Roles','SpareParts',
+        'Suppliers','UsageLogs','Users','WorkOrders')
+    foreach ($table in $tables) {
+        Sql "SELECT CONCAT(COUNT_BIG(*), '/',COALESCE(CHECKSUM_AGG(BINARY_CHECKSUM(*)),0)) FROM dbo.[$table]"
+    }
+}
+
+function Test-StorePreview($guest, $otherGuest) {
+    $before = @(Read-DatabaseBaseline)
+    $filtered = Invoke-Request $guest GET '/Store/Products?category=SCAT-HOME&price=low&stock=yes&sort=price'
+    Assert-Equal 'Lọc nhóm gia đình và giá dưới hai triệu' ([regex]::Matches($filtered.Body, '<article class="med-store-card">').Count) 2
+    Assert-Equal 'Sắp xếp giá sản phẩm tăng dần' ($filtered.Body.IndexOf('PRD-06.svg') -ge 0 -and $filtered.Body.IndexOf('PRD-06.svg') -lt $filtered.Body.IndexOf('PRD-04.svg')) $true
+    Assert-Equal 'Trang hai có bốn sản phẩm mẫu' ([regex]::Matches((Invoke-Request $guest GET '/Store/Products?page=2').Body, '<article class="med-store-card">').Count) 4
+    Assert-Equal 'Từ khóa lạ hiển thị kết quả trống' (Invoke-Request $guest GET '/Store/Products?q=no_such_sku').Body.Contains('Không tìm thấy thiết bị phù hợp') $true
+    $product = Invoke-Request $guest GET '/Store/Product/PRD-01'
+    Assert-Equal 'Cửa hàng trả chi tiết sản phẩm mẫu' $product.Status 200
+    $add = Invoke-Request $guest POST '/Store/UpdateCart' @{id='PRD-01';quantity='2';command='add';__RequestVerificationToken=(Read-Token $product)}
+    Assert-Equal 'Thêm vào giỏ phiên khách' $add.Status 302
+    $cart = Invoke-Request $guest GET '/Store/Cart'
+    Assert-Equal 'Giỏ tính theo giá bán mẫu' $cart.Body.Contains('14.900.000') $true
+    Assert-Equal 'Phiên khác có giỏ độc lập' (Invoke-Request $otherGuest GET '/Store/Cart').Body.Contains('Giỏ hàng đang trống') $true
+    $order = Invoke-Request $guest POST '/Store/ConfirmPreview' @{__RequestVerificationToken=(Read-Token $cart)}
+    Assert-Equal 'Xác nhận đơn xem trước' $order.Status 302
+    $quote = Invoke-Request $guest GET '/Store/Quote?id=PRD-02'
+    Assert-Equal 'Xác nhận báo giá minh họa' (Invoke-Request $guest POST '/Store/PreviewQuote' @{id='PRD-02';quantity='3';__RequestVerificationToken=(Read-Token $quote)}).Status 302
+    Assert-Equal 'Khách không xem quản lý bán hàng' (Invoke-Request $guest GET '/Store/Sales').Status 302
+    Assert-Equal 'Mã sản phẩm lạ trả 404' (Invoke-Request $guest GET '/Store/Product/absent').Status 404
+    $after = @(Read-DatabaseBaseline)
+    Assert-Equal '16 bảng BetaTest nguyên vẹn sau thao tác cửa hàng' ($after -join '|') ($before -join '|')
+}
+
 function Invoke-BrowserCheck {
     if ($env:MEDICAL_QA_WEBVIEW_EXECUTABLE) {
         $env:MEDICAL_QA_BROWSER_USER = $prefix + '_ADMIN'
@@ -242,6 +276,36 @@ function Invoke-CatalogChecks($admin) {
     Assert-Equal 'Kho trả trang tra cứu sau xóa mềm' $inventory.Status 200
     Assert-Equal 'Kho ẩn dòng thiết bị đã xóa mềm' $inventory.Body.Contains("DeviceHistory/$mvcId") $false
     Assert-Equal 'Kho hiển thị trạng thái tìm kiếm rỗng' $inventory.Body.Contains('Không tìm thấy thiết bị nào') $true
+    $central = Invoke-Request $admin GET ('/Inventory?status=' + [Uri]::EscapeDataString('Chưa phân bổ'))
+    $centralIds = @([regex]::Matches($central.Body, '/Maintenance/DeviceHistory/(\d+)') | ForEach-Object { [int]$_.Groups[1].Value } | Sort-Object -Unique)
+    $expectedIds = Sql "SELECT COALESCE(STRING_AGG(CAST(AssetId AS varchar(max)),',') WITHIN GROUP(ORDER BY AssetId),'') FROM dbo.EquipmentAssets WHERE IsDeleted=0 AND DepartmentId IS NULL"
+    Assert-Equal 'Bộ lọc chưa phân bổ khớp danh sách ID trong SQL' ($centralIds -join ',') $expectedIds
+    # Đối chiếu hình dạng DTO và dữ liệu fixture thay vì chỉ xem mã HTTP của GET.
+    $dto = (Invoke-Request $admin GET "/api/equipments/$assetId").Body | ConvertFrom-Json
+    $expectedFields = 'AssetCode,AssetId,DepartmentId,DepartmentList,ModelId,ModelList,PurchaseDate,PurchasePrice,SerialNumber,Status,StatusList'
+    Assert-Equal 'DTO JSON tài sản giữ nguyên các thuộc tính' (($dto.PSObject.Properties.Name | Sort-Object) -join ',') $expectedFields
+    Assert-Equal 'Mã và Serial trong DTO khớp fixture' ($dto.AssetId -eq $assetId -and $dto.AssetCode -eq $prefix -and $dto.SerialNumber -eq $prefix) $true
+    foreach ($screen in @{AccessDenied=403;NotFound=404;ServerError=500}.GetEnumerator()) {
+        Assert-Equal "Trang lỗi $($screen.Key) giữ mã HTTP" (Invoke-Request $admin GET ('/Error/'+$screen.Key)).Status $screen.Value
+    }
+
+    $dept = Sql 'SELECT DepartmentId FROM dbo.EquipmentAssets WHERE AssetId=@id' @{id=$assetId}
+    $year = (Get-Date).Year - 1
+    foreach ($days in @(15,30)) {
+        $dashboard = Invoke-Request $admin GET "/Home/Index?departmentId=$dept&year=$year&days=$days"
+        $dashboardText = [Net.WebUtility]::HtmlDecode($dashboard.Body)
+        $total = Sql 'SELECT COUNT(*) FROM dbo.EquipmentAssets WHERE DepartmentId=@dept AND IsDeleted=0' @{dept=$dept}
+        Assert-Equal "Tổng tài sản theo khoa và hạn $days ngày" $dashboardText.Contains("<span>Tổng thiết bị</span><strong>$total</strong>") $true
+        $dueSources = @(
+            @{Label='Đến hạn bảo trì';Table='MaintenanceRecords';Date='MaintenanceDate';Id='MaintenanceId';Due='NextMaintenanceDate'},
+            @{Label='Đến hạn hiệu chuẩn';Table='CalibrationLogs';Date='CalibrationDate';Id='CalibrationId';Due='NextCalibrationDate'}
+        )
+        foreach ($item in $dueSources) {
+            $expected = Sql ("SELECT COUNT(*) FROM dbo.EquipmentAssets a CROSS APPLY (SELECT TOP 1 r."+$item.Due+" AS Due FROM dbo."+$item.Table+" r WHERE r.AssetId=a.AssetId ORDER BY r."+$item.Date+" DESC,r."+$item.Id+" DESC) latest WHERE a.IsDeleted=0 AND a.Status<>N'Đã thanh lý' AND a.DepartmentId=@dept AND latest.Due<=DATEADD(day,@days,CAST(GETDATE() AS date))") @{dept=$dept;days=$days}
+            Assert-Equal "$($item.Label) theo khoa trong $days ngày khớp SQL" ($dashboardText.Contains("<span>$($item.Label)</span><strong>$expected</strong>")) $true
+        }
+    }
+
     $counts = [regex]::Matches($inventory.Body, 'class="stat-value">([0-9]+)<')
     Assert-Equal 'Kho có bốn thẻ thống kê' $counts.Count 4
     $filters = @('1=1', "Status=N'Đang hoạt động'", "Status=N'Đang bảo trì'", 'DepartmentId IS NULL')
@@ -255,6 +319,7 @@ function Invoke-CatalogChecks($admin) {
 
 try {
     if ((Sql 'SELECT DB_NAME()') -ne 'MedicalEquipmentDB_BetaTest') { throw 'Sai database đích.' }
+    $initialBaseline = @(Read-DatabaseBaseline)
     if (!$BrowserOnly -and !$CatalogOnly) {
         $salt = [byte[]](0..15)
         $phrase = 'Chuỗi kiểm thử cố định'
@@ -306,6 +371,7 @@ try {
         Start-Sleep -Milliseconds 400
     }
     if (!$up) { throw 'IIS Express không phục vụ trang đăng nhập.' }
+    Test-StorePreview $guest $clients['STAFF']
     if ($BrowserOnly) {
         if (!$env:MEDICAL_QA_WEBVIEW_EXECUTABLE) { throw 'Thiếu trình duyệt QA.' }
         Invoke-BrowserCheck
@@ -531,12 +597,27 @@ try {
     Assert-Equal 'ADMIN kích hoạt lại tài khoản QA' (Post-Form $admin "/UserAdmin/Edit/$accountId" @{Username=$username;FullName='Người dùng kiểm thử';RoleId=$staffRole;IsActive='true'}).Status 302
     Assert-Equal 'Đăng nhập bằng mật khẩu mới sau khi kích hoạt' (Post-Form $guest '/Account/Login' @{username=$username;password=$changedSecret}).Status 302
 
+    # Mỗi vai trò đăng xuất bằng token của phiên đó. Kiểm tra quyền đọc sau khi thu hồi.
+    foreach ($role in @('ADMIN','MANAGER','ENGINEER','STAFF')) {
+        $client = $clients[$role]
+        Assert-Equal "Đăng nhập lại trước đăng xuất $role" (Post-Form $client '/Account/Login' @{username=$prefix+'_'+$role;password=$secret}).Status 302
+        $sales = Invoke-Request $client GET '/Store/Sales'
+        if ($role -eq 'ADMIN') {
+            Assert-Equal 'ADMIN xem trước bán hàng' $sales.Status 200
+        } else {
+            Assert-Equal "Giới hạn trang bán hàng cho $role" ($sales.Status -eq 302 -and $sales.Path -like '*AccessDenied*') $true
+        }
+        $token = Read-Token (Invoke-Request $client GET '/')
+        Assert-Equal "Đăng xuất $role có CSRF" (Invoke-Request $client POST '/Account/Logout' @{__RequestVerificationToken=$token}).Status 302
+        Assert-Equal "API từ chối phiên $role sau đăng xuất" (Invoke-Request $client GET '/api/equipments').Status 401
+    }
+    $null = Post-Form $admin '/Account/Login' @{username=$prefix+'_ADMIN';password=$secret}
     Invoke-CatalogChecks $admin
     Invoke-BrowserCheck
 } finally {
     if ($process -and !$process.HasExited) { $process.Kill(); $process.WaitForExit() }
     foreach ($client in $clients.Values) { $client.Dispose() }
-    if ($connection.State -eq 'Open') {
+    if ($initialBaseline -and $connection.State -eq 'Open') {
         foreach ($code in $sampleCodes) {
             $null = Sql 'DELETE dbo.EquipmentAssets WHERE AssetCode=@code' @{code=$code}
         }
@@ -555,6 +636,8 @@ try {
         $null = Sql 'DELETE dbo.Suppliers WHERE Name=@name' @{name=$prefix+'_SUPPLIER'}
         $null = Sql 'DELETE dbo.EquipmentCategories WHERE CategoryCode=@code' @{code=$prefix+'C'}
         $null = Sql 'DELETE dbo.Departments WHERE DepartmentCode=@code' @{code=$prefix+'D'}
+        $finalBaseline = @(Read-DatabaseBaseline)
+        Assert-Equal 'Số dòng và checksum 16 bảng BetaTest khớp sau khi dọn fixture' (($finalBaseline -join '|') -eq ($initialBaseline -join '|')) $true
     }
     $connection.Dispose()
     Remove-Item Env:MEDICAL_QA_TIMINGS -ErrorAction SilentlyContinue
