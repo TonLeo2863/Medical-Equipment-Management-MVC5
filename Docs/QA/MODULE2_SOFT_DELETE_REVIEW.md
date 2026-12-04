@@ -1,6 +1,6 @@
 # Nghiệm thu chọn lọc PR #7 – mẫu thiết bị
 
-Nền: 1ab8f05; tham khảo commit 4615402. Kết quả hiện tại: rà soát tĩnh, tất cả ca thực thi NOT RUN. Không cộng vào 308 PASS cũ.
+Nền ứng dụng kiểm thử 16114c4, gồm bản sửa chọn lọc 3ac62f4. Đã thực thi cả tám ca trên IIS/SQL Express/Edge. Xem [log hai lượt kiểm thử](Module5-baseline.txt). Bảng bên dưới ghi kế hoạch và trạng thái trước khi chạy.
 
 | Mã | Thao tác trên fixture riêng | Kỳ vọng | Kết quả |
 |---|---|---|---|

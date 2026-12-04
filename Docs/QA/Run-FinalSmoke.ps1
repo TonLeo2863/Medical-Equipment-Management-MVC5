@@ -204,6 +204,57 @@ function Assert-MvcWritePermissions {
     }
 }
 
+function Test-SoftDeletedModel($admin, $model) {
+    $id = $model.ModelId
+    $path = "/EquipmentModel/Delete/$id"
+    $fixtureIds = @{}
+    try {
+        foreach ($n in 1..3) {
+            $code = $prefix + 'SD' + $n
+            $fixtureIds[$code] = Sql 'INSERT dbo.EquipmentAssets(AssetCode,SerialNumber,ModelId,Status,IsDeleted) OUTPUT inserted.AssetId VALUES(@code,@code,@id,N''Đang hoạt động'',@deleted)' @{code=$code;id=$id;deleted=($n -eq 3)}
+        }
+        $index = (Invoke-Request $admin GET "/EquipmentModel?keyword=$($model.ModelCode)").Body
+        $detail = (Invoke-Request $admin GET "/EquipmentModel/Details/$id").Body
+        Assert-Equal 'M2-SD-01 số đang quản lý và lịch sử' ($index.Contains('2 thiết bị') -and $index.Contains('1 đã xóa mềm') -and $detail.Contains($prefix+'SD1') -and $detail.Contains($prefix+'SD2') -and !$detail.Contains($prefix+'SD3')) $true
+        foreach ($n in 1..2) {
+            $code = $prefix + 'SD' + $n
+            $null = Sql 'UPDATE dbo.EquipmentAssets SET IsDeleted=1 WHERE AssetId=@asset AND ModelId=@id AND AssetCode=@code' @{asset=$fixtureIds[$code];id=$id;code=$code}
+        }
+        $index = (Invoke-Request $admin GET "/EquipmentModel?keyword=$($model.ModelCode)").Body
+        $detail = (Invoke-Request $admin GET "/EquipmentModel/Details/$id").Body
+        $delete = (Invoke-Request $admin GET $path).Body
+        Assert-Equal 'M2-SD-02 mẫu chỉ có tài sản lịch sử' ($index.Contains('0 thiết bị') -and $detail.Contains('(0 thiết bị)') -and $delete.Contains('3 tài sản tham chiếu') -and $delete.Contains('disabled="disabled"')) $true
+        foreach ($role in @('MANAGER','ENGINEER','STAFF')) {
+            $null = Post-Form $clients[$role] '/Account/Login' @{username=$prefix+'_'+$role;password=$secret}
+        }
+        foreach ($client in @($admin,$clients['MANAGER'])) {
+            $response = Post-Form $client $path @{}
+            $notice = [Net.WebUtility]::HtmlDecode((Invoke-Request $client GET $response.Path).Body)
+            Assert-Equal 'M2-SD-03 POST có token bảo toàn ba tham chiếu' ($notice.Contains('3 tài sản tham chiếu') -and (Sql 'SELECT COUNT(*) FROM dbo.EquipmentAssets WHERE ModelId=@id AND IsDeleted=1' @{id=$id}) -eq 3) $true
+        }
+        $model.IsActive = 'false'
+        $null = Post-Form $admin "/EquipmentModel/Edit/$id" $model
+        Assert-Equal 'M2-SD-05 ngừng lưu hành giữ lịch sử' (Sql 'SELECT COUNT(*) FROM dbo.EquipmentAssets a JOIN dbo.EquipmentModels m ON a.ModelId=m.ModelId WHERE m.ModelId=@id AND m.IsActive=0 AND a.IsDeleted=1' @{id=$id}) 3
+        foreach ($role in @('ENGINEER','STAFF')) {
+            $token = Read-Token (Invoke-Request $clients[$role] GET '/Account/ChangePassword')
+            $get = Invoke-Request $clients[$role] GET $path
+            $post = Invoke-Request $clients[$role] POST $path @{__RequestVerificationToken=$token}
+            Assert-Equal "M2-SD-06 $role bị từ chối" ($get.Path -like '*AccessDenied*' -and $post.Path -like '*AccessDenied*') $true
+        }
+        if ($env:MEDICAL_QA_PLAYWRIGHT_PYTHON) {
+            $env:MEDICAL_QA_BROWSER_USER = $prefix + '_ADMIN'
+            $env:MEDICAL_QA_BROWSER_PASSWORD = $secret
+            & $env:MEDICAL_QA_PLAYWRIGHT_PYTHON (Join-Path $PSScriptRoot 'Verify-SoftDelete.py') $Port $id $model.ModelCode
+            if ($LASTEXITCODE) { throw 'FAIL M2-SD-07 bố cục mẫu thiết bị.' }
+        } else { Write-Output 'NOT RUN M2-SD-07 thiếu Playwright.' }
+    } finally {
+        Remove-Item Env:MEDICAL_QA_BROWSER_USER,Env:MEDICAL_QA_BROWSER_PASSWORD -ErrorAction SilentlyContinue
+        foreach ($code in $fixtureIds.Keys) {
+            $null = Sql 'DELETE dbo.EquipmentAssets WHERE AssetId=@asset AND ModelId=@id AND AssetCode=@code' @{asset=$fixtureIds[$code];id=$id;code=$code}
+        }
+    }
+}
+
 function Invoke-CatalogChecks($admin) {
     $category = @{CategoryCode=$prefix+'C';Name='Danh mục kiểm thử';IsActive='true'}
     Assert-Equal 'Tạo Category' (Post-Form $admin '/Category/Create' $category).Status 302
@@ -239,7 +290,13 @@ function Invoke-CatalogChecks($admin) {
     Assert-Equal 'Banner lỗi có nhãn và lý do không thể xóa' ($errorPage.Body.Contains($errorBanner) -and [Net.WebUtility]::HtmlDecode($errorPage.Body).Contains('Không thể xóa danh mục')) $true
     Assert-Equal 'Banner lỗi chỉ hiển thị một lần sau redirect' (Invoke-Request $admin GET $refusedDelete.Path).Body.Contains($errorBanner) $false
     Assert-Equal 'Category còn mẫu thiết bị không thể xóa' (Sql 'SELECT COUNT(*) FROM dbo.EquipmentCategories WHERE CategoryId=@id' @{id=$categoryId}) 1
-    Assert-Equal 'Xóa EquipmentModel' (Post-Form $admin "/EquipmentModel/Delete/$createdModelId" @{}).Status 302
+    Test-SoftDeletedModel $admin $model
+    Assert-Equal 'Xóa mẫu đã hết tham chiếu' (Post-Form $admin "/EquipmentModel/Delete/$createdModelId" @{}).Status 302
+    $unused = @{ModelCode=$prefix+'N';ModelName='Mẫu chưa sử dụng';CategoryId=$categoryId;ManufacturerId=$supplierId;IsActive='true'}
+    $null = Post-Form $admin '/EquipmentModel/Create' $unused
+    $unusedId = Sql 'SELECT ModelId FROM dbo.EquipmentModels WHERE ModelCode=@code' @{code=$unused.ModelCode}
+    $null = Post-Form $admin "/EquipmentModel/Delete/$unusedId" @{}
+    Assert-Equal 'M2-SD-04 xóa mẫu chưa từng có tài sản' (Sql 'SELECT COUNT(*) FROM dbo.EquipmentModels WHERE ModelId=@id' @{id=$unusedId}) 0
     Assert-Equal 'Xóa Supplier' (Post-Form $admin "/Supplier/Delete/$supplierId" @{}).Status 302
     Assert-Equal 'Xóa Category' (Post-Form $admin "/Category/Delete/$categoryId" @{}).Status 302
     Assert-Equal 'Ba bản ghi danh mục đã được xóa' (Sql 'SELECT (SELECT COUNT(*) FROM dbo.EquipmentModels WHERE ModelId=@m)+(SELECT COUNT(*) FROM dbo.Suppliers WHERE SupplierId=@s)+(SELECT COUNT(*) FROM dbo.EquipmentCategories WHERE CategoryId=@c)' @{m=$createdModelId;s=$supplierId;c=$categoryId}) 0
@@ -633,6 +690,7 @@ try {
         $null = Sql 'DELETE dbo.Users WHERE Username=@user' @{user=$prefix+'_ACCOUNT'}
         $null = Sql 'DELETE dbo.Users WHERE Username=@user' @{user=$prefix+'_BROWSER'}
         $null = Sql 'DELETE dbo.EquipmentModels WHERE ModelCode=@code' @{code=$prefix+'M'}
+        $null = Sql 'DELETE dbo.EquipmentModels WHERE ModelCode=@code' @{code=$prefix+'N'}
         $null = Sql 'DELETE dbo.Suppliers WHERE Name=@name' @{name=$prefix+'_SUPPLIER'}
         $null = Sql 'DELETE dbo.EquipmentCategories WHERE CategoryCode=@code' @{code=$prefix+'C'}
         $null = Sql 'DELETE dbo.Departments WHERE DepartmentCode=@code' @{code=$prefix+'D'}

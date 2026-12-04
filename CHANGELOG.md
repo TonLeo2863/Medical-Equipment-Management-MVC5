@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 04/12/2026 · Module 5, nền SQL và hồi quy
+
+- Kiểm thử chọn lọc PR #7 với fixture và Edge. Tạo bản sao StoreDev, migration riêng, ERD và rollback schema trống. [Tiến độ](Docs/FINAL_PROGRESS.md)
+
 ## 04/12/2026 · Develop – rà soát PR #7
 
 - Tích hợp có chọn lọc ý tưởng loại tài sản xóa mềm khỏi số đếm và danh sách mẫu thiết bị; vẫn giữ khóa ngoại, lịch sử và chặn xóa mẫu có bất kỳ tài sản tham chiếu nào.

@@ -1,5 +1,12 @@
 # Tiến độ phát hành
 
+## Module 5 · checkpoint A · 04/12/2026
+
+- Nền develop `16114c4`, main `1ab8f05`, bản sửa chọn lọc `3ac62f4`. Restore, Debug, Release, Razor PASS. Hồi quy nền 317 dòng PASS, lượt danh mục bổ sung 80 dòng PASS, gồm đúng mẫu chưa bao giờ có tài sản. M2-SD-01 đến 08 PASS. Hai lượt có đối chiếu 16 bảng BetaTest khớp sau thu hồi fixture. [Log](QA/Module5-baseline.txt)
+- Đã đọc StoreController và toàn bộ Razor cửa hàng. Danh mục lấy JSON, giỏ theo Session, Checkout và Quote chỉ xác nhận demo, tài khoản và Sales dùng nội dung minh họa. Layout Gemini là nền giao diện cho mốc tiếp.
+- Đã backup COPY_ONLY/CHECKSUM, VERIFYONLY và restore vật lý 809 trang sang StoreDev. Lần migration đầu lỗi SQL 1934 ở filtered index, rollback còn 0/10 bảng mới. Sửa SET options, backup và VERIFYONLY lại rồi áp dụng thành công. Có 10 bảng bán hàng, 0 FK bị tắt hoặc không tin cậy. [ERD và vận hành](DATABASE/STORE_SCHEMA.md)
+- Mốc tiếp theo gồm EF6, Razor giao dịch thật và QA xuyên suốt. Nghiệm thu Module 5 tại checkpoint A: NOT RUN.
+
 ## Develop · 04/12/2026 – checkpoint rà soát Module 2
 
 - Nền `main` và `develop`: `1ab8f0578d8dd85ba3923888c00f4605b5025f02` (308 PASS lịch sử). Chỉ phát triển trên `develop`; không merge/cherry-pick toàn bộ PR #7 (`4615402`).
