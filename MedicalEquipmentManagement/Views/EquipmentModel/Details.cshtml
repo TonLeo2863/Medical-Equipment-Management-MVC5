@@ -2,7 +2,9 @@
 
 @{
     ViewBag.Title = "Chi tiết Mẫu thiết bị - " + Model.ModelName;
-    var assets = Model.EquipmentAssets != null ? Model.EquipmentAssets.OrderBy(a => a.AssetCode).ToList() : new List<MedicalEquipmentManagement.Models.EquipmentAsset>();
+    // Giữ tham chiếu lịch sử, nhưng chỉ liệt kê tài sản chưa xóa mềm.
+    var assets = Model.EquipmentAssets != null ? Model.EquipmentAssets.Where(a => !a.IsDeleted).OrderBy(a => a.AssetCode).ToList() : new List<MedicalEquipmentManagement.Models.EquipmentAsset>();
+    var deletedCount = Model.EquipmentAssets != null ? Model.EquipmentAssets.Count(a => a.IsDeleted) : 0;
 }
 
 <div class="page-header">
@@ -20,7 +22,11 @@
 
 <div class="table-card">
     <div style="padding: 10px 12px; border-bottom: 1px solid var(--color-border-soft); font-weight: 600;">
-        Danh sách Tài sản thực tế (EquipmentAsset) thuộc mẫu này (@assets.Count thiết bị)
+        Tài sản đang quản lý thuộc mẫu này (@assets.Count thiết bị)
+        @if (deletedCount > 0)
+        {
+            <div class="section-note">@deletedCount tài sản đã xóa mềm được giữ trong lịch sử, không nằm trong danh sách dưới đây.</div>
+        }
     </div>
     <table class="data-table">
         <thead>
@@ -36,7 +42,7 @@
             @if (!assets.Any())
             {
                 <tr>
-                    <td colspan="5" style="text-align: center; padding: 20px;">Chưa có thiết bị thực tế nào thuộc mẫu này.</td>
+                    <td colspan="5" style="text-align: center; padding: 20px;">Không có tài sản đang quản lý thuộc mẫu này.</td>
                 </tr>
             }
             else

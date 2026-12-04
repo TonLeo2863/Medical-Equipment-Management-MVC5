@@ -1,5 +1,11 @@
 # Tiến độ phát hành
 
+## Develop · 04/12/2026 – checkpoint rà soát Module 2
+
+- Nền `main` và `develop`: `1ab8f0578d8dd85ba3923888c00f4605b5025f02` (308 PASS lịch sử). Chỉ phát triển trên `develop`; không merge/cherry-pick toàn bộ PR #7 (`4615402`).
+- Sửa danh sách, chi tiết và xác nhận xóa mẫu thiết bị; phân biệt số đang quản lý và số lưu lịch sử. Giữ kiểm tra mọi tham chiếu phía server. Không đổi schema, seed, WorkOrder hoặc phân quyền.
+- Kiểm tra tĩnh diff đã thực hiện; build/Razor/IIS/SQL và hồi quy mới chưa chạy. Xem [ca nghiệm thu](QA/MODULE2_SOFT_DELETE_REVIEW.md). Cửa hàng vẫn demo; xem [kế hoạch backend](PLANNING/CUSTOMER_STORE_BACKEND_PLAN.md) và [lộ trình triển khai](PLANNING/CUSTOMER_STORE_IMPLEMENTATION_ROADMAP.md).
+
 ## Tích hợp Gemini · 03/12/2026
 
 Nhánh làm việc `feature/gemini-ui-integration`. Mốc dự phòng Classic là `de4fdb2`.

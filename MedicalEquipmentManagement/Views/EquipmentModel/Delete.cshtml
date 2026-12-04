@@ -3,6 +3,8 @@
 @{
     ViewBag.Title = "Xóa Mẫu thiết bị";
     var assetCount = Model.EquipmentAssets != null ? Model.EquipmentAssets.Count : 0;
+    var deletedCount = Model.EquipmentAssets != null ? Model.EquipmentAssets.Count(a => a.IsDeleted) : 0;
+    var activeCount = assetCount - deletedCount;
 }
 
 <div class="page-header">
@@ -13,7 +15,7 @@
     @if (assetCount > 0)
     {
         <div class="error">
-            Mẫu thiết bị <strong>[@Model.ModelCode] @Model.ModelName</strong> hiện đang có <strong>@assetCount thiết bị thực tế</strong>. Không thể xóa khi còn thiết bị tham chiếu.
+            Mẫu thiết bị <strong>[@Model.ModelCode] @Model.ModelName</strong> còn <strong>@assetCount tài sản tham chiếu</strong> (@activeCount đang quản lý, @deletedCount đã xóa mềm). Không thể xóa khi còn thiết bị tham chiếu, kể cả tài sản lưu lịch sử. Có thể ngừng lưu hành mẫu thay vì xóa.
         </div>
     }
     else
@@ -27,7 +29,8 @@
             <tr><th>Tên mẫu thiết bị</th><td><strong>@Model.ModelName</strong></td></tr>
             <tr><th>Danh mục loại</th><td>@(Model.Category != null ? Model.Category.Name : "—")</td></tr>
             <tr><th>Hãng sản xuất</th><td>@(Model.ManufacturerSupplier != null ? Model.ManufacturerSupplier.Name : "—")</td></tr>
-            <tr><th>Số thiết bị thực tế</th><td>@assetCount thiết bị</td></tr>
+            <tr><th>Tài sản đang quản lý</th><td>@activeCount thiết bị</td></tr>
+            <tr><th>Tài sản đã xóa mềm</th><td>@deletedCount thiết bị</td></tr>
         </tbody>
     </table>
 
@@ -35,7 +38,7 @@
     {
         @Html.AntiForgeryToken()
         <div class="action-row">
-            <button type="submit" class="btn btn-primary" style="background: var(--color-danger); border-color: var(--color-danger);">Xác nhận xóa</button>
+            <button type="submit" class="btn btn-primary" style="background: var(--color-danger); border-color: var(--color-danger);" disabled="@(assetCount > 0 ? "disabled" : null)">Xác nhận xóa</button>
             <a href="@Url.Action("Index")" class="btn btn-ghost">Hủy</a>
         </div>
     }

@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 04/12/2026 · Develop – rà soát PR #7
+
+- Tích hợp có chọn lọc ý tưởng loại tài sản xóa mềm khỏi số đếm và danh sách mẫu thiết bị; vẫn giữ khóa ngoại, lịch sử và chặn xóa mẫu có bất kỳ tài sản tham chiếu nào.
+- Chưa chạy kiểm thử Windows/IIS/SQL cho thay đổi này. Xem kế hoạch nghiệm thu tại [QA](Docs/QA/MODULE2_SOFT_DELETE_REVIEW.md). Backend bán hàng chưa triển khai trong checkpoint này.
+
 ## 03/12/2026 · Tích hợp Gemini
 
 - Gắn bảng màu và bố cục ngang vào Razor, chuyển màn đăng nhập sang thẻ Gemini, bổ sung tab CRUD và tiến độ phiếu từ dữ liệu thật.

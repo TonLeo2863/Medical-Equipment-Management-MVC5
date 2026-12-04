@@ -220,10 +220,12 @@ namespace MedicalEquipmentManagement.Controllers
                 return HttpNotFound();
             }
 
+            // Khóa ngoại và lịch sử phải được bảo toàn, kể cả tài sản đã xóa mềm.
             int assetCount = entity.EquipmentAssets != null ? entity.EquipmentAssets.Count : 0;
             if (assetCount > 0)
             {
-                TempData["Error"] = $"Không thể xóa mẫu thiết bị '{entity.ModelName}' vì đang có {assetCount} tài sản thiết bị thực tế thuộc mẫu này.";
+                int deletedCount = entity.EquipmentAssets.Count(a => a.IsDeleted);
+                TempData["Error"] = $"Không thể xóa mẫu thiết bị '{entity.ModelName}' vì còn {assetCount} tài sản tham chiếu ({assetCount - deletedCount} đang quản lý, {deletedCount} đã xóa mềm). Có thể ngừng lưu hành mẫu thay vì xóa.";
                 return RedirectToAction("Index");
             }
 
