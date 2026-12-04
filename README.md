@@ -6,11 +6,15 @@
 
 1. Dùng Visual Studio với gói phát triển ASP.NET và .NET Framework 4.8 Developer Pack. Cài IIS Express và SQL Server Express.
 2. Mở `MedicalEquipmentManagement.sln` và Restore NuGet theo `packages.config`. Có thể chạy `MSBuild MedicalEquipmentManagement.sln /t:Restore /p:RestorePackagesConfig=true`.
-3. Dùng database QA đã chuẩn bị `MedicalEquipmentDB_BetaTest` trên `localhost\SQLEXPRESS`. Kiểm tra `MedicalEquipmentConnection` trong `MedicalEquipmentManagement/Web.config`; cấu hình nhánh dùng Windows Authentication.
-4. Với bản Gemini kế thừa Classic, BetaTest đã có schema cần thiết. Giữ nguyên connection string và dữ liệu hiện hữu. Toàn bộ đợt này chạy trên schema đó.
+3. Nhánh `develop` dùng `MedicalEquipmentDB_StoreDev` trên SQL Express cục bộ với Windows Authentication. Tạo bản sao từ BetaTest bằng script 04 nếu StoreDev chưa tồn tại.
+4. Áp dụng script 05 trên bản sao trước lần chạy đầu. Ứng dụng dùng schema có sẵn. [Script và ERD](Docs/DATABASE/STORE_SCHEMA.md)
 5. Chọn MedicalEquipmentManagement làm Startup Project, build rồi chạy IIS Express bằng Ctrl+F5. Mở URL do Visual Studio hiển thị. Khách vào cửa hàng ở `/` hoặc `/Store`. Từ liên kết **Đăng nhập quản trị**, dùng tài khoản nội bộ được cấp để mở Dashboard. Mật khẩu do quản trị viên cung cấp riêng.
 
-## Bản Gemini
+## Khách hàng và bán hàng trên develop
+
+Khách đăng ký tài khoản ở cửa hàng, quản lý địa chỉ và giỏ, đặt hàng hoặc yêu cầu báo giá. Quản trị xử lý đơn và tồn kho bán trong **Tài khoản → Quản lý bán hàng**. [Hướng dẫn vận hành và truy cập tài khoản QA](Docs/STORE_OPERATIONS.md)
+
+## Bản Gemini trước Module 5
 
 Nhánh bàn giao là `feature/gemini-ui-integration`. Lần đầu có thể dùng `git fetch origin feature/gemini-ui-integration` và `git switch -c feature/gemini-ui-integration FETCH_HEAD` từ worktree sạch. Trang tài khoản khách và luồng đặt hàng/báo giá sử dụng dữ liệu minh họa. SQL cấp dữ liệu quản trị, còn danh mục cửa hàng được đóng gói cùng ứng dụng.
 

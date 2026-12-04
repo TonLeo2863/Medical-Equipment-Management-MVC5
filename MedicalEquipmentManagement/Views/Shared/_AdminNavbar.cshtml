@@ -53,7 +53,10 @@
                         @if (role == "ADMIN")
                         {
                             @Html.ActionLink("Quản lý tài khoản", "Index", "UserAdmin")
-                            @Html.ActionLink("Xem trước bán hàng", "Sales", "Store")
+
+                        }
+                        @if (manage || (role == "STAFF" && MedicalEquipmentManagement.Helpers.SalesWorkflow.ShowStaffMenu(Session["UserId"] as int?))) {
+                            @Html.ActionLink("Quản lý bán hàng", "Sales", "Store")
                         }
                         @Html.ActionLink("Đổi mật khẩu", "ChangePassword", "Account")
                         @using (Html.BeginForm("Logout", "Account", FormMethod.Post))

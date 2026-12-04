@@ -1,11 +1,39 @@
+@using MedicalEquipmentManagement.Models.Sales
 @using MedicalEquipmentManagement.ViewModels
-@model StoreProduct[]
-@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.Title = "Xem trước bán hàng"; }
+@model List<SalesOrder>
+@{ Layout="~/Views/Shared/_AdminLayout.cshtml"; ViewBag.Title="Quản lý bán hàng"; bool manage=ViewBag.ManageSales; }
 <h1>@ViewBag.Title</h1>
-<p>Danh mục bán, đơn hàng và báo giá dưới đây là dữ liệu minh họa.</p>
-<section class="med-admin-card"><h2>Đơn hàng mẫu</h2><p>DEMO-001 · 1 giường bệnh nhân inox · Đang chuẩn bị</p>
-<h2>Báo giá mẫu</h2><p>DEMO-BG-01 · Monitor theo dõi bệnh nhân · Đang xem xét cấu hình</p></section>
-<h2>Sản phẩm bán hàng</h2>
-<div class="table-responsive"><table class="table med-table"><thead><tr><th>Mã</th><th>Tên sản phẩm</th><th>Giá minh họa</th></tr></thead>
-<tbody>@foreach (var item in Model) { <tr><td>@item.Sku</td><td>@Html.ActionLink(item.Name,"Product",new {id=item.Id})</td><td>@item.PriceLabel</td></tr> }</tbody>
-</table></div>
+<p>@Model.Count đơn · @ViewBag.Pending đơn mới chờ xác nhận</p>
+@if(manage) { <p>Doanh thu đơn hoàn tất <strong>@StoreProduct.Money((decimal)ViewBag.Revenue)</strong></p> }
+<div class="table-card"><table class="data-table"><thead><tr><th>Đơn</th><th>Trạng thái</th><th>Giá trị</th></tr></thead><tbody>
+@foreach(var o in Model) { <tr><td>@Html.ActionLink("DH"+o.OrderId,"ManageOrder",new { id=o.OrderId })</td><td>@StoreCatalog.StatusLabel(o.Status)</td><td>@StoreProduct.Money(o.Total)</td></tr> }
+</tbody></table></div>
+@if(manage) {
+    var stocks = (Dictionary<int,SaleStock>)ViewBag.Stocks;
+    var products = (List<SaleProduct>)ViewBag.Products;
+    <h2>Kho bán · @products.Count sản phẩm</h2>
+    @Html.ActionLink("Thêm sản phẩm","EditProduct",null,new { @class="btn btn-primary" })
+    <div class="table-card"><table class="data-table"><thead><tr><th>SKU</th><th>Tên sản phẩm</th><th>Giá bán</th><th>Tồn / giữ</th><th>Kinh doanh</th></tr></thead><tbody>
+    @foreach(var p in products) { <tr><td>@p.Sku</td><td>@Html.ActionLink(p.Name,"EditProduct",new {id=p.ProductId})</td><td>@StoreProduct.Money(p.Price)</td><td>@stocks[p.ProductId].OnHand / @stocks[p.ProductId].Reserved</td><td>@(p.IsActive?"Đang bán":"Ngừng bán")</td></tr> }
+    </tbody></table></div>
+    <h2>Yêu cầu báo giá</h2>
+    foreach(var q in (List<QuoteRequest>)ViewBag.Quotes) {
+        <p>BG@q.QuoteId · @products.First(p=>p.ProductId==q.ProductId).Sku × @q.Quantity · @StoreCatalog.StatusLabel(q.Status)</p>
+        if(q.Status=="Requested") {
+            using(Html.BeginForm("ApproveQuote","Store",new {id=q.QuoteId},FormMethod.Post)) {
+                @Html.AntiForgeryToken()
+                <label>Đơn giá VND <input type="number" name="price" min="0.01" step="0.01" required /></label>
+                <label>Hiệu lực (ngày) <input type="number" name="days" min="1" max="90" value="7" required /></label>
+                <button>Duyệt báo giá</button>
+            }
+        }
+    }
+    <h2>Nhân viên được phép bán hàng</h2>
+    foreach(var staff in (List<SelectListItem>)ViewBag.Staff) {
+        bool permitted=((List<int>)ViewBag.Permitted).Contains(int.Parse(staff.Value));
+        using(Html.BeginForm("StaffPermission","Store",FormMethod.Post)) {
+            @Html.AntiForgeryToken()<input type="hidden" name="userId" value="@staff.Value" /><input type="hidden" name="enabled" value="@(permitted?"false":"true")" />
+            <span>@staff.Text</span> <button>@(permitted?"Thu hồi quyền":"Cấp quyền bán")</button>
+        }
+    }
+}

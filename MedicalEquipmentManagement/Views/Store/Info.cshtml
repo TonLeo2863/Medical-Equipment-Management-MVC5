@@ -6,18 +6,18 @@
     <div class="store-panel">
     @if (action == "about")
     {
-        <h2>Medical Equipment</h2><p>Cửa hàng trải nghiệm giới thiệu các nhóm thiết bị dành cho bệnh viện, xét nghiệm, phục hồi chức năng và chăm sóc tại nhà.</p>
+        <h2>Medical Equipment</h2><p>Tra cứu thiết bị, xem giá bán và đặt hàng cho bệnh viện, phòng khám hoặc gia đình.</p>
         @Html.ActionLink("Khám phá danh mục", "Products")
     }
     else if (action == "contact")
     {
-        <h2>Liên hệ tư vấn</h2><p>Đầu mối minh họa · Phòng tư vấn thiết bị y tế</p>
-        <p>Email mẫu · tuvan@@example.invalid</p>@Html.ActionLink("Xem thử yêu cầu báo giá", "Quote")
+        <h2>Liên hệ bộ phận bán hàng</h2><p>Chọn thiết bị và số lượng để gửi yêu cầu. Bạn có thể xem đơn giá và thời hạn hiệu lực khi yêu cầu được duyệt.</p>
+        @Html.ActionLink("Gửi yêu cầu báo giá", "Quote")
     }
     else
     {
-        <h2>Bảo hành theo thiết bị</h2><p>Thời hạn bảo hành mẫu được ghi trên trang chi tiết từng sản phẩm.</p>
-        <h2>Bảo trì thiết bị</h2><p>Dịch vụ minh họa gồm kiểm tra tình trạng, lập lịch bảo dưỡng và hướng dẫn sử dụng sau bàn giao.</p>
+        <h2>Bảo hành theo thiết bị</h2><p>Đối chiếu mã SKU trên đơn với phiếu bảo hành được giao cùng thiết bị.</p>
+        <h2>Bảo trì thiết bị</h2><p>Sử dụng hướng dẫn bảo dưỡng của nhà sản xuất cho đúng mẫu thiết bị.</p>
         @Html.ActionLink("Xem thiết bị", "Products")
     }
     </div>

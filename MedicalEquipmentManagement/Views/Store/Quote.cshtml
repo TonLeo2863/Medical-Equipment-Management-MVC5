@@ -1,15 +1,31 @@
+@using MedicalEquipmentManagement.Models.Sales
 @using MedicalEquipmentManagement.ViewModels
 @model StoreProduct[]
-@{ ViewBag.Title = "Yêu cầu báo giá"; }
+@{ ViewBag.Title = "Báo giá"; var addresses = (CustomerAddress[])ViewBag.Addresses; }
 <section class="med-container store-page"><h1>@ViewBag.Title</h1>
-    @using (Html.BeginForm("PreviewQuote", "Store", FormMethod.Post, new { @class="store-panel store-narrow" }))
-    {
+@if (Model.Any()) {
+    using(Html.BeginForm("RequestQuote","Store",FormMethod.Post,new { @class="store-panel store-narrow" })) {
         @Html.AntiForgeryToken()
-        <p>Chọn thiết bị và số lượng để xem thử yêu cầu. Đơn vị liên hệ được điền sẵn bằng dữ liệu mẫu.</p>
-        <label for="id" class="med-label">Thiết bị</label>
-        @Html.DropDownList("id",new SelectList(Model,"Id","Name", (string)ViewBag.SelectedProduct),new { @class="med-select" })
-        <label for="quantity" class="med-label">Số lượng dự kiến</label><input id="quantity" class="med-input" name="quantity" value="1" min="1" max="99" required type="number" />
-        <p>Đơn vị yêu cầu · Phòng khám minh họa</p>
-        <button class="med-btn med-btn-primary">Xem thử yêu cầu báo giá</button>
+        <label>Sản phẩm @Html.DropDownList("id",new SelectList(Model,"Id","Name",ViewBag.SelectedProduct),new { @class="med-select" })</label>
+        <label>Số lượng <input class="med-input" type="number" name="quantity" min="1" max="99" value="1" required /></label>
+        <button class="med-btn med-btn-primary">Gửi yêu cầu</button>
     }
+}
+<h2>Báo giá của tôi</h2>
+@foreach(var q in (IEnumerable<QuoteRequest>)ViewBag.Quotes) {
+    var product = Model.FirstOrDefault(p=>p.Id==q.ProductId.ToString());
+    <article class="store-panel"><strong>BG@q.QuoteId · @(product == null ? "Sản phẩm "+q.ProductId : product.Name)</strong>
+    <p>@q.Quantity thiết bị · @StoreCatalog.StatusLabel(q.Status)</p>
+    @if(q.UnitPrice.HasValue) { <p>@StoreProduct.Money(q.UnitPrice.Value) / thiết bị · Hạn @q.ExpiresUtc.Value.ToString("dd/MM/yyyy HH:mm") UTC</p> }
+    @if(q.Status=="Approved" && q.ExpiresUtc>DateTime.UtcNow) {
+        if (addresses.Any()) {
+            using(Html.BeginForm("Confirm","Store",FormMethod.Post)) {
+                @Html.AntiForgeryToken()<input type="hidden" name="quoteId" value="@q.QuoteId" /><input type="hidden" name="requestKey" value="@Guid.NewGuid()" />
+                <label>Giao đến @Html.DropDownList("addressId",new SelectList(addresses,"AddressId","Street"))</label>
+                <button class="med-btn med-btn-primary">Xác nhận mua theo báo giá</button>
+            }
+        } else { @Html.ActionLink("Thêm địa chỉ giao hàng","Profile") }
+    }
+    </article>
+}
 </section>

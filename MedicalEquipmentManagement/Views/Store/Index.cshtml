@@ -1,6 +1,6 @@
 @model MedicalEquipmentManagement.ViewModels.StoreCatalog
 @{ ViewBag.Title = "Trang chủ cửa hàng"; }
-@* Banner giữ bố cục hai cột từ Gemini, số lượng lấy từ danh mục mẫu. *@
+@* Banner giữ bố cục hai cột từ Gemini, số lượng lấy từ SQL. *@
     <section class="med-store-hero">
       <div class="med-container med-store-hero-grid">
         <div>
@@ -18,7 +18,7 @@
           <strong style="font-size:15px;color:#FFFFFF;display:block;margin-bottom:4px;">Danh mục thiết bị và dịch vụ</strong>
           <span style="font-size:13px;color:#CBD5E1;">Phục vụ bệnh viện tuyến tỉnh, phòng khám đa khoa và chăm sóc y tế tại nhà.</span>
           <div class="med-store-hero-stats">
-            <div class="med-store-stat-box"><span class="med-store-stat-num">@Model.Products.Length</span><span class="med-store-stat-label">Sản phẩm mẫu</span></div>
+            <div class="med-store-stat-box"><span class="med-store-stat-num">@Model.Products.Length</span><span class="med-store-stat-label">Sản phẩm</span></div>
             <div class="med-store-stat-box"><span class="med-store-stat-num">@Model.Categories.Length</span><span class="med-store-stat-label">Nhóm thiết bị</span></div>
           </div>
         </div>
@@ -36,8 +36,8 @@
             @foreach (var group in Model.Categories)
             {
                 <a class="med-store-cat-card" href="@Url.Action("Products", new { category=group.Id })">
-                    <span class="med-store-cat-icon"><img alt="" src="@Url.Content("~/Content/GeminiUI/products/"+group.Id+".svg")" /></span>
-                    <div><strong>@group.Name</strong><br /><small>@group.Desc</small></div>
+                    <span class="med-store-cat-icon"><img alt="" src="@Url.Content("~/Content/GeminiUI/products/"+Model.Products.First(p => p.CategoryId == group.Id).ImageKey+".svg")" /></span>
+                    <div><strong>@group.Name</strong></div>
                 </a>
             }
         </div>
@@ -46,9 +46,9 @@
 
     <section class="med-store-section med-store-section-alt">
         <div class="med-container">
-            <div class="med-store-section-head"><h2 class="med-store-section-title">Thiết bị y tế nổi bật</h2></div>
+            <div class="med-store-section-head"><h2 class="med-store-section-title">Thiết bị đang kinh doanh</h2></div>
             <div class="med-store-product-grid">
-                @foreach (var item in Model.Products.Where(p => p.Featured)) { @Html.Partial("_ProductCard", item) }
+                @foreach (var item in Model.Products.Take(4)) { @Html.Partial("_ProductCard", item) }
             </div>
         </div>
     </section>

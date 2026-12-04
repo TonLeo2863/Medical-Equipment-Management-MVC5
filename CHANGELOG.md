@@ -2,6 +2,8 @@
 
 ## 04/12/2026 · Module 5, nền SQL và hồi quy
 
+- Bổ sung khách hàng độc lập, danh mục/giỏ SQL, đơn, tồn giữ, báo giá và dashboard bán hàng trên Gemini. ADMIN/MANAGER cấp quyền và giao đơn cho STAFF. Kiểm chứng cạnh tranh tồn, rollback, idempotency, phân quyền, hai kích thước màn hình giao dịch và hồi quy trên StoreDev. [Log](Docs/QA/Module5-integration.txt)
+
 - Kiểm thử chọn lọc PR #7 với fixture và Edge. Tạo bản sao StoreDev, migration riêng, ERD và rollback schema trống. [Tiến độ](Docs/FINAL_PROGRESS.md)
 
 ## 04/12/2026 · Develop – rà soát PR #7

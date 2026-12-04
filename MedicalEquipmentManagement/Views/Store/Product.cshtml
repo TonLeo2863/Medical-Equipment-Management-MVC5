@@ -4,11 +4,11 @@
 <section class="med-container store-page">
     <p>@Html.ActionLink("Danh mục sản phẩm","Products") / @Model.Sku</p>
     <div class="med-store-detail-grid">
-        <div class="med-store-gallery-main"><img src="@Url.Content("~/Content/GeminiUI/products/" + Model.Id + ".svg")" alt="@Model.Name" /></div>
+        <div class="med-store-gallery-main"><img src="@Url.Content("~/Content/GeminiUI/products/" + Model.ImageKey + ".svg")" alt="@Model.Name" /></div>
         <div>
             <span class="med-badge med-badge-info">@Model.Brand · @Model.Sku</span>
             <h1>@Model.Name</h1><p>@Model.ShortDesc</p>
-            <p>@Model.Origin · Bảo hành @Model.WarrantyMonths tháng</p>
+
             <p class="med-store-card-price">@Model.PriceLabel</p>
             @if (Model.InStock && !Model.IsQuoteOnly)
             {
@@ -23,10 +23,6 @@
             @Html.ActionLink("Yêu cầu báo giá", "Quote", new { id=Model.Id }, new { @class="med-btn med-btn-outline" })
         </div>
     </div>
-    <h2>Thông số kỹ thuật</h2>
-    <dl class="store-panel store-specs">
-    @foreach (var pair in Model.Specs) { <dt>@pair[0]</dt><dd>@pair[1]</dd> }
-    </dl>
     <h2>Thiết bị cùng danh mục</h2><div class="med-store-product-grid">
     @foreach (var item in (StoreProduct[])ViewBag.Related) { @Html.Partial("_ProductCard", item) }
     </div>

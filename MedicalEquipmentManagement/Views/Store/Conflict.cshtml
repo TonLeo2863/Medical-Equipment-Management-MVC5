@@ -1,0 +1,11 @@
+@model string
+@{ ViewBag.Title = "Chưa thể hoàn tất thao tác"; }
+<section class="med-container store-page"><h1>@ViewBag.Title</h1>
+    <div class="store-panel" role="alert"><p>@Model</p>
+        @if (MedicalEquipmentManagement.Helpers.SessionAccount.HasBinding(ViewContext.HttpContext)) {
+            @Html.ActionLink("Trở lại quản lý bán hàng","Sales")
+        } else {
+            <nav class="store-actions">@Html.ActionLink("Xem giỏ hàng","Cart") @Html.ActionLink("Đơn hàng của tôi","Orders") @Html.ActionLink("Báo giá","Quote")</nav>
+        }
+    </div>
+</section>

@@ -1,4 +1,4 @@
-﻿Luot hoi quy IIS/Edge/SQL tai 16114c4
+﻿Lượt hồi quy IIS/Edge/SQL tại 16114c4
 PASS PBKDF2 CNG tương thích triển khai cũ
 PASS PBKDF2 từ chối mật khẩu sai
 PASS Lọc nhóm gia đình và giá dưới hai triệu
@@ -316,7 +316,7 @@ PASS Tìm SKU, thêm giỏ, đổi số lượng, tính tạm tính, đặt hàn
 PASS Hai khu vực hoạt động với toàn bộ tài nguyên HTTP bên ngoài bị chặn.
 PASS Trang chủ công khai và đăng nhập tại bảy viewport.
 PASS Số dòng và checksum 16 bảng BetaTest khớp sau khi dọn fixture
-Luot danh muc bo sung cho mau chua tung co tai san
+Lượt danh mục bổ sung cho mẫu chưa từng có tài sản
 PASS M2-SD-01 số đang quản lý và lịch sử
 PASS M2-SD-02 mẫu chỉ có tài sản lịch sử
 PASS M2-SD-03 POST có token bảo toàn ba tham chiếu

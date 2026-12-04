@@ -1,21 +1,17 @@
+@using MedicalEquipmentManagement.Models.Sales
 @using MedicalEquipmentManagement.ViewModels
 @model List<StoreCartLine>
-@{ ViewBag.Title = "Đặt hàng thử"; }
-<section class="med-container store-page">
-    <h1>@ViewBag.Title</h1><div class="store-panel">
-    @if (Model.Any())
-    {
-        <h2>Chi tiết giao hàng minh họa</h2>
-        <p>Người nhận mẫu · Quầy tiếp nhận thiết bị</p>
-        foreach (var line in Model) { <p>@line.Product.Name × @line.Quantity · @StoreProduct.Money(line.Total)</p> }
-        <strong>Tổng đơn mẫu · @StoreProduct.Money(Model.Sum(x => x.Total))</strong>
-        using (Html.BeginForm("ConfirmPreview","Store",FormMethod.Post))
-        {
-            @Html.AntiForgeryToken()
-            <p>Xác nhận để kết thúc lượt trải nghiệm. Giỏ thử sẽ được làm trống.</p>
-            <button class="med-btn med-btn-primary">Xác nhận đặt hàng demo</button>
-        }
+@{ ViewBag.Title = "Đặt hàng"; var addresses = (CustomerAddress[])ViewBag.Addresses; }
+<section class="med-container store-page"><h1>@ViewBag.Title</h1>
+<div class="store-panel">
+@foreach (var line in Model) { <p>@line.Product.Name × @line.Quantity · @StoreProduct.Money(line.Total)</p> }
+<strong>Tạm tính @StoreProduct.Money(Model.Sum(x=>x.Total))</strong>
+@if (Model.Any() && addresses.Any()) {
+    using(Html.BeginForm("Confirm","Store",FormMethod.Post)) {
+        @Html.AntiForgeryToken()<input type="hidden" name="requestKey" value="@ViewBag.RequestKey" />
+        <label>Giao đến @Html.DropDownList("addressId",new SelectList(addresses.Select(a=>new {a.AddressId,Label=a.Recipient+" · "+a.Street}),"AddressId","Label"))</label>
+        <button class="med-btn med-btn-primary">Xác nhận đặt hàng</button>
     }
-    else { <p>Chưa có sản phẩm để đặt thử.</p> @Html.ActionLink("Chọn sản phẩm","Products") }
-    </div>
-</section>
+} else if (!addresses.Any()) { @Html.ActionLink("Thêm địa chỉ nhận hàng","Profile") }
+else { @Html.ActionLink("Chọn sản phẩm","Products") }
+</div></section>

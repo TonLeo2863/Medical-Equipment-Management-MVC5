@@ -1,0 +1,18 @@
+@using MedicalEquipmentManagement.Models.Sales
+@using MedicalEquipmentManagement.ViewModels
+@model List<SalesOrder>
+@{ ViewBag.Title = "Đơn hàng của tôi"; var updates = (List<OrderEvent>)ViewBag.Updates; }
+<section class="med-container store-page"><h1>@ViewBag.Title</h1>
+@if (!Model.Any()) { <p>Bạn chưa đặt đơn hàng nào.</p> }
+@if (updates.Any()) {
+    <aside class="store-panel"><h2>Thông báo mới</h2>
+    @foreach (var entry in updates) {
+        <p>@Html.ActionLink("DH"+entry.OrderId,"Order",new {id=entry.OrderId}) · @StoreCatalog.StatusLabel(entry.Status) · @entry.CreatedUtc.ToString("dd/MM HH:mm") UTC</p>
+    }
+    </aside>
+}
+@foreach (var order in Model) {
+    <article class="store-panel"><strong>@Html.ActionLink("DH"+order.OrderId,"Order",new {id=order.OrderId})</strong>
+    · @StoreCatalog.StatusLabel(order.Status) · @StoreProduct.Money(order.Total)</article>
+}
+</section>

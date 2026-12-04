@@ -1,4 +1,4 @@
-﻿param([int]$Port = 51123, [switch]$BrowserOnly, [switch]$CatalogOnly)
+﻿param([int]$Port = 51123, [switch]$BrowserOnly, [switch]$CatalogOnly, [switch]$SalesOnly)
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Net.Http, System.Data
@@ -8,11 +8,11 @@ $app = Join-Path $root 'MedicalEquipmentManagement'
 $appConnection = $webConfig.configuration.connectionStrings.add | Where-Object name -eq 'MedicalEquipmentConnection'
 $appTarget = [Data.SqlClient.SqlConnectionStringBuilder]::new([string]$appConnection.connectionString)
 $allowedServers = @('localhost\SQLEXPRESS', '.\SQLEXPRESS', '(local)\SQLEXPRESS', ($env:COMPUTERNAME + '\SQLEXPRESS'))
-if ($appTarget.InitialCatalog -ne 'MedicalEquipmentDB_BetaTest' -or $appTarget.DataSource -notin $allowedServers) {
-    throw 'Cấu hình IIS phải trỏ đến SQLEXPRESS cục bộ và MedicalEquipmentDB_BetaTest.'
+if ($appTarget.InitialCatalog -ne 'MedicalEquipmentDB_StoreDev' -or $appTarget.DataSource -notin $allowedServers) {
+    throw 'Cấu hình IIS phải trỏ đến SQLEXPRESS cục bộ và MedicalEquipmentDB_StoreDev.'
 }
 Add-Type -Path (Join-Path $app 'bin/MedicalEquipmentManagement.dll')
-$connection = New-Object Data.SqlClient.SqlConnection 'Data Source=localhost\SQLEXPRESS;Initial Catalog=MedicalEquipmentDB_BetaTest;Integrated Security=True;Connect Timeout=5'
+$connection = New-Object Data.SqlClient.SqlConnection 'Data Source=localhost\SQLEXPRESS;Initial Catalog=MedicalEquipmentDB_StoreDev;Integrated Security=True;Connect Timeout=5'
 $connection.Open()
 $prefix = 'rcqa_' + [Guid]::NewGuid().ToString('N').Substring(0,12)
 $process = $null
@@ -98,29 +98,7 @@ function Read-DatabaseBaseline {
     }
 }
 
-function Test-StorePreview($guest, $otherGuest) {
-    $before = @(Read-DatabaseBaseline)
-    $filtered = Invoke-Request $guest GET '/Store/Products?category=SCAT-HOME&price=low&stock=yes&sort=price'
-    Assert-Equal 'Lọc nhóm gia đình và giá dưới hai triệu' ([regex]::Matches($filtered.Body, '<article class="med-store-card">').Count) 2
-    Assert-Equal 'Sắp xếp giá sản phẩm tăng dần' ($filtered.Body.IndexOf('PRD-06.svg') -ge 0 -and $filtered.Body.IndexOf('PRD-06.svg') -lt $filtered.Body.IndexOf('PRD-04.svg')) $true
-    Assert-Equal 'Trang hai có bốn sản phẩm mẫu' ([regex]::Matches((Invoke-Request $guest GET '/Store/Products?page=2').Body, '<article class="med-store-card">').Count) 4
-    Assert-Equal 'Từ khóa lạ hiển thị kết quả trống' (Invoke-Request $guest GET '/Store/Products?q=no_such_sku').Body.Contains('Không tìm thấy thiết bị phù hợp') $true
-    $product = Invoke-Request $guest GET '/Store/Product/PRD-01'
-    Assert-Equal 'Cửa hàng trả chi tiết sản phẩm mẫu' $product.Status 200
-    $add = Invoke-Request $guest POST '/Store/UpdateCart' @{id='PRD-01';quantity='2';command='add';__RequestVerificationToken=(Read-Token $product)}
-    Assert-Equal 'Thêm vào giỏ phiên khách' $add.Status 302
-    $cart = Invoke-Request $guest GET '/Store/Cart'
-    Assert-Equal 'Giỏ tính theo giá bán mẫu' $cart.Body.Contains('14.900.000') $true
-    Assert-Equal 'Phiên khác có giỏ độc lập' (Invoke-Request $otherGuest GET '/Store/Cart').Body.Contains('Giỏ hàng đang trống') $true
-    $order = Invoke-Request $guest POST '/Store/ConfirmPreview' @{__RequestVerificationToken=(Read-Token $cart)}
-    Assert-Equal 'Xác nhận đơn xem trước' $order.Status 302
-    $quote = Invoke-Request $guest GET '/Store/Quote?id=PRD-02'
-    Assert-Equal 'Xác nhận báo giá minh họa' (Invoke-Request $guest POST '/Store/PreviewQuote' @{id='PRD-02';quantity='3';__RequestVerificationToken=(Read-Token $quote)}).Status 302
-    Assert-Equal 'Khách không xem quản lý bán hàng' (Invoke-Request $guest GET '/Store/Sales').Status 302
-    Assert-Equal 'Mã sản phẩm lạ trả 404' (Invoke-Request $guest GET '/Store/Product/absent').Status 404
-    $after = @(Read-DatabaseBaseline)
-    Assert-Equal '16 bảng BetaTest nguyên vẹn sau thao tác cửa hàng' ($after -join '|') ($before -join '|')
-}
+. (Join-Path $PSScriptRoot 'Test-StoreSales.ps1')
 
 function Invoke-BrowserCheck {
     if ($env:MEDICAL_QA_WEBVIEW_EXECUTABLE) {
@@ -375,9 +353,9 @@ function Invoke-CatalogChecks($admin) {
 }
 
 try {
-    if ((Sql 'SELECT DB_NAME()') -ne 'MedicalEquipmentDB_BetaTest') { throw 'Sai database đích.' }
+    if ((Sql 'SELECT DB_NAME()') -ne 'MedicalEquipmentDB_StoreDev') { throw 'Sai database đích.' }
     $initialBaseline = @(Read-DatabaseBaseline)
-    if (!$BrowserOnly -and !$CatalogOnly) {
+    if (!$BrowserOnly -and !$CatalogOnly -and !$SalesOnly) {
         $salt = [byte[]](0..15)
         $phrase = 'Chuỗi kiểm thử cố định'
         $managed = New-Object Security.Cryptography.Rfc2898DeriveBytes $phrase, $salt, 600000, ([Security.Cryptography.HashAlgorithmName]::SHA256)
@@ -428,7 +406,15 @@ try {
         Start-Sleep -Milliseconds 400
     }
     if (!$up) { throw 'IIS Express không phục vụ trang đăng nhập.' }
-    Test-StorePreview $guest $clients['STAFF']
+    Assert-Equal 'Trang cửa hàng SQL' (Invoke-Request $guest GET '/Store/Products').Status 200
+    Assert-Equal 'Khách vãng lai cần đăng nhập khi đặt đơn' (Invoke-Request $guest GET '/Store/Checkout').Path '/Store/Login'
+    if ($SalesOnly) {
+        foreach ($role in @('ADMIN','MANAGER','STAFF','ENGINEER')) {
+            $null = Post-Form $clients[$role] '/Account/Login' @{username=$prefix+'_'+$role;password=$secret}
+        }
+        Test-StoreSales
+        return
+    }
     if ($BrowserOnly) {
         if (!$env:MEDICAL_QA_WEBVIEW_EXECUTABLE) { throw 'Thiếu trình duyệt QA.' }
         Invoke-BrowserCheck
@@ -455,6 +441,7 @@ try {
     }
 
     $admin = $clients['ADMIN']; $manager = $clients['MANAGER']; $engineer = $clients['ENGINEER']; $staff = $clients['STAFF']
+    Test-StoreSales
     $loopback = [Uri]"http://localhost:$Port"
     $sessionCookie = $cookieJars['ADMIN'].GetCookies($loopback)['ASP.NET_SessionId']
     $bindingCookie = $cookieJars['ADMIN'].GetCookies($loopback)['MedicalEquipmentLogin']
@@ -659,8 +646,10 @@ try {
         $client = $clients[$role]
         Assert-Equal "Đăng nhập lại trước đăng xuất $role" (Post-Form $client '/Account/Login' @{username=$prefix+'_'+$role;password=$secret}).Status 302
         $sales = Invoke-Request $client GET '/Store/Sales'
-        if ($role -eq 'ADMIN') {
-            Assert-Equal 'ADMIN xem trước bán hàng' $sales.Status 200
+        if ($role -in @('ADMIN','MANAGER')) {
+            Assert-Equal "$role xem quản trị bán hàng" $sales.Status 200
+        } elseif ($role -eq 'STAFF') {
+            Assert-Equal 'STAFF chưa cấp quyền bán' $sales.Status 403
         } else {
             Assert-Equal "Giới hạn trang bán hàng cho $role" ($sales.Status -eq 302 -and $sales.Path -like '*AccessDenied*') $true
         }
@@ -695,7 +684,7 @@ try {
         $null = Sql 'DELETE dbo.EquipmentCategories WHERE CategoryCode=@code' @{code=$prefix+'C'}
         $null = Sql 'DELETE dbo.Departments WHERE DepartmentCode=@code' @{code=$prefix+'D'}
         $finalBaseline = @(Read-DatabaseBaseline)
-        Assert-Equal 'Số dòng và checksum 16 bảng BetaTest khớp sau khi dọn fixture' (($finalBaseline -join '|') -eq ($initialBaseline -join '|')) $true
+        Assert-Equal 'Số dòng và checksum 16 bảng nghiệp vụ cũ khớp sau khi dọn fixture' (($finalBaseline -join '|') -eq ($initialBaseline -join '|')) $true
     }
     $connection.Dispose()
     Remove-Item Env:MEDICAL_QA_TIMINGS -ErrorAction SilentlyContinue

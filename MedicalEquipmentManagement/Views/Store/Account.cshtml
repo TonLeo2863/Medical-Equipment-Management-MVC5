@@ -1,39 +1,58 @@
+@using MedicalEquipmentManagement.Models.Sales
 @{
-    var action = (string)ViewContext.RouteData.Values["action"];
-    string title;
-    switch (action.ToLowerInvariant())
-    {
-        case "login": title = "Đăng nhập khách hàng"; break;
-        case "register": title = "Đăng ký khách hàng"; break;
-        case "orders": title = "Đơn hàng của tôi"; break;
-        default: title = "Hồ sơ cá nhân"; break;
-    }
-    ViewBag.Title = title;
+    var action = ((string)ViewContext.RouteData.Values["action"]).ToLowerInvariant();
+    ViewBag.Title = action == "register" ? "Đăng ký khách hàng" : action == "login" ? "Đăng nhập khách hàng" : "Hồ sơ cá nhân";
 }
-<section class="med-container store-page">
-    <h1>@title</h1>
-    <nav class="store-actions" aria-label="Tài khoản minh họa">
-        @Html.ActionLink("Hồ sơ","Profile") @Html.ActionLink("Đơn hàng của tôi","Orders")
-        @Html.ActionLink("Đăng nhập khách hàng","Login") @Html.ActionLink("Đăng ký khách hàng","Register")
-    </nav>
-    <div class="store-panel store-narrow">
-    @if (title == "Đơn hàng của tôi")
+<section class="med-container store-page"><h1>@ViewBag.Title</h1>
+@Html.ValidationSummary(false)
+@if (action == "login" || action == "register")
+{
+    using (Html.BeginForm(action,"Store",FormMethod.Post,new { @class="store-panel store-narrow" }))
     {
-        <h2>Đơn hàng minh họa</h2><div class="store-order">
-            <strong>DEMO-001</strong> <span class="med-badge med-badge-info">Đang chuẩn bị</span>
-            <p>1 giường bệnh nhân inox · 7.450.000 ₫</p>
-        </div>
-    }
-    else
-    {
-        <h2>Khách hàng minh họa</h2>
-        <dl class="store-specs"><dt>Tên hiển thị</dt><dd>Khách trải nghiệm</dd>
-            <dt>Email mẫu</dt><dd>khach@@example.invalid</dd><dt>Đơn vị</dt><dd>Phòng khám mẫu</dd></dl>
-        if (title != "Hồ sơ cá nhân")
+        @Html.AntiForgeryToken()
+        <label class="med-label">Email <input class="med-input" name="Email" type="email" autocomplete="email" maxlength="254" required /></label>
+        if (action == "register")
         {
-            <p>Màn hình xem trước dùng hồ sơ có sẵn. Bạn có thể trải nghiệm mà không nhập email hoặc mật khẩu.</p>
-            @Html.ActionLink("Xem hồ sơ mẫu","Profile",null,new { @class="med-btn med-btn-primary" })
+            <label class="med-label">Họ tên <input class="med-input" name="FullName" autocomplete="name" maxlength="120" required /></label>
+            <label class="med-label">Mật khẩu mới (12–256 ký tự) <input class="med-input" name="NewPassword" autocomplete="new-password" type="password" minlength="12" maxlength="256" required /></label>
+            <label class="med-label">Xác nhận mật khẩu <input class="med-input" name="Confirmation" autocomplete="new-password" type="password" required /></label>
+            <button class="med-btn med-btn-primary">Tạo tài khoản</button> @Html.ActionLink("Đã có tài khoản","Login")
+        }
+        else
+        {
+            <label class="med-label">Mật khẩu <input class="med-input" name="Password" autocomplete="current-password" type="password" maxlength="256" required /></label>
+            <button class="med-btn med-btn-primary">Đăng nhập</button> @Html.ActionLink("Đăng ký khách hàng","Register")
         }
     }
-    </div>
+}
+else
+{
+    <nav class="store-actions">@Html.ActionLink("Đơn hàng của tôi","Orders") @Html.ActionLink("Báo giá","Quote") @Html.ActionLink("Giỏ hàng","Cart")</nav>
+    using (Html.BeginForm("SaveProfile","Store",FormMethod.Post,new { @class="store-panel store-narrow" })) {
+        @Html.AntiForgeryToken()<label>Họ tên <input name="fullName" class="med-input" value="@ViewBag.CustomerName" maxlength="120" required /></label>
+        <button class="med-btn med-btn-primary">Lưu hồ sơ</button>
+    }
+    <h2>Địa chỉ giao hàng</h2>
+    foreach(var address in ((CustomerAddress[])ViewBag.Addresses).Concat(new [] { new CustomerAddress() })) {
+        using(Html.BeginForm("SaveAddress","Store",FormMethod.Post,new { @class="store-panel store-narrow" })) {
+            @Html.AntiForgeryToken()
+            if(address.AddressId > 0) { <input type="hidden" name="addressId" value="@address.AddressId" /> }
+            <label>Người nhận <input class="med-input" name="Recipient" value="@address.Recipient" maxlength="120" required /></label>
+            <label>Điện thoại <input class="med-input" name="Phone" type="tel" value="@address.Phone" maxlength="30" required /></label>
+            <label>Địa chỉ <input class="med-input" name="Street" value="@address.Street" maxlength="400" required /></label>
+            <button class="med-btn med-btn-outline">@(address.AddressId > 0 ? "Cập nhật địa chỉ" : "Thêm địa chỉ")</button>
+        }
+    }
+    <h2>Đổi mật khẩu</h2>
+    using(Html.BeginForm("ChangePassword","Store",FormMethod.Post,new { @class="store-panel store-narrow" })) {
+        @Html.AntiForgeryToken()
+        <label>Mật khẩu hiện tại <input class="med-input" name="CurrentPassword" type="password" autocomplete="current-password" required /></label>
+        <label>Mật khẩu mới <input class="med-input" name="NewPassword" type="password" autocomplete="new-password" minlength="12" maxlength="256" required /></label>
+        <label>Xác nhận <input class="med-input" name="Confirmation" type="password" autocomplete="new-password" required /></label>
+        <button class="med-btn med-btn-primary">Đổi mật khẩu</button>
+    }
+    using(Html.BeginForm("Logout","Store",FormMethod.Post)) {
+        @Html.AntiForgeryToken()<button class="med-btn med-btn-outline">Đăng xuất</button>
+    }
+}
 </section>

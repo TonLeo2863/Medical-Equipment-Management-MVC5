@@ -142,6 +142,20 @@
   <ItemGroup>
     <Compile Include="ViewModels\StoreCatalog.cs" />
     <Compile Include="Controllers\StoreController.cs" />
+    <Compile Include="Controllers\StoreController.Account.cs" />
+    <Compile Include="Controllers\StoreController.Orders.cs" />
+    <Compile Include="Controllers\StoreController.Management.cs" />
+    <Compile Include="Data\SalesContext.cs" />
+    <Compile Include="Models\SalesEntities.cs" />
+    <Compile Include="Helpers\SalesWorkflow.cs" />
+    <Compile Include="ViewModels\SalesInputs.cs" />
+    <Content Include="Views\Store\Order.cshtml" />
+    <Content Include="Views\Store\Orders.cshtml" />
+    <Content Include="Views\Store\Conflict.cshtml" />
+    <Content Include="Views\Store\EditProduct.cshtml" />
+    <Content Include="Database\04_CloneStoreDev.sql" />
+    <Content Include="Database\05_StoreSales.sql" />
+    <Content Include="Database\05_RollbackEmptyStore.sql" />
     <Compile Include="Api\EquipmentApiController.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -171,9 +185,7 @@
     <Compile Include="ViewModels\KeywordSearchViewModel.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="ViewModels\DashboardViewModel.cs" />
-    <EmbeddedResource Include="App_Data\StoreCatalog.json">
-      <LogicalName>MedicalEquipmentManagement.StoreCatalog.json</LogicalName>
-    </EmbeddedResource>
+
     <Content Include="Scripts\GeminiUI\store.js" />
     <Content Include="Content\GeminiUI\store.css" />
     <Content Include="Content\GeminiUI\products\SCAT-REHAB.svg" />

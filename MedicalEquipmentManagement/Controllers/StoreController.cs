@@ -1,23 +1,70 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using MedicalEquipmentManagement.Filters;
+using MedicalEquipmentManagement.Data;
+using MedicalEquipmentManagement.Helpers;
 using MedicalEquipmentManagement.ViewModels;
 
 namespace MedicalEquipmentManagement.Controllers
 {
-    /// <summary>Cổng trải nghiệm cửa hàng. Mọi giá và thông số đến từ danh mục mẫu, chỉ số lượng giỏ được giữ trong phiên.</summary>
-    public class StoreController : Controller
+    /// <summary>Cửa hàng dùng dữ liệu SQL, xác nhận khách và tải thông tin điều hướng trong phạm vi request.</summary>
+    public partial class StoreController : Controller
     {
-        private const string CartKey = "StorePreview.Cart";
-        private static readonly StoreCatalog Catalog = StoreCatalog.Load();
+        private readonly SalesContext db = new SalesContext();
+        private StoreCatalog catalog;
+        private StoreCatalog Catalog => catalog ?? (catalog = ReadCatalog(false));
+
+        private StoreCatalog ReadCatalog(bool includeInactive)
+        {
+            var rows = (from p in db.StoreProducts join s in db.SalesInventory on p.ProductId equals s.ProductId
+                        where includeInactive || p.IsActive orderby p.Name, p.ProductId
+                        select new { Product = p, Available = s.OnHand - s.Reserved }).ToList();
+            var products = rows.Select(row => new StoreProduct { Id = row.Product.ProductId.ToString(),
+                Sku = row.Product.Sku, Name = row.Product.Name, Brand = row.Product.Brand, CategoryId = row.Product.Category,
+                ShortDesc = row.Product.Description, ImageKey = row.Product.ImageKey, Price = row.Product.Price,
+                IsQuoteOnly = row.Product.IsQuoteOnly, InStock = row.Product.IsActive && row.Available > 0 }).ToArray();
+            return new StoreCatalog { Products = products, Categories = products.Select(p => p.CategoryId).Distinct()
+                .OrderBy(c => c).Select(c => new StoreCategory { Id = c, Name = c, ShortName = c }).ToArray() };
+        }
 
         protected override void OnActionExecuting(ActionExecutingContext context)
         {
             base.OnActionExecuting(context);
-            ViewBag.StoreCategories = Catalog.Categories;
-            ViewBag.CartCount = ReadCart().Values.Sum();
+            customer = ReadCustomer();
+            ViewBag.CustomerName = customer?.FullName;
+            Response.Cache.SetNoStore();
+        }
+
+        protected override void OnResultExecuting(ResultExecutingContext context)
+        {
+            if (context.Result is ViewResult)
+            {
+                ViewBag.StoreCategories = catalog?.Categories ?? db.StoreProducts.Where(p => p.IsActive)
+                    .Select(p => p.Category).Distinct().OrderBy(c => c)
+                    .Select(c => new StoreCategory { Id = c, Name = c, ShortName = c }).ToArray();
+                ViewBag.CartCount = customer == null ? 0 : db.CartItems.Where(i => i.CustomerId == customer.CustomerId).Sum(i => (int?)i.Quantity) ?? 0;
+            }
+            base.OnResultExecuting(context);
+        }
+
+        protected override void OnException(ExceptionContext context)
+        {
+            if (context.Exception is HttpAntiForgeryException)
+            {
+                context.ExceptionHandled = true;
+                Response.TrySkipIisCustomErrors = true;
+                context.Result = new HttpStatusCodeResult(400);
+                return;
+            }
+            string message = (context.Exception as SaleConflict)?.Message;
+            if (DbErrorHelper.IsUniqueViolation(context.Exception)) message = "Mã đã tồn tại. Vui lòng kiểm tra lại.";
+            if (DbErrorHelper.FindSqlException(context.Exception)?.Number == 1205) message = "Dữ liệu vừa thay đổi. Vui lòng thử lại.";
+            if (message == null) { base.OnException(context); return; }
+            context.ExceptionHandled = true;
+            Response.StatusCode = 409;
+            Response.TrySkipIisCustomErrors = true;
+            ViewBag.StoreCategories = catalog?.Categories ?? new StoreCategory[0];
+            context.Result = View("Conflict", (object)message);
         }
 
         public ActionResult Index() => View(Catalog);
@@ -43,7 +90,7 @@ namespace MedicalEquipmentManagement.Controllers
                 case "price-desc": items = items.OrderBy(p => p.IsQuoteOnly).ThenByDescending(p => p.Price); break;
                 case "name": items = items.OrderBy(p => p.Name); break;
                 case "name-desc": items = items.OrderByDescending(p => p.Name); break;
-                default: items = items.OrderByDescending(p => p.Featured); break;
+                default: items = items.OrderBy(p => p.Name); break;
             }
             var result = items.ToList();
             int pages = Math.Max(1, (result.Count + 5) / 6);
@@ -60,76 +107,15 @@ namespace MedicalEquipmentManagement.Controllers
             return View(product);
         }
 
-        private Dictionary<string, int> ReadCart() =>
-            Session[CartKey] as Dictionary<string, int> ?? new Dictionary<string, int>();
 
-        private List<StoreCartLine> CartLines()
-        {
-            var cart = ReadCart();
-            return Catalog.Products.Where(p => cart.ContainsKey(p.Id))
-                .Select(p => new StoreCartLine { Product = p, Quantity = cart[p.Id] }).ToList();
-        }
-
-        public ActionResult Cart() => View(CartLines());
-
-        /// <summary>Thay đổi số lượng trong giỏ của phiên hiện tại. Chỉ nhận mã thuộc danh mục mẫu và số lượng hợp lệ.</summary>
-        [HttpPost, ValidateAntiForgeryToken]
-        public ActionResult UpdateCart(string id, int quantity, string command)
-        {
-            var product = Catalog.Products.FirstOrDefault(p => p.Id == id && p.InStock && !p.IsQuoteOnly);
-            if (product == null || !ModelState.IsValid || quantity < 0 || quantity > 99)
-                return new HttpStatusCodeResult(400);
-            var cart = ReadCart();
-            if (command == "add" && quantity > 0)
-            {
-                int previous;
-                cart.TryGetValue(id, out previous);
-                cart[id] = Math.Min(99, previous + quantity);
-            }
-            else if (command == "set" && quantity > 0) cart[id] = quantity;
-            else if (command == "remove") cart.Remove(id);
-            else return new HttpStatusCodeResult(400);
-            Session[CartKey] = cart;
-            return RedirectToAction("Cart");
-        }
-
-        public ActionResult Checkout() => View(CartLines());
-
-        [HttpPost, ValidateAntiForgeryToken]
-        public ActionResult ConfirmPreview()
-        {
-            if (!ReadCart().Any()) return RedirectToAction("Cart");
-            Session.Remove(CartKey);
-            TempData["StoreNotice"] = "Đã hoàn tất đặt hàng thử. Không phát sinh thanh toán hoặc giao hàng.";
-            return RedirectToAction("Orders");
-        }
-
-        public ActionResult Quote(string id)
-        {
-            ViewBag.SelectedProduct = id;
-            return View(Catalog.Products);
-        }
-
-        [HttpPost, ValidateAntiForgeryToken]
-        public ActionResult PreviewQuote(string id, int quantity)
-        {
-            if (!ModelState.IsValid || quantity < 1 || quantity > 99 || !Catalog.Products.Any(p => p.Id == id))
-                return new HttpStatusCodeResult(400);
-            TempData["StoreNotice"] = "Đã xem thử yêu cầu báo giá cho " + quantity + " thiết bị. Yêu cầu chỉ hiển thị trong bản demo.";
-            return RedirectToAction("Quote", new { id });
-        }
-
-        // Trang tài khoản khách là mẫu chỉ đọc, không nhận thông tin cá nhân hay thông tin xác thực.
-        public ActionResult Login() => View("Account");
-        public ActionResult Register() => View("Account");
-        [ActionName("Profile")]
-        public ActionResult CustomerProfile() => View("Account");
-        public ActionResult Orders() => View("Account");
         public ActionResult About() => View("Info");
         public ActionResult Contact() => View("Info");
         public ActionResult Service() => View("Info");
 
-        [CustomAuthorize(Roles = "ADMIN")]
-        public ActionResult Sales() => View(Catalog.Products);
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) db.Dispose();
+            base.Dispose(disposing);
+        }
     }
 }

@@ -1,5 +1,11 @@
 # Tiến độ phát hành
 
+## Module 5 · checkpoint nghiệp vụ · 04/12/2026
+
+- Đã triển khai tài khoản khách, hồ sơ/địa chỉ, mật khẩu và cookie riêng, danh mục SQL, ảnh từ thư viện, giỏ theo khách, tạo đơn có khóa idempotency và snapshot, giao dịch giữ/xuất/hoàn hàng, phân quyền và phân công STAFF, báo giá, lịch sử trạng thái và doanh thu.
+- Restore, Debug, Release và Razor PASS. Bộ hồi quy tích hợp StoreDev trên IIS/SQL/Edge kết thúc với mã 0, **374 PASS**, 0 FAIL, 0 BLOCKED, 0 NOT RUN trong log. Kiểm tra độc lập sau cleanup: 16 bảng cũ khớp BetaTest theo số dòng và checksum, 0 FK bị tắt/chưa tin cậy. [Log](QA/Module5-integration.txt) · [Báo cáo](QA/MODULE5_ACCEPTANCE.md) · [Hướng dẫn](STORE_OPERATIONS.md)
+- Tại mốc này, ảnh tự tải, luồng mua bằng biểu mẫu Edge từ đầu đến cuối và cấp bộ tài khoản bàn giao là NOT RUN. Bản ghi nghiệp vụ và các phép chuyển trạng thái bằng HTTP thật đã được kiểm tra.
+
 ## Module 5 · checkpoint A · 04/12/2026
 
 - Nền develop `16114c4`, main `1ab8f05`, bản sửa chọn lọc `3ac62f4`. Restore, Debug, Release, Razor PASS. Hồi quy nền 317 dòng PASS, lượt danh mục bổ sung 80 dòng PASS, gồm đúng mẫu chưa bao giờ có tài sản. M2-SD-01 đến 08 PASS. Hai lượt có đối chiếu 16 bảng BetaTest khớp sau thu hồi fixture. [Log](QA/Module5-baseline.txt)

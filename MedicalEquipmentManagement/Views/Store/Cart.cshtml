@@ -13,7 +13,7 @@
         @foreach (var line in Model)
         {
             <article class="store-cart-row">
-                <img src="@Url.Content("~/Content/GeminiUI/products/" + line.Product.Id + ".svg")" alt="" width="100" />
+                <img src="@Url.Content("~/Content/GeminiUI/products/" + line.Product.ImageKey + ".svg")" alt="" width="100" />
                 <div><h2>@Html.ActionLink(line.Product.Name, "Product", new { id=line.Product.Id })</h2><p>@line.Product.PriceLabel</p></div>
                 @using (Html.BeginForm("UpdateCart","Store",FormMethod.Post,new { @class="store-actions" }))
                 {
@@ -27,6 +27,6 @@
         }
         </div>
         <h2>Tạm tính · @StoreProduct.Money(Model.Sum(x => x.Total))</h2>
-        <div class="store-actions">@Html.ActionLink("Tiếp tục mua sắm","Products") @Html.ActionLink("Đặt hàng thử", "Checkout", null, new { @class="med-btn med-btn-primary" })</div>
+        <div class="store-actions">@Html.ActionLink("Tiếp tục mua sắm","Products") @Html.ActionLink("Đặt hàng", "Checkout", null, new { @class="med-btn med-btn-primary" })</div>
     }
 </section>

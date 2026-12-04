@@ -1,0 +1,25 @@
+@using MedicalEquipmentManagement.Models.Sales
+@model SaleProduct
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.Title = "Sản phẩm bán"; }
+<h1>@ViewBag.Title</h1>
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken() @Html.ValidationSummary()
+    <div class="form-card">
+    <label>SKU @Html.TextBoxFor(p=>p.Sku,new { required="required",maxlength=50 })</label>
+    <label>Tên sản phẩm @Html.TextBoxFor(p=>p.Name,new { required="required",maxlength=180 })</label>
+    <label>Danh mục @Html.TextBoxFor(p=>p.Category,new { required="required",maxlength=80 })</label>
+    <label>Thương hiệu @Html.TextBoxFor(p=>p.Brand,new { required="required",maxlength=80 })</label>
+    <label>Mô tả @Html.TextAreaFor(p=>p.Description,new { maxlength=1200 })</label>
+    <label>Hình sản phẩm @Html.DropDownListFor(p=>p.ImageKey,new SelectList(Enumerable.Range(1,10).Select(i=>"PRD-"+i.ToString("00")),Model.ImageKey))</label>
+    <label>Giá bán (VND) @Html.TextBoxFor(p=>p.Price,new {type="number",step="0.01",min="0",required="required"})</label>
+    <label>Điều chỉnh tồn (+ nhập, − giảm) <input type="number" name="adjustment" value="0" required /></label>
+    <label>@Html.CheckBoxFor(p=>p.IsQuoteOnly) Chỉ bán qua báo giá</label>
+    <label>@Html.CheckBoxFor(p=>p.IsActive) Đang kinh doanh</label>
+    <button class="btn btn-primary">Lưu sản phẩm</button> @Html.ActionLink("Danh sách","Sales")
+    </div>
+}
+@if (Model.ProductId > 0) {
+    using (Html.BeginForm("DeleteProduct","Store",new {id=Model.ProductId},FormMethod.Post)) {
+        @Html.AntiForgeryToken()<button class="btn btn-ghost">Xóa SKU chưa sử dụng</button>
+    }
+}

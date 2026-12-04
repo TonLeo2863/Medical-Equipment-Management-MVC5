@@ -1,21 +1,29 @@
 using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
-using Newtonsoft.Json;
 
 namespace MedicalEquipmentManagement.ViewModels
 {
-    /// <summary>Danh mục thương mại minh họa đóng gói trong ứng dụng, độc lập với DbContext quản lý tài sản.</summary>
+    /// <summary>Dữ liệu trình bày danh mục bán, giá và số lượng khả dụng.</summary>
     public sealed class StoreCatalog
     {
         public StoreCategory[] Categories { get; set; }
         public StoreProduct[] Products { get; set; }
 
-        internal static StoreCatalog Load()
+        public static string StatusLabel(string status)
         {
-            using (var stream = typeof(StoreCatalog).Assembly.GetManifestResourceStream("MedicalEquipmentManagement.StoreCatalog.json"))
-            using (var reader = new StreamReader(stream))
-                return JsonConvert.DeserializeObject<StoreCatalog>(reader.ReadToEnd());
+            switch (status)
+            {
+                case "Pending": return "Chờ xác nhận";
+                case "Confirmed": return "Đã xác nhận";
+                case "Preparing": return "Đang chuẩn bị";
+                case "Shipping": return "Đang giao";
+                case "Completed": return "Hoàn tất";
+                case "Cancelled": return "Đã hủy";
+                case "Requested": return "Chờ báo giá";
+                case "Approved": return "Đã duyệt báo giá";
+                case "Converted": return "Đã chuyển thành đơn";
+                default: return status;
+            }
         }
     }
 
@@ -24,7 +32,6 @@ namespace MedicalEquipmentManagement.ViewModels
         public string Id { get; set; }
         public string Name { get; set; }
         public string ShortName { get; set; }
-        public string Desc { get; set; }
     }
 
     public sealed class StoreProduct
@@ -34,17 +41,14 @@ namespace MedicalEquipmentManagement.ViewModels
         public string Name { get; set; }
         public string Brand { get; set; }
         public string CategoryId { get; set; }
-        public string Origin { get; set; }
+        public string ImageKey { get; set; }
         public string ShortDesc { get; set; }
         public decimal? Price { get; set; }
         public bool IsQuoteOnly { get; set; }
-        public bool Featured { get; set; }
         public bool InStock { get; set; }
-        public int WarrantyMonths { get; set; }
-        public string[][] Specs { get; set; }
         public string PriceLabel => IsQuoteOnly ? "Liên hệ báo giá" : Money(Price.GetValueOrDefault());
 
-        public static string Money(decimal amount) => amount.ToString("N0", CultureInfo.GetCultureInfo("vi-VN")) + " ₫";
+        public static string Money(decimal amount) => amount.ToString("#,0.##", CultureInfo.GetCultureInfo("vi-VN")) + " ₫";
     }
 
     public sealed class StoreListing

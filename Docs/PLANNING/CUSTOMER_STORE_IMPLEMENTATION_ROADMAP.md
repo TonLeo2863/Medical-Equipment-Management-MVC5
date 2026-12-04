@@ -1,6 +1,6 @@
 # Lộ trình triển khai backend bán hàng trên develop
 
-Phạm vi đã được chủ dự án đồng ý phát triển; tài liệu này không xác nhận code bán hàng đã chạy. Bản main 1ab8f05 giữ nguyên. Cửa hàng hiện tại vẫn dùng StoreCatalog và Session, ConfirmPreview không tạo đơn thật.
+Lộ trình được lập tại checkpoint 16114c4, khi cửa hàng còn dùng danh mục JSON và giỏ Session. Tiến độ triển khai trên develop và bằng chứng nghiệm thu được cập nhật tại [tiến độ](../FINAL_PROGRESS.md) và [báo cáo Module 5](../QA/MODULE5_ACCEPTANCE.md).
 
 ## Mốc A – chuẩn bị và bảo toàn hệ thống
 - Kiểm thử lại M2-SD và 308 ca lịch sử, bật CI cho develop nếu có quyền sửa workflow.

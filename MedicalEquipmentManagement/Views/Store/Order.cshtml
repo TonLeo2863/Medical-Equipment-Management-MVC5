@@ -1,0 +1,44 @@
+@using MedicalEquipmentManagement.Models.Sales
+@using MedicalEquipmentManagement.ViewModels
+@model SalesOrder
+@{
+    bool staff = ViewBag.InternalOrder == true;
+    if (staff) { Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+    ViewBag.Title = "Đơn DH" + Model.OrderId;
+}
+<section class="med-container store-page">
+    <h1>@ViewBag.Title</h1>
+    @Html.ActionLink(staff ? "Danh sách đơn" : "Đơn của tôi", staff ? "Sales" : "Orders")
+    <div class="store-panel">
+        <h2>@StoreCatalog.StatusLabel(Model.Status)</h2>
+        <p>@Model.Recipient · @Model.Phone</p><p>@Model.Street</p>
+        @foreach (var item in (IEnumerable<SalesOrderItem>)ViewBag.Lines)
+        { <p><strong>@item.Name</strong> · @item.Sku · @item.Quantity × @StoreProduct.Money(item.UnitPrice)</p> }
+        <strong>Tổng cộng @StoreProduct.Money(Model.Total)</strong>
+    </div>
+    <h2>Thông báo tiến độ</h2>
+    @foreach (var entry in (IEnumerable<OrderEvent>)ViewBag.History)
+    { <p>@entry.CreatedUtc.ToString("dd/MM/yyyy HH:mm") UTC · @StoreCatalog.StatusLabel(entry.Status)</p> }
+    @if (!staff && Model.Status == "Pending")
+    {
+        using (Html.BeginForm("Cancel","Store",new {id=Model.OrderId}, FormMethod.Post))
+        { @Html.AntiForgeryToken()<button class="med-btn med-btn-outline">Hủy đơn hàng</button> }
+    }
+    @if (staff && Model.Status != "Completed" && Model.Status != "Cancelled")
+    {
+        using (Html.BeginForm("ProcessOrder","Store",new {id=Model.OrderId},FormMethod.Post,new { @class="store-actions" }))
+        {
+            @Html.AntiForgeryToken()
+            if (ViewBag.ManageSales == true)
+            {
+                @Html.DropDownList("assignTo",new SelectList(ViewBag.Assignees,"UserId","Username",Model.AssignedTo),"Chọn nhân viên")
+                <button name="next" value="Assign">Phân công</button>
+                if (Model.Status == "Pending") { <button name="next" value="Confirmed">Duyệt đơn</button> }
+                if (Model.Status != "Shipping") { <button name="next" value="Cancelled">Hủy đơn</button> }
+            }
+            if (Model.Status == "Confirmed") { <button name="next" value="Preparing">Bắt đầu chuẩn bị</button> }
+            if (Model.Status == "Preparing") { <button name="next" value="Shipping">Xuất kho giao hàng</button> }
+            if (Model.Status == "Shipping") { <button name="next" value="Completed">Hoàn tất</button> }
+        }
+    }
+</section>
