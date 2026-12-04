@@ -97,16 +97,20 @@ namespace MedicalEquipmentManagement.Controllers
 
         /// <summary>Lưu thông tin SKU và điều chỉnh tồn vật lý theo chênh lệch, giữ đủ số đã đặt.</summary>
         [HttpPost, ValidateAntiForgeryToken, CustomAuthorize(Roles = Managers)]
-        public ActionResult EditProduct(int? id, [Bind(Include = "Sku,Name,Category,Brand,Description,ImageKey,Price,IsQuoteOnly,IsActive")] SaleProduct input, int adjustment = 0)
+        public ActionResult EditProduct(int? id, [Bind(Include = "Sku,Name,Category,Brand,Description,ImageKey,Price,IsQuoteOnly,IsActive")] SaleProduct input, System.Web.HttpPostedFileBase photo, int adjustment = 0)
         {
-            if (input.ImageKey == null || !System.Text.RegularExpressions.Regex.IsMatch(input.ImageKey, @"\APRD-(0[1-9]|10)\z"))
+            var picture = Helpers.ProductPhoto.Read(photo);
+            bool keepPhoto = input.ImageKey == "PHOTO" && id.HasValue;
+            if (picture == null && !keepPhoto && (input.ImageKey == null || !System.Text.RegularExpressions.Regex.IsMatch(input.ImageKey, @"\APRD-(0[1-9]|10)\z")))
                 ModelState.AddModelError("ImageKey", "Chọn hình sản phẩm trong thư viện.");
             if (input.Price < 0 || input.Price > 999999999999m || decimal.Round(input.Price,2) != input.Price || (!input.IsQuoteOnly && input.Price == 0))
                 ModelState.AddModelError("Price", "Giá bán không hợp lệ.");
             if (!ModelState.IsValid) return View(input);
             using (var tx = db.Database.BeginTransaction())
             {
-                var product = id.HasValue ? db.StoreProducts.Find(id.Value) : db.StoreProducts.Add(new SaleProduct());
+                var product = id.HasValue ? db.StoreProducts.SqlQuery(
+                    "SELECT * FROM dbo.StoreProducts WITH (UPDLOCK,HOLDLOCK) WHERE ProductId=@p0", id.Value).SingleOrDefault()
+                    : db.StoreProducts.Add(new SaleProduct());
                 if (product == null) return HttpNotFound();
                 product.Sku = input.Sku.Trim().ToUpperInvariant();
                 product.Name = input.Name.Trim();
@@ -114,10 +118,21 @@ namespace MedicalEquipmentManagement.Controllers
                 product.Brand = input.Brand.Trim();
                 product.Description = input.Description;
                 product.Price = input.Price;
-                product.ImageKey = input.ImageKey;
+                if (picture == null && keepPhoto && product.ImageKey != "PHOTO")
+                    throw new Helpers.SaleConflict("Ảnh đã thay đổi. Vui lòng tải lại trang sửa.");
+                product.ImageKey = picture == null ? input.ImageKey : "PHOTO";
                 product.IsActive = input.IsActive;
                 product.IsQuoteOnly = input.IsQuoteOnly;
                 db.SaveChanges();
+                if (picture != null)
+                {
+                    var saved = db.StoreProductPhotos.Find(product.ProductId)
+                        ?? db.StoreProductPhotos.Add(new StoreProductPhoto { ProductId = product.ProductId });
+                    saved.Photo = picture;
+                    db.SaveChanges();
+                }
+                else if (product.ImageKey != "PHOTO" && id.HasValue)
+                    db.Database.ExecuteSqlCommand("DELETE dbo.StoreProductPhotos WHERE ProductId=@p0", product.ProductId);
                 if (!id.HasValue)
                 {
                     db.SalesInventory.Add(new SaleStock { ProductId = product.ProductId });
@@ -143,6 +158,7 @@ namespace MedicalEquipmentManagement.Controllers
                     throw new Helpers.SaleConflict("Sản phẩm còn trong giỏ hoặc có lịch sử. Có thể ngừng kinh doanh trong trang sửa.");
                 var stock = db.SalesInventory.Find(id);
                 if (stock == null || stock.OnHand != 0) throw new Helpers.SaleConflict("Chỉ xóa SKU khi tồn thực bằng 0.");
+                db.Database.ExecuteSqlCommand("DELETE dbo.StoreProductPhotos WHERE ProductId=@p0", id);
                 db.SalesInventory.Remove(stock);
                 db.SaveChanges();
                 db.StoreProducts.Remove(product);

@@ -1,8 +1,12 @@
 @using MedicalEquipmentManagement.Models.Sales
 @model SaleProduct
-@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.Title = "Sản phẩm bán"; }
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.Title = "Sản phẩm bán";
+    var images = Enumerable.Range(1,10).Select(i=>new SelectListItem { Value="PRD-"+i.ToString("00"), Text="Hình "+i }).ToList();
+    if (Model.ImageKey == "PHOTO") { images.Insert(0,new SelectListItem { Value="PHOTO", Text="Ảnh đã tải lên" }); }
+}
 <h1>@ViewBag.Title</h1>
-@using (Html.BeginForm()) {
+@using (Html.BeginForm("EditProduct", "Store", new { id = ViewContext.RouteData.Values["id"] }, FormMethod.Post, new { enctype="multipart/form-data" })) {
     @Html.AntiForgeryToken() @Html.ValidationSummary()
     <div class="form-card">
     <label>SKU @Html.TextBoxFor(p=>p.Sku,new { required="required",maxlength=50 })</label>
@@ -10,7 +14,8 @@
     <label>Danh mục @Html.TextBoxFor(p=>p.Category,new { required="required",maxlength=80 })</label>
     <label>Thương hiệu @Html.TextBoxFor(p=>p.Brand,new { required="required",maxlength=80 })</label>
     <label>Mô tả @Html.TextAreaFor(p=>p.Description,new { maxlength=1200 })</label>
-    <label>Hình sản phẩm @Html.DropDownListFor(p=>p.ImageKey,new SelectList(Enumerable.Range(1,10).Select(i=>"PRD-"+i.ToString("00")),Model.ImageKey))</label>
+    <label>Hình sản phẩm @Html.DropDownListFor(p=>p.ImageKey,images)</label>
+    <label>Thay bằng ảnh riêng (JPEG hoặc PNG, tối đa 2 MB) <input type="file" name="photo" accept="image/jpeg,image/png" /></label>
     <label>Giá bán (VND) @Html.TextBoxFor(p=>p.Price,new {type="number",step="0.01",min="0",required="required"})</label>
     <label>Điều chỉnh tồn (+ nhập, − giảm) <input type="number" name="adjustment" value="0" required /></label>
     <label>@Html.CheckBoxFor(p=>p.IsQuoteOnly) Chỉ bán qua báo giá</label>

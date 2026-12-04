@@ -64,6 +64,15 @@ namespace MedicalEquipmentManagement.Models.Sales
         public int Reserved { get; set; }
     }
 
+    [Table("StoreProductPhotos")]
+    public sealed class StoreProductPhoto
+    {
+        [Key, DatabaseGenerated(DatabaseGeneratedOption.None)]
+        public int ProductId { get; set; }
+        [Required]
+        public byte[] Photo { get; set; }
+    }
+
     [Table("CartItems")]
     public sealed class CartEntry
     {

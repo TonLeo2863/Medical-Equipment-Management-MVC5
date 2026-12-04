@@ -7,7 +7,7 @@
 1. Dùng Visual Studio với gói phát triển ASP.NET và .NET Framework 4.8 Developer Pack. Cài IIS Express và SQL Server Express.
 2. Mở `MedicalEquipmentManagement.sln` và Restore NuGet theo `packages.config`. Có thể chạy `MSBuild MedicalEquipmentManagement.sln /t:Restore /p:RestorePackagesConfig=true`.
 3. Nhánh `develop` dùng `MedicalEquipmentDB_StoreDev` trên SQL Express cục bộ với Windows Authentication. Tạo bản sao từ BetaTest bằng script 04 nếu StoreDev chưa tồn tại.
-4. Áp dụng script 05 trên bản sao trước lần chạy đầu. Ứng dụng dùng schema có sẵn. [Script và ERD](Docs/DATABASE/STORE_SCHEMA.md)
+4. Áp dụng script 05 và 06 theo thứ tự trên bản sao trước lần chạy đầu. Ứng dụng dùng schema có sẵn. [Script và ERD](Docs/DATABASE/STORE_SCHEMA.md)
 5. Chọn MedicalEquipmentManagement làm Startup Project, build rồi chạy IIS Express bằng Ctrl+F5. Mở URL do Visual Studio hiển thị. Khách vào cửa hàng ở `/` hoặc `/Store`. Từ liên kết **Đăng nhập quản trị**, dùng tài khoản nội bộ được cấp để mở Dashboard. Mật khẩu do quản trị viên cung cấp riêng.
 
 ## Khách hàng và bán hàng trên develop

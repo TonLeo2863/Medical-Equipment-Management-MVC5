@@ -1,6 +1,8 @@
 """Kiểm tra và chụp giao diện với đơn hàng, địa chỉ và sản phẩm fixture."""
 import os
+import struct
 import sys
+import zlib
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -8,10 +10,22 @@ port, order_id, product_id, checkout_product = map(int, sys.argv[1:])
 base = f"http://localhost:{port}/Store"
 directory = Path(os.environ["MEDICAL_QA_STORE_SCREENSHOTS"])
 directory.mkdir(parents=True, exist_ok=True)
+
+
+def fixture_png(width=16, height=20):
+    """Tạo ảnh RGB tổng hợp để đối chiếu kích thước và dữ liệu lưu từ biểu mẫu."""
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    pixels = (b"\x00" + b"\x19\x85\x96" * width) * height
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b"")
+
+
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(channel="msedge")
     page = browser.new_page()
-    page.goto(base + "/Login")
+    page.set_default_navigation_timeout(90000)
+    page.goto(base + "/Login", wait_until="domcontentloaded")
     page.locator("[name=Email]").fill(os.environ["MEDICAL_QA_BROWSER_USER"])
     page.locator("[name=Password]").fill(os.environ["MEDICAL_QA_BROWSER_PASSWORD"])
     page.locator("main form button").click()
@@ -41,10 +55,29 @@ with sync_playwright() as playwright:
     placed = int(page.url.rsplit("/", 1)[-1])
     assert "Chờ xác nhận" in page.locator("main h2").first.inner_text()
     manager = browser.new_page()
+    manager.set_default_navigation_timeout(90000)
     manager.goto(f"http://localhost:{port}/Account/Login")
     manager.locator("input[name=username i]").fill(os.environ["MEDICAL_QA_SALES_MANAGER"])
     manager.locator("input[name=password i]").fill(os.environ["MEDICAL_QA_BROWSER_PASSWORD"])
     manager.locator("button[type=submit]").click()
+    editor = base + f"/EditProduct/{product_id}"
+    manager.goto(editor)
+    manager.locator("input[type=file]").set_input_files({"name": "QA.png", "mimeType": "image/png", "buffer": fixture_png()})
+    manager.get_by_role("button", name="Lưu sản phẩm").click()
+    photo = page.request.get(base + f"/Photo/{product_id}")
+    assert photo.ok and photo.headers["content-type"].startswith("image/jpeg") and photo.body().startswith(b"\xff\xd8")
+    page.goto(base + f"/Product/{product_id}")
+    assert page.locator(".med-store-gallery-main img").evaluate("img => img.complete && img.naturalWidth === 16")
+    for invalid, reason in [(b"QA", "Không đọc được ảnh"),
+                            (bytes(2097153), "2 MB"),
+                            (fixture_png(4000, 2001), "8 triệu điểm ảnh")]:
+        manager.goto(editor)
+        manager.locator("input[type=file]").set_input_files({"name": "QA.png", "mimeType": "image/png", "buffer": invalid})
+        manager.get_by_role("button", name="Lưu sản phẩm").click()
+        assert reason in manager.locator("main").inner_text()
+        assert page.request.get(base + f"/Photo/{product_id}").body() == photo.body()
+    print("PASS M5 Edge từ chối ảnh quá 2 MB hoặc quá 8 triệu điểm ảnh")
+    print("PASS M5 Edge lưu ảnh PNG thành JPEG, hiển thị từ SQL và giữ ảnh cũ khi tệp lỗi")
     for width in (360, 1366):
         manager.set_viewport_size({"width": width, "height": 850})
         manager.goto(base + f"/ManageOrder/{order_id}")
@@ -58,6 +91,7 @@ with sync_playwright() as playwright:
     manager.locator("select[name=assignTo]").select_option(label=os.environ["MEDICAL_QA_SALES_STAFF"])
     manager.get_by_role("button", name="Phân công").click()
     staff = browser.new_page()
+    staff.set_default_navigation_timeout(90000)
     staff.goto(f"http://localhost:{port}/Account/Login")
     staff.locator("input[name=username i]").fill(os.environ["MEDICAL_QA_SALES_STAFF"])
     staff.locator("input[name=password i]").fill(os.environ["MEDICAL_QA_BROWSER_PASSWORD"])

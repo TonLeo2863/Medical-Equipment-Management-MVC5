@@ -31,6 +31,8 @@ function Test-StoreSales {
             $addresses+=Sql 'SELECT a.AddressId FROM dbo.CustomerAddresses a JOIN dbo.Customers c ON c.CustomerId=a.CustomerId WHERE c.Email=@e' @{e=$email}
         }
         $a=$buyers[0];$b=$buyers[1]
+        Assert-Equal 'M5 sửa họ tên của khách' (Send-StoreForm $a '/Store/SaveProfile' '/Store/Profile' @{fullName='Hồ sơ thử nghiệm'}).Status 302
+        Assert-Equal 'M5 họ tên mới lưu trong SQL' (Sql 'SELECT FullName FROM dbo.Customers WHERE Email=@e' @{e=$emailA}) 'Hồ sơ thử nghiệm'
         Assert-Equal 'M5 khách không vào quản trị bán hàng' (Invoke-Request $a GET '/Store/Sales').Path '/Account/Login'
         Assert-Equal 'M5 STAFF thiếu quyền' (Invoke-Request $staff GET '/Store/Sales').Status 403
         Assert-Equal 'M5 ENGINEER bị từ chối' ((Invoke-Request $clients['ENGINEER'] GET '/Store/Sales').Path -like '*AccessDenied*') $true
@@ -146,6 +148,11 @@ function Test-StoreSales {
         Assert-Equal 'M5 phiên cũ hết hiệu lực' (Invoke-Request $a GET '/Store/Profile').Path '/Store/Login'
         Assert-Equal 'M5 thu hồi cả phiên khác sau đổi mật khẩu' (Invoke-Request $secondSession GET '/Store/Orders').Path '/Store/Login'
         Assert-Equal 'M5 đăng nhập lại bằng mật khẩu mới' (Post-Form $a '/Store/Login' @{Email=$emailA;Password=$newSecret}).Path '/Store/Profile'
+        # Dùng duy nhất một định danh fixture không tồn tại để đo ngưỡng bảo vệ của tiến trình IIS QA.
+        $loginFields=@{Email=$prefix+'-absent@example.invalid';Password=$secret;__RequestVerificationToken=(Read-Token (Invoke-Request $secondSession GET '/Store/Login'))}
+        $beforeLimit=@(1..30 | ForEach-Object { (Invoke-Request $secondSession POST '/Store/Login' $loginFields).Status })
+        Assert-Equal 'M5 ba mươi lần sai trả lại biểu mẫu' (@($beforeLimit | Where-Object {$_ -eq 200}).Count) 30
+        Assert-Equal 'M5 chặn lượt đăng nhập lỗi thứ 31' (Invoke-Request $secondSession POST '/Store/Login' $loginFields).Status 429
     } finally {
         foreach($buyer in $buyers){$buyer.Dispose()}
         Remove-Item Env:MEDICAL_QA_BROWSER_USER,Env:MEDICAL_QA_BROWSER_PASSWORD,Env:MEDICAL_QA_SALES_MANAGER,Env:MEDICAL_QA_SALES_STAFF -ErrorAction SilentlyContinue
@@ -163,6 +170,7 @@ DELETE dbo.CartItems WHERE CustomerId IN (SELECT id FROM @c);
 DELETE dbo.CustomerAddresses WHERE CustomerId IN (SELECT id FROM @c);
 DELETE dbo.Customers WHERE CustomerId IN (SELECT id FROM @c);
 DELETE dbo.SalesStaff WHERE UserId=@u;
+DELETE f FROM dbo.StoreProductPhotos f JOIN dbo.StoreProducts p ON p.ProductId=f.ProductId WHERE p.Sku IN (@x,@y,@unused);
 DELETE s FROM dbo.SalesInventory s JOIN dbo.StoreProducts p ON p.ProductId=s.ProductId WHERE p.Sku IN (@x,@y,@unused);
 DELETE dbo.StoreProducts WHERE Sku IN (@x,@y,@unused);
 COMMIT;

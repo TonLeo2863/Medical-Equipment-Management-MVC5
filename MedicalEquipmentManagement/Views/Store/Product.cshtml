@@ -4,7 +4,7 @@
 <section class="med-container store-page">
     <p>@Html.ActionLink("Danh mục sản phẩm","Products") / @Model.Sku</p>
     <div class="med-store-detail-grid">
-        <div class="med-store-gallery-main"><img src="@Url.Content("~/Content/GeminiUI/products/" + Model.ImageKey + ".svg")" alt="@Model.Name" /></div>
+        <div class="med-store-gallery-main"><img src="@Url.Content(Model.ImagePath)" alt="@Model.Name" /></div>
         <div>
             <span class="med-badge med-badge-info">@Model.Brand · @Model.Sku</span>
             <h1>@Model.Name</h1><p>@Model.ShortDesc</p>

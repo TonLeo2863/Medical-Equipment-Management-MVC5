@@ -42,6 +42,7 @@ namespace MedicalEquipmentManagement.ViewModels
         public string Brand { get; set; }
         public string CategoryId { get; set; }
         public string ImageKey { get; set; }
+        public string ImagePath => ImageKey == "PHOTO" ? "~/Store/Photo/" + Id : "~/Content/GeminiUI/products/" + ImageKey + ".svg";
         public string ShortDesc { get; set; }
         public decimal? Price { get; set; }
         public bool IsQuoteOnly { get; set; }

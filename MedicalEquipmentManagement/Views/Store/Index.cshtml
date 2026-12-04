@@ -36,7 +36,7 @@
             @foreach (var group in Model.Categories)
             {
                 <a class="med-store-cat-card" href="@Url.Action("Products", new { category=group.Id })">
-                    <span class="med-store-cat-icon"><img alt="" src="@Url.Content("~/Content/GeminiUI/products/"+Model.Products.First(p => p.CategoryId == group.Id).ImageKey+".svg")" /></span>
+                    <span class="med-store-cat-icon"><img alt="" src="@Url.Content(Model.Products.First(p => p.CategoryId == group.Id).ImagePath)" /></span>
                     <div><strong>@group.Name</strong></div>
                 </a>
             }

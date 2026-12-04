@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 04/12/2026 · Bàn giao bán hàng trên StoreDev
+
+- Cho phép quản trị tải ảnh PNG/JPEG riêng cho SKU, lưu cùng dữ liệu sản phẩm trong SQL. Bổ sung ca mua và xử lý đơn trực tiếp qua ba phiên Edge, kiểm tra biểu mẫu ở bảy kích thước và ảnh bàn giao desktop/mobile. [Kết quả](Docs/QA/MODULE5_ACCEPTANCE.md)
+
 ## 04/12/2026 · Module 5, nền SQL và hồi quy
 
 - Bổ sung khách hàng độc lập, danh mục/giỏ SQL, đơn, tồn giữ, báo giá và dashboard bán hàng trên Gemini. ADMIN/MANAGER cấp quyền và giao đơn cho STAFF. Kiểm chứng cạnh tranh tồn, rollback, idempotency, phân quyền, hai kích thước màn hình giao dịch và hồi quy trên StoreDev. [Log](Docs/QA/Module5-integration.txt)

@@ -38,6 +38,19 @@ try {
     }
     # Export-Clixml trên Windows dùng DPAPI theo người dùng hiện tại. Ghi thành công trước khi commit.
     $credentials | Export-Clixml -LiteralPath $file -NoClobber
+    $saved=@(Import-Clixml -LiteralPath $file)
+    if ($saved.Count -ne 6) {throw 'Chưa đọc lại đủ sáu thông tin đăng nhập.'}
+    foreach ($account in $saved) {
+        $query=if ($account.UserName.EndsWith('@example.invalid')) {
+            'SELECT PasswordHash FROM dbo.Customers WHERE Email=@name AND IsActive=1'
+        } else {
+            'SELECT PasswordHash FROM dbo.Users WHERE Username=@name AND IsActive=1'
+        }
+        $stored=Invoke-AccountSql $query @{name=$account.UserName}
+        if (![MedicalEquipmentManagement.Helpers.PasswordHasher]::Verify($account.GetNetworkCredential().Password,$stored)) {
+            throw 'Thông tin đăng nhập mã hóa chưa khớp bản ghi mới.'
+        }
+    }
     $transaction.Commit()
     Write-Output "PASS 6 tài khoản nghiệm thu riêng. Tệp thông tin đăng nhập cục bộ: $file"
 } finally {

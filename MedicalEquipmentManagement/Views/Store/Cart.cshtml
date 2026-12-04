@@ -13,7 +13,7 @@
         @foreach (var line in Model)
         {
             <article class="store-cart-row">
-                <img src="@Url.Content("~/Content/GeminiUI/products/" + line.Product.ImageKey + ".svg")" alt="" width="100" />
+                <img src="@Url.Content(line.Product.ImagePath)" alt="" width="100" />
                 <div><h2>@Html.ActionLink(line.Product.Name, "Product", new { id=line.Product.Id })</h2><p>@line.Product.PriceLabel</p></div>
                 @using (Html.BeginForm("UpdateCart","Store",FormMethod.Post,new { @class="store-actions" }))
                 {

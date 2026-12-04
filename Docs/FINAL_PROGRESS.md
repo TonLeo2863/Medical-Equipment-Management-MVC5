@@ -1,5 +1,13 @@
 # Tiến độ phát hành
 
+## Module 5 · checkpoint bàn giao StoreDev · 04/12/2026
+
+- Nền schema `ba67ca1`, checkpoint nghiệp vụ `586cc84`. Migration 06 bổ sung ảnh SKU, lưu JPEG chuẩn hóa cùng transaction cập nhật sản phẩm. Cài đặt đã gồm 11 bảng bán hàng. [ERD và rollback](DATABASE/STORE_SCHEMA.md)
+- Restore, Debug, Release và Razor exit 0. Lượt bàn giao IIS/SQL/Edge kết thúc với **382 PASS, 0 FAIL, 0 BLOCKED, 0 NOT RUN trong script**. Đã chạy mua hàng, duyệt, phân công, giao và hoàn tất bằng biểu mẫu trong ba phiên Edge. Sau cleanup, cả 16 bảng cũ khớp BetaTest và 11 bảng bán có tổng cộng 0 dòng trước bước cấp tài khoản. [Log](QA/Module5-handoff.txt) · [Phạm vi và các ca NOT RUN](QA/MODULE5_ACCEPTANCE.md) · [Ảnh](QA/Screenshots/Module5)
+- Cửa hàng và quản trị dùng cùng bản sao StoreDev để giữ đúng khóa ngoại phân công. Danh mục thương mại bắt đầu trống. Mở /Store để vào cửa hàng và /Store/Sales để nhập SKU theo [hướng dẫn vận hành](STORE_OPERATIONS.md). SHA bàn giao là commit develop chứa checkpoint này. Chỉ nghiệm thu trên develop.
+- Đã cấp riêng sáu tài khoản trên StoreDev, gồm một khách, ADMIN, MANAGER, ENGINEER và hai STAFF (một có quyền bán). Script đã đọc lại tệp DPAPI, đối chiếu đủ sáu mật khẩu với hash SQL trước khi commit transaction. Tệp đăng nhập nằm ngoài repository.
+- Lượt bán hàng bổ sung đạt 84 PASS, gồm cập nhật họ tên, giới hạn lượt đăng nhập và kích thước ảnh. Sau lượt này, SQL xác nhận 0 tài khoản gốc thiếu/thay đổi, 0 sản phẩm/đơn/ảnh fixture và đủ sáu tài khoản bàn giao. [Log](QA/Module5-boundaries.txt)
+
 ## Module 5 · checkpoint nghiệp vụ · 04/12/2026
 
 - Đã triển khai tài khoản khách, hồ sơ/địa chỉ, mật khẩu và cookie riêng, danh mục SQL, ảnh từ thư viện, giỏ theo khách, tạo đơn có khóa idempotency và snapshot, giao dịch giữ/xuất/hoàn hàng, phân quyền và phân công STAFF, báo giá, lịch sử trạng thái và doanh thu.

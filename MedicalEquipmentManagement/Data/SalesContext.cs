@@ -19,6 +19,7 @@ namespace MedicalEquipmentManagement.Data
         public DbSet<CustomerAddress> CustomerAddresses { get; set; }
         public DbSet<SaleProduct> StoreProducts { get; set; }
         public DbSet<SaleStock> SalesInventory { get; set; }
+        public DbSet<StoreProductPhoto> StoreProductPhotos { get; set; }
         public DbSet<CartEntry> CartItems { get; set; }
         public DbSet<SalesStaffMember> SalesStaff { get; set; }
         public DbSet<QuoteRequest> QuoteRequests { get; set; }

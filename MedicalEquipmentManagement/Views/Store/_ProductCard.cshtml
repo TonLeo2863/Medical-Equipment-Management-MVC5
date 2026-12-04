@@ -1,7 +1,7 @@
 @model MedicalEquipmentManagement.ViewModels.StoreProduct
 <article class="med-store-card">
     <a class="med-store-card-media" href="@Url.Action("Product", new { id = Model.Id })">
-        <img loading="lazy" src="@Url.Content("~/Content/GeminiUI/products/" + Model.ImageKey + ".svg")" alt="@Model.Name" />
+        <img loading="lazy" src="@Url.Content(Model.ImagePath)" alt="@Model.Name" />
         <span class="med-store-card-tag med-badge @(Model.InStock ? "med-badge-success" : "med-badge-warning")">@(Model.InStock ? "Còn hàng" : "Hết hàng")</span>
     </a>
     <div class="med-store-card-body">

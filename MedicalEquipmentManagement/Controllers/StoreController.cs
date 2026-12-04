@@ -69,6 +69,15 @@ namespace MedicalEquipmentManagement.Controllers
 
         public ActionResult Index() => View(Catalog);
 
+        public ActionResult Photo(int id)
+        {
+            var photo = (from p in db.StoreProducts join f in db.StoreProductPhotos on p.ProductId equals f.ProductId
+                         where p.ProductId == id && p.IsActive && p.ImageKey == "PHOTO" select f.Photo).SingleOrDefault();
+            if (photo == null) return HttpNotFound();
+            Response.Headers["X-Content-Type-Options"] = "nosniff";
+            return File(photo, "image/jpeg");
+        }
+
         public ActionResult Products(string q, string category, string brand, string price, string stock, string sort, int page = 1)
         {
             var items = Catalog.Products.AsEnumerable();
