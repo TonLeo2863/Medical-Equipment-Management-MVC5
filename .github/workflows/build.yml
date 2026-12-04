@@ -2,7 +2,7 @@
 
 on:
   push:
-    branches: [fix/rc-acceptance-ui, fix/rc-classic-ui, feature/gemini-ui-integration]
+    branches: [develop, fix/rc-acceptance-ui, fix/rc-classic-ui, feature/gemini-ui-integration]
   pull_request:
     branches: [main, develop, beta-projects, release/final-candidate]
 
