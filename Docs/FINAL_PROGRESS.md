@@ -1,5 +1,10 @@
 # Tiến độ phát hành
 
+## Module 5 · danh mục trình diễn · 05/12/2026
+
+- Từ checkpoint `c4113b6`, đã backup và xác minh StoreDev, thêm 39 SKU cùng 39 số dư kho. Lần chạy lại thêm 0. Cửa hàng có 8 nhóm, 40 SKU, 32 giá trực tiếp và 8 SKU báo giá. Đã đối chiếu MED-001 gồm ảnh, giá 850.000 đồng và tồn 20, giỏ hiện hữu và 16 bảng cũ. [Danh mục](DATABASE/STORE_DEMO_CATALOG.md) · [Vận hành](STORE_OPERATIONS.md)
+- Debug, Release và Razor thành công. Hồi quy tổng hợp đạt 388 PASS, đối chiếu danh mục trên Edge đạt 50 PASS, lượt bán hàng bổ sung đạt 90 PASS. Cả ba lượt hoàn chỉnh exit 0. Đã thử thay ảnh bằng ADMIN và MANAGER, xét giỏ khách fixture theo SKU thực, đối chiếu SQL lần cuối sau khi dọn. [Log và tám ảnh bàn giao](QA/STORE_CATALOG_ACCEPTANCE.md)
+
 ## Module 5 · checkpoint bàn giao StoreDev · 04/12/2026
 
 - Nền schema `ba67ca1`, checkpoint nghiệp vụ `586cc84`. Migration 06 bổ sung ảnh SKU, lưu JPEG chuẩn hóa cùng transaction cập nhật sản phẩm. Cài đặt đã gồm 11 bảng bán hàng. [ERD và rollback](DATABASE/STORE_SCHEMA.md)

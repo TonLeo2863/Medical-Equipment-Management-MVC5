@@ -31,6 +31,17 @@ function Test-StoreSales {
             $addresses+=Sql 'SELECT a.AddressId FROM dbo.CustomerAddresses a JOIN dbo.Customers c ON c.CustomerId=a.CustomerId WHERE c.Email=@e' @{e=$email}
         }
         $a=$buyers[0];$b=$buyers[1]
+        if ($env:MEDICAL_QA_DEMO_CART -eq '1') {
+            # Chỉ dùng giỏ của khách fixture, đọc các SKU trình diễn từ StoreDev.
+            $demoId = Sql "SELECT ProductId FROM dbo.StoreProducts WHERE Sku=N'DEMO-CD02'"
+            Assert-Equal 'Demo thêm ống nghe vào giỏ khách QA' (Send-StoreForm $a '/Store/UpdateCart' '/Store/Profile' @{id=$demoId;quantity=1;command='add'}).Status 302
+            Assert-Equal 'Demo giỏ SQL chứa đúng một ống nghe' (Sql 'SELECT i.Quantity FROM dbo.CartItems i JOIN dbo.Customers c ON c.CustomerId=i.CustomerId WHERE c.Email=@e AND i.ProductId=@id' @{e=$emailA;id=$demoId}) 1
+            Assert-Equal 'Demo bỏ ống nghe khỏi giỏ fixture' (Send-StoreForm $a '/Store/UpdateCart' '/Store/Cart' @{id=$demoId;quantity=1;command='remove'}).Status 302
+            foreach ($sku in @('DEMO-PB04','DEMO-CD05')) {
+                $demoId = Sql 'SELECT ProductId FROM dbo.StoreProducts WHERE Sku=@s' @{s=$sku}
+                Assert-Equal "Demo máy chủ từ chối mua trực tiếp $sku" (Send-StoreForm $a '/Store/UpdateCart' '/Store/Profile' @{id=$demoId;quantity=1;command='add'}).Status 409
+            }
+        }
         Assert-Equal 'M5 sửa họ tên của khách' (Send-StoreForm $a '/Store/SaveProfile' '/Store/Profile' @{fullName='Hồ sơ thử nghiệm'}).Status 302
         Assert-Equal 'M5 họ tên mới lưu trong SQL' (Sql 'SELECT FullName FROM dbo.Customers WHERE Email=@e' @{e=$emailA}) 'Hồ sơ thử nghiệm'
         Assert-Equal 'M5 khách không vào quản trị bán hàng' (Invoke-Request $a GET '/Store/Sales').Path '/Account/Login'
@@ -116,6 +127,7 @@ function Test-StoreSales {
         if ($env:MEDICAL_QA_PLAYWRIGHT_PYTHON -and $env:MEDICAL_QA_STORE_SCREENSHOTS) {
             $env:MEDICAL_QA_BROWSER_USER=$emailA; $env:MEDICAL_QA_BROWSER_PASSWORD=$secret
             $env:MEDICAL_QA_SALES_MANAGER=$prefix+'_MANAGER'
+            $env:MEDICAL_QA_SALES_ADMIN=$prefix+'_ADMIN'
             $env:MEDICAL_QA_SALES_STAFF=$prefix+'_STAFF'
             $null=Sql 'UPDATE dbo.SalesInventory SET OnHand=2 WHERE ProductId=@p AND Reserved=0' @{p=$stockB}
             & $env:MEDICAL_QA_PLAYWRIGHT_PYTHON (Join-Path $PSScriptRoot 'Verify-Sales.py') $Port $id $stockA $stockB
@@ -155,7 +167,7 @@ function Test-StoreSales {
         Assert-Equal 'M5 chặn lượt đăng nhập lỗi thứ 31' (Invoke-Request $secondSession POST '/Store/Login' $loginFields).Status 429
     } finally {
         foreach($buyer in $buyers){$buyer.Dispose()}
-        Remove-Item Env:MEDICAL_QA_BROWSER_USER,Env:MEDICAL_QA_BROWSER_PASSWORD,Env:MEDICAL_QA_SALES_MANAGER,Env:MEDICAL_QA_SALES_STAFF -ErrorAction SilentlyContinue
+        Remove-Item Env:MEDICAL_QA_BROWSER_USER,Env:MEDICAL_QA_BROWSER_PASSWORD,Env:MEDICAL_QA_SALES_MANAGER,Env:MEDICAL_QA_SALES_ADMIN,Env:MEDICAL_QA_SALES_STAFF -ErrorAction SilentlyContinue
         $null=Sql @'
 SET XACT_ABORT ON;
 IF DB_NAME()<>N'MedicalEquipmentDB_StoreDev' THROW 51000,'Sai database',1;

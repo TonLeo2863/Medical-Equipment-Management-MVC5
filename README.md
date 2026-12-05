@@ -4,6 +4,8 @@
 
 ## Chạy trên Windows
 
+Cửa hàng StoreDev có bộ trình diễn 40 sản phẩm thuộc tám nhóm. [Nạp danh mục và thay ảnh](Docs/STORE_OPERATIONS.md) · [Tra cứu SKU, giá và tồn](Docs/DATABASE/STORE_DEMO_CATALOG.md)
+
 1. Dùng Visual Studio với gói phát triển ASP.NET và .NET Framework 4.8 Developer Pack. Cài IIS Express và SQL Server Express.
 2. Mở `MedicalEquipmentManagement.sln` và Restore NuGet theo `packages.config`. Có thể chạy `MSBuild MedicalEquipmentManagement.sln /t:Restore /p:RestorePackagesConfig=true`.
 3. Nhánh `develop` dùng `MedicalEquipmentDB_StoreDev` trên SQL Express cục bộ với Windows Authentication. Tạo bản sao từ BetaTest bằng script 04 nếu StoreDev chưa tồn tại.

@@ -196,7 +196,25 @@
   min-height: 38px;
 }
 
+.med-store-categories { position: relative; }
+.med-store-categories summary { cursor: pointer; }
+.med-store-categories ul {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  max-width: 85vw;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: white;
+  border: 1px solid var(--med-border);
+  border-radius: 6px;
+}
+.med-store-categories a { display: block; padding: 8px 12px; color: var(--med-secondary); }
+.med-store-categories a:hover, .med-store-categories a:focus { background: #eef6fa; }
+
 @media (max-width: 960px) {
+  .med-store-categories ul { position: static; }
   .med-store-mobile-toggle {
     display: inline-flex;
     align-items: center;
@@ -372,6 +390,9 @@
   box-shadow: var(--med-shadow-md);
 }
 
+.med-store-cat-card small { display: block; color: var(--med-text-secondary); }
+.med-store-cat-icon img { width: 100%; height: 100%; object-fit: contain; }
+
 .med-store-cat-icon {
   width: 48px;
   height: 48px;
@@ -423,6 +444,16 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.med-store-image-note {
+  position: absolute;
+  bottom: 6px;
+  right: 10px;
+  color: var(--med-text-secondary);
+  background: var(--med-surface);
+  padding: 0 4px;
+  border-radius: 3px;
 }
 
 .med-store-card-tag {

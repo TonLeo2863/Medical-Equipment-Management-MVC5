@@ -27,9 +27,17 @@
         <ul class="med-store-nav-list" id="storeMenu">
             <li><a class="med-store-nav-link" href="@Url.Action("Index")">Trang chủ</a></li>
             <li><a class="med-store-nav-link" href="@Url.Action("Products")">Tất cả sản phẩm</a></li>
-            @foreach (var item in categories)
+            @if (categories.Length > 0)
             {
-                <li><a class="med-store-nav-link" href="@Url.Action("Products", new { category = item.Id })">@item.ShortName</a></li>
+                <li><details class="med-store-categories">
+                    <summary class="med-store-nav-link">Nhóm thiết bị <span aria-hidden="true">▾</span></summary>
+                    <ul>
+                        @foreach (var item in categories)
+                        {
+                            <li><a href="@Url.Action("Products", new { category = item.Id })">@item.ShortName</a></li>
+                        }
+                    </ul>
+                </details></li>
             }
             <li><a class="med-store-nav-link" href="@Url.Action("Quote")">Báo giá</a></li>
             <li><a class="med-store-nav-link" href="@Url.Action("Service")">Dịch vụ &amp; bảo hành</a></li>

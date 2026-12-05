@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 05/12/2026 · Danh mục cửa hàng trình diễn
+
+- Bổ sung script nhập 40 SKU theo tám danh mục trên StoreDev, có backup xác minh và bảo toàn SKU hiện hữu. Gom tám liên kết vào menu nhóm thiết bị trên giao diện Gemini, hiển thị số lượng theo nhóm, sản phẩm nổi bật và nhãn báo giá trong kho bán. [Danh sách sản phẩm](Docs/DATABASE/STORE_DEMO_CATALOG.md) · [Nghiệm thu](Docs/QA/STORE_CATALOG_ACCEPTANCE.md)
+
 ## 04/12/2026 · Bàn giao bán hàng trên StoreDev
 
 - Cho phép quản trị tải ảnh PNG/JPEG riêng cho SKU, lưu cùng dữ liệu sản phẩm trong SQL. Bổ sung ca mua và xử lý đơn trực tiếp qua ba phiên Edge, kiểm tra biểu mẫu ở bảy kích thước và ảnh bàn giao desktop/mobile. [Kết quả](Docs/QA/MODULE5_ACCEPTANCE.md)

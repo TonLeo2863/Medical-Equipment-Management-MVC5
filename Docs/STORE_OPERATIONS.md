@@ -6,6 +6,18 @@ Trên máy QA, mở MedicalEquipmentManagement.sln bằng Visual Studio với wo
 
 ## Nghiệm thu bằng dữ liệu tổng hợp
 
+Để chuẩn bị danh mục trên máy thành viên, dùng bản sao StoreDev đã áp dụng script 05 và 06, SQL Express và tài khoản Windows có quyền backup, xác minh backup và thêm sản phẩm. Từ thư mục gốc chạy:
+
+```powershell
+sqlcmd -S '.\SQLEXPRESS' -E -C -b -f 65001 -d MedicalEquipmentDB_StoreDev -i MedicalEquipmentManagement/Database/Demo_StoreCatalog.sql
+```
+
+Script kiểm tra tên database và instance. Khi cần thêm SKU, script tạo backup COPY_ONLY có CHECKSUM trong thư mục backup của SQL Server và chạy RESTORE VERIFYONLY trước transaction. Lỗi trong transaction sẽ hoàn tác các dòng vừa thêm. SQL in đường dẫn backup và số SKU đã thêm. Lần chạy đủ SKU trả về 0. Với máy mới chưa có MED-001, script tạo sản phẩm này bằng ảnh Gemini. Mọi SKU đã tồn tại giữ dữ liệu hiện hành, kể cả giá, ảnh và tồn người dùng đã sửa. SKU hiện hữu thiếu dòng kho sẽ khiến script dừng để người vận hành đối chiếu.
+
+Tiền tố `DEMO-` dành cho danh mục trình diễn lâu dài. Giữ bộ dữ liệu này khi dọn fixture. Danh mục lấy từ trường Category. Trên trang chủ, mục nổi bật chọn tối đa bốn SKU trực tiếp còn hàng thuộc bốn nhóm khác nhau theo thứ tự SKU. Mỗi thẻ danh mục cho biết số sản phẩm đang bán. Liên kết **Xem nhóm** mở toàn bộ nhóm. [Tra cứu 40 SKU, giá và tồn](DATABASE/STORE_DEMO_CATALOG.md)
+
+**Thay ảnh một SKU.** Đăng nhập ADMIN hoặc MANAGER, vào **Tài khoản → Quản lý bán hàng → Kho bán**, mở tên sản phẩm. Trong ô **Thay bằng ảnh riêng**, chọn JPEG/PNG tối đa 2 MB, 8 triệu điểm ảnh. Giữ điều chỉnh tồn bằng 0 nếu chỉ sửa ảnh, rồi chọn **Lưu sản phẩm**. Mở chi tiết SKU trên cửa hàng để xem kết quả. Nhiều SKU có thể dùng chung một hình Gemini. Khi tải ảnh riêng, hệ thống gắn JPEG mới với đúng ProductId. Để đổi lại, chọn **Hình 1…10** trong danh sách và lưu.
+
 1. Đăng nhập nội bộ bằng ADMIN hoặc MANAGER. Mở **Tài khoản → Quản lý bán hàng**. Chọn **Thêm sản phẩm**, nhập SKU mới, danh mục, thương hiệu, giá VND, chọn hình và nhập tồn đầu kỳ vào ô điều chỉnh tồn. SKU phải duy nhất. Với sản phẩm ngừng bán, bỏ chọn **Đang kinh doanh**. Chỉ xóa vật lý SKU chưa sử dụng và đã hết tồn.
 2. Đăng nhập khách tại `/Store/Login` hoặc đăng ký qua `/Store/Register`. Vào **Tài khoản** để nhập người nhận, điện thoại và địa chỉ QA. Mở một trình duyệt riêng cho nhân viên để theo dõi trạng thái hai bên.
 3. Tìm SKU, thêm vào giỏ, chọn **Đặt hàng**, chọn địa chỉ rồi xác nhận. Mở **Đơn hàng của tôi** để xem mã DH, địa chỉ, sản phẩm và đơn giá đã chốt. Khách có thể hủy khi đơn còn chờ xác nhận.

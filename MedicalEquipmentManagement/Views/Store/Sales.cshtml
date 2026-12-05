@@ -14,7 +14,7 @@
     <h2>Kho bán · @products.Count sản phẩm</h2>
     @Html.ActionLink("Thêm sản phẩm","EditProduct",null,new { @class="btn btn-primary" })
     <div class="table-card"><table class="data-table"><thead><tr><th>SKU</th><th>Tên sản phẩm</th><th>Giá bán</th><th>Tồn / giữ</th><th>Kinh doanh</th></tr></thead><tbody>
-    @foreach(var p in products) { <tr><td>@p.Sku</td><td>@Html.ActionLink(p.Name,"EditProduct",new {id=p.ProductId})</td><td>@StoreProduct.Money(p.Price)</td><td>@stocks[p.ProductId].OnHand / @stocks[p.ProductId].Reserved</td><td>@(p.IsActive?"Đang bán":"Ngừng bán")</td></tr> }
+    @foreach(var p in products) { <tr><td>@p.Sku</td><td>@Html.ActionLink(p.Name,"EditProduct",new {id=p.ProductId})</td><td>@(p.IsQuoteOnly ? "Liên hệ báo giá" : StoreProduct.Money(p.Price))</td><td>@stocks[p.ProductId].OnHand / @stocks[p.ProductId].Reserved</td><td>@(p.IsActive?"Đang bán":"Ngừng bán")</td></tr> }
     </tbody></table></div>
     <h2>Yêu cầu báo giá</h2>
     foreach(var q in (List<QuoteRequest>)ViewBag.Quotes) {

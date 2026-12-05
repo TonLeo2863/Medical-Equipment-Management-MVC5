@@ -1,0 +1,50 @@
+﻿PASS Trang chủ đủ tám nhóm 1366px
+PASS Tổng sản phẩm và danh mục khớp SQL
+PASS Bốn sản phẩm nổi bật còn hàng, thuộc bốn nhóm
+PASS Trang chủ vừa khung 1366px
+PASS Navbar desktop trên một hàng
+PASS Menu mở được cả tám nhóm 1366px
+PASS Menu điều hướng sang danh mục
+PASS Danh mục Thiết bị chăm sóc sức khỏe tại nhà 1366px
+PASS Danh mục Thiết bị chẩn đoán 1366px
+PASS Danh mục Thiết bị hồi sức và cấp cứu 1366px
+PASS Danh mục Thiết bị phòng bệnh 1366px
+PASS Danh mục Thiết bị phẫu thuật 1366px
+PASS Danh mục Thiết bị phục hồi chức năng 1366px
+PASS Danh mục Thiết bị theo dõi bệnh nhân 1366px
+PASS Danh mục Thiết bị xét nghiệm 1366px
+PASS Trang chủ đủ tám nhóm 360px
+PASS Tổng sản phẩm và danh mục khớp SQL
+PASS Bốn sản phẩm nổi bật còn hàng, thuộc bốn nhóm
+PASS Trang chủ vừa khung 360px
+PASS Menu mở được cả tám nhóm 360px
+PASS Menu điều hướng sang danh mục
+PASS Danh mục Thiết bị chăm sóc sức khỏe tại nhà 360px
+PASS Danh mục Thiết bị chẩn đoán 360px
+PASS Danh mục Thiết bị hồi sức và cấp cứu 360px
+PASS Danh mục Thiết bị phòng bệnh 360px
+PASS Danh mục Thiết bị phẫu thuật 360px
+PASS Danh mục Thiết bị phục hồi chức năng 360px
+PASS Danh mục Thiết bị theo dõi bệnh nhân 360px
+PASS Danh mục Thiết bị xét nghiệm 360px
+PASS Tìm SKU không phân biệt chữ hoa
+PASS Tìm tên tiếng Việt
+PASS Lọc và phân trang {'brand': 'Hòa An Demo', 'stock': 'yes'}
+PASS Lọc và phân trang {'stock': 'no'}
+PASS Lọc và phân trang {'price': 'low'}
+PASS Lọc và phân trang {'price': 'mid'}
+PASS Lọc và phân trang {'price': 'high'}
+PASS Lọc và phân trang {'price': 'quote'}
+PASS Lọc và phân trang toàn bộ
+PASS Sắp xếp price
+PASS Sắp xếp price-desc
+PASS Sắp xếp name
+PASS Sắp xếp name-desc
+PASS Nút mua đúng trạng thái MED-001
+PASS Giá hiển thị MED-001
+PASS Nút mua đúng trạng thái DEMO-PB04
+PASS Giá hiển thị DEMO-PB04
+PASS Nút mua đúng trạng thái DEMO-CD05
+PASS Giá hiển thị DEMO-CD05
+PASS Kho bán hiển thị đủ SKU 1366px
+PASS Kho bán hiển thị đủ SKU 360px

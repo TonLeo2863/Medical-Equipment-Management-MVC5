@@ -37,7 +37,7 @@
             {
                 <a class="med-store-cat-card" href="@Url.Action("Products", new { category=group.Id })">
                     <span class="med-store-cat-icon"><img alt="" src="@Url.Content(Model.Products.First(p => p.CategoryId == group.Id).ImagePath)" /></span>
-                    <div><strong>@group.Name</strong></div>
+                    <div><strong>@group.Name</strong><small>@Model.Products.Count(p => p.CategoryId == group.Id) sản phẩm</small></div>
                 </a>
             }
         </div>
@@ -46,9 +46,11 @@
 
     <section class="med-store-section med-store-section-alt">
         <div class="med-container">
-            <div class="med-store-section-head"><h2 class="med-store-section-title">Thiết bị đang kinh doanh</h2></div>
+            <div class="med-store-section-head"><h2 class="med-store-section-title">Sản phẩm nổi bật</h2></div>
             <div class="med-store-product-grid">
-                @foreach (var item in Model.Products.Take(4)) { @Html.Partial("_ProductCard", item) }
+                @foreach (var item in Model.Products.Where(p => p.InStock && !p.IsQuoteOnly)
+                    .OrderBy(p => p.Sku).GroupBy(p => p.CategoryId).Select(g => g.First()).Take(4))
+                { @Html.Partial("_ProductCard", item) }
             </div>
         </div>
     </section>
@@ -61,7 +63,7 @@
                     <a class="med-btn med-btn-sm med-btn-outline" href="@Url.Action("Products", new { category=group.Id })">Xem nhóm →</a>
                 </div>
                 <div class="med-store-product-grid">
-                    @foreach (var item in Model.Products.Where(p => p.CategoryId == group.Id)) { @Html.Partial("_ProductCard",item) }
+                    @foreach (var item in Model.Products.Where(p => p.CategoryId == group.Id).Take(4)) { @Html.Partial("_ProductCard",item) }
                 </div>
             </div>
         </section>

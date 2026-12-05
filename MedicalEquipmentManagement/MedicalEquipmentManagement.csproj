@@ -150,6 +150,7 @@
     <Compile Include="Helpers\SalesWorkflow.cs" />
     <Compile Include="Helpers\ProductPhoto.cs" />
     <Content Include="Database\06_StoreProductPhotos.sql" />
+    <None Include="Database\Demo_StoreCatalog.sql" />
     <Content Include="Database\06_RollbackUnusedPhotos.sql" />
     <Compile Include="ViewModels\SalesInputs.cs" />
     <Content Include="Views\Store\Order.cshtml" />

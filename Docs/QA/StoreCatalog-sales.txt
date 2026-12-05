@@ -1,0 +1,90 @@
+﻿PASS Trang cửa hàng SQL
+PASS Khách vãng lai cần đăng nhập khi đặt đơn
+PASS M5 đăng ký khách
+PASS M5 đăng nhập khách
+PASS M5 địa chỉ giao hàng
+PASS M5 đăng ký khách
+PASS M5 đăng nhập khách
+PASS M5 địa chỉ giao hàng
+PASS Demo thêm ống nghe vào giỏ khách QA
+PASS Demo giỏ SQL chứa đúng một ống nghe
+PASS Demo bỏ ống nghe khỏi giỏ fixture
+PASS Demo máy chủ từ chối mua trực tiếp DEMO-PB04
+PASS Demo máy chủ từ chối mua trực tiếp DEMO-CD05
+PASS M5 sửa họ tên của khách
+PASS M5 họ tên mới lưu trong SQL
+PASS M5 khách không vào quản trị bán hàng
+PASS M5 STAFF thiếu quyền
+PASS M5 ENGINEER bị từ chối
+PASS M5 ADMIN và MANAGER thấy dashboard
+PASS M5 tạo SKU và tồn bán
+PASS M5 tạo SKU và tồn bán
+PASS M5 tìm SKU từ SQL
+PASS M5 không nhận POST thiếu CSRF
+PASS M5 chặn số lượng vượt tồn
+PASS M5 giỏ theo khách
+PASS M5 giỏ theo khách
+PASS M5 từ chối địa chỉ khách khác
+PASS M5 hai khách tranh sản phẩm cuối
+PASS M5 giá và snapshot từ SQL
+PASS M5 khóa yêu cầu trả đúng đơn cũ
+PASS M5 đơn khác chủ bị ẩn
+PASS M5 không hủy đơn người khác
+PASS M5 hủy hợp lệ
+PASS M5 hủy lần hai bị chặn
+PASS M5 hoàn giữ đúng một lần
+PASS M5 thiếu hàng ở dòng thứ hai
+PASS M5 rollback giữ dòng đầu và đơn
+PASS M5 rollback bảo toàn giỏ
+PASS M5 số tiền server
+PASS M5 cấp quyền cho STAFF
+PASS M5 STAFF chưa được giao không thể xem
+PASS M5 xử lý Confirmed
+PASS M5 xử lý Assign
+PASS M5 xử lý Preparing
+PASS M5 xử lý Shipping
+PASS M5 xử lý Completed
+PASS M5 giao hàng xuất đúng một lần
+PASS M5 khách đọc chi tiết đơn hoàn tất
+PASS M5 khách nhận thông báo hoàn tất
+PASS M5 chỉ chủ địa chỉ được sửa
+PASS M5 cập nhật địa chỉ
+PASS M5 đổi địa chỉ giữ nguyên snapshot
+PASS M5 cập nhật SKU và hình
+PASS M5 đơn giá cũ giữ nguyên sau sửa giá bán
+PASS M5 giữ SKU có lịch sử
+PASS M5 tạo SKU chưa sử dụng
+PASS M5 xóa SKU trống
+PASS M5 xác minh xóa trong SQL
+PASS M5 doanh thu quản trị khớp SQL
+PASS M5 Edge order/product/profile/updates/cart/checkout/quote 360px
+PASS M5 Edge order/product/profile/updates/cart/checkout/quote 390px
+PASS M5 Edge order/product/profile/updates/cart/checkout/quote 768px
+PASS M5 Edge order/product/profile/updates/cart/checkout/quote 1024px
+PASS M5 Edge order/product/profile/updates/cart/checkout/quote 1280px
+PASS M5 Edge order/product/profile/updates/cart/checkout/quote 1366px
+PASS M5 Edge order/product/profile/updates/cart/checkout/quote 1920px
+PASS M5 Edge ADMIN thay ảnh và lưu sản phẩm fixture
+PASS M5 Edge từ chối ảnh quá 2 MB hoặc quá 8 triệu điểm ảnh
+PASS M5 Edge lưu ảnh PNG thành JPEG, hiển thị từ SQL và giữ ảnh cũ khi tệp lỗi
+PASS M5 Edge manage-order 360px
+PASS M5 Edge manage-order 1366px
+PASS M5 Edge khách đặt đơn, quản lý duyệt và giao STAFF, STAFF xuất kho và hoàn tất, khách nhận trạng thái
+PASS M5 luồng trình duyệt xuất một sản phẩm
+PASS M5 gửi yêu cầu báo giá
+PASS M5 duyệt giá
+PASS M5 báo giá hết hạn
+PASS M5 gửi yêu cầu báo giá
+PASS M5 duyệt giá
+PASS M5 khách xác nhận báo giá thành đơn
+PASS M5 snapshot giá đã duyệt
+PASS M5 không chuyển báo giá lần hai
+PASS M5 phiên đăng nhập độc lập
+PASS M5 đổi mật khẩu
+PASS M5 phiên cũ hết hiệu lực
+PASS M5 thu hồi cả phiên khác sau đổi mật khẩu
+PASS M5 đăng nhập lại bằng mật khẩu mới
+PASS M5 ba mươi lần sai trả lại biểu mẫu
+PASS M5 chặn lượt đăng nhập lỗi thứ 31
+PASS M5 đối chiếu 16 bảng cũ sau bán hàng
+PASS Số dòng và checksum 16 bảng nghiệp vụ cũ khớp sau khi dọn fixture

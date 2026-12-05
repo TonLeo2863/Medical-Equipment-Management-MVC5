@@ -4,7 +4,9 @@
 <section class="med-container store-page">
     <p>@Html.ActionLink("Danh mục sản phẩm","Products") / @Model.Sku</p>
     <div class="med-store-detail-grid">
-        <div class="med-store-gallery-main"><img src="@Url.Content(Model.ImagePath)" alt="@Model.Name" /></div>
+        <div><div class="med-store-gallery-main"><img src="@Url.Content(Model.ImagePath)" alt="@(Model.ImageKey == "PHOTO" ? Model.Name : "Thiết bị minh họa")" /></div>
+            @if (Model.ImageKey != "PHOTO") { <small>Ảnh thư viện minh họa cho nhóm thiết bị.</small> }
+        </div>
         <div>
             <span class="med-badge med-badge-info">@Model.Brand · @Model.Sku</span>
             <h1>@Model.Name</h1><p>@Model.ShortDesc</p>
